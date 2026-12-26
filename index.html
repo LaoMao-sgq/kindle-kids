@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>宝宝墨水屏乐园 3.0</title>
+<title>宝宝墨水屏乐园 3.1</title>
 <style>
   /* 墨水屏专属样式：纯黑白、粗边框、零动画、自适应老Kindle竖屏高DPI */
   * {
@@ -84,8 +84,8 @@
   }
   .sub-nav-btn {
     width: 100%;
-    padding: 0.26em 0.05em;
-    font-size: 0.6em;
+    padding: 0.26em 0.04em;
+    font-size: 0.54em;
     font-weight: bold;
     background: #ffffff;
     color: #000000;
@@ -275,6 +275,50 @@
   .pat-cell.qmark {
     border: 5px dashed #000000;
     background: #ffffff;
+  }
+
+  /* 天平称重 */
+  .scale-svg-wrap {
+    width: 100%;
+    text-align: center;
+  }
+  .scale-opt-btn {
+    width: 100%;
+    font-size: 0.8em;
+    font-weight: bold;
+    background: #ffffff;
+    color: #000000;
+    border: 5px solid #000000;
+    cursor: pointer;
+    line-height: 1.15;
+  }
+
+  /* 宠物装扮小屋商店 */
+  .shop-table {
+    width: 96%;
+    margin: 0.14em auto 0 auto;
+    border-collapse: separate;
+    border-spacing: 0.16em;
+    table-layout: fixed;
+  }
+  .shop-btn {
+    width: 100%;
+    padding: 0.28em 0.12em;
+    font-size: 0.54em;
+    font-weight: bold;
+    background: #ffffff;
+    color: #000000;
+    border: 4px solid #000000;
+    cursor: pointer;
+    line-height: 1.28;
+  }
+  .shop-btn.worn {
+    background: #000000;
+    color: #ffffff;
+  }
+  .shop-btn small {
+    font-size: 0.8em;
+    font-weight: normal;
   }
 
   /* ====== 迷宫大冒险（分区域房间 + 宝物 + 怪物） ====== */
@@ -512,6 +556,7 @@
         <td><button id="sub-math" class="sub-nav-btn active" data-act="sub" data-arg="math">积木加法</button></td>
         <td><button id="sub-ten" class="sub-nav-btn" data-act="sub" data-arg="ten">凑十朋友</button></td>
         <td><button id="sub-pat" class="sub-nav-btn" data-act="sub" data-arg="pat">规律推理</button></td>
+        <td><button id="sub-scale" class="sub-nav-btn" data-act="sub" data-arg="scale">天平称重</button></td>
       </tr>
     </table>
 
@@ -567,6 +612,25 @@
         <button class="primary-btn" data-act="patNext">下一题 ▶</button>
       </div>
     </div>
+
+    <!-- 子模块 1D：天平称重 / 比多少 -->
+    <div id="view-scale" class="sub-view">
+      <div class="sub-header">
+        <button id="scale-cmp" class="small-btn active" data-act="scaleMode" data-arg="compare">比轻重</button>
+        <button id="scale-bal" class="small-btn" data-act="scaleMode" data-arg="balance">补平衡</button>
+      </div>
+      <div id="scale-hint" class="hint-line">看一看左右两盘积木，哪边更重？每答对 2 题得 <b>1 块饼干</b>！</div>
+      <div id="scale-stage-wrap" class="stage-box">
+        <table class="stage-center">
+          <tr><td id="scale-stage"></td></tr>
+        </table>
+      </div>
+      <div id="scale-options"></div>
+      <div id="scale-feedback" class="feedback-bar"></div>
+      <div id="scale-next-wrap" style="display:none;">
+        <button class="primary-btn" data-act="scaleNext">下一题 ▶</button>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== 分组 2：益智闯关 ==================== -->
@@ -618,44 +682,67 @@
     </div>
   </div>
 
-  <!-- ==================== 分组 3：宠物蛋养成 ==================== -->
+  <!-- ==================== 分组 3：宠物蛋养成 & 装扮小屋 ==================== -->
   <div id="panel-pet" class="panel">
-    <div class="pet-device">
-      <div class="pet-bezel-top">★ <span id="pet-stage-name">神秘宠物蛋</span> ★</div>
-      <div class="pet-screen-inner">
-        <div id="pet-pixel-art"></div>
-      </div>
-    </div>
-
-    <div id="pet-msg" class="pet-bubble">「 蛋壳轻轻晃了晃，快去玩游戏赚道具喂它吧！ 」</div>
-
-    <div class="pet-stats">
-      <div>成长：<span id="pet-exp-bar"></span> (<span id="pet-exp-txt">0/5</span>)</div>
-      <div>饱食：<span id="pet-hunger-bar"></span>　开心：<span id="pet-happy-bar"></span></div>
-    </div>
-
-    <div id="pet-dex" class="pet-dex">图鉴收集 (0/6)</div>
-
-    <table class="pet-actions-table">
+    <table class="sub-nav">
       <tr>
-        <td><button class="pet-btn" data-act="care" data-arg="cookie">喂饼干 (<span id="btn-cookie">0</span>)<br><small>成长+2 饱食+2</small></button></td>
-        <td><button class="pet-btn" data-act="care" data-arg="toy">玩玩具 (<span id="btn-toy">0</span>)<br><small>成长+2 开心+2</small></button></td>
-      </tr>
-      <tr>
-        <td><button class="pet-btn" data-act="care" data-arg="heart">送爱心 (<span id="btn-heart">0</span>)<br><small>成长+3 开心+2</small></button></td>
-        <td><button class="pet-btn" data-act="care" data-arg="pat">摸摸头 (免费)<br><small>逗小宠物开心</small></button></td>
+        <td><button id="sub-petcare" class="sub-nav-btn active" data-act="sub" data-arg="petcare">照顾宠物</button></td>
+        <td><button id="sub-petshop" class="sub-nav-btn" data-act="sub" data-arg="petshop">装扮小屋 (★商店)</button></td>
       </tr>
     </table>
 
-    <div class="save-tools">
-      <div style="margin-bottom:0.18em;">
-        自动保存｜存档码：<b id="save-code-display"></b>
+    <!-- 宠物子页 A：照顾宠物 -->
+    <div id="view-petcare" class="sub-view active">
+      <div class="pet-device">
+        <div class="pet-bezel-top">★ <span id="pet-stage-name">神秘宠物蛋</span> ★</div>
+        <div class="pet-screen-inner">
+          <div id="pet-pixel-art"></div>
+        </div>
       </div>
-      <div>
-        <input id="import-code" class="code-input" type="text" placeholder="输入存档码">
-        <button class="small-btn" data-act="importSave">恢复</button>
-        <button id="adopt-btn" class="small-btn" data-act="adoptNew">随机换新蛋</button>
+
+      <div id="pet-msg" class="pet-bubble">「 蛋壳轻轻晃了晃，快去玩游戏赚道具喂它吧！ 」</div>
+
+      <div class="pet-stats">
+        <div>成长：<span id="pet-exp-bar"></span> (<span id="pet-exp-txt">0/5</span>)</div>
+        <div>饱食：<span id="pet-hunger-bar"></span>　开心：<span id="pet-happy-bar"></span></div>
       </div>
+
+      <div id="pet-dex" class="pet-dex">图鉴收集 (0/6)</div>
+
+      <table class="pet-actions-table">
+        <tr>
+          <td><button class="pet-btn" data-act="care" data-arg="cookie">喂饼干 (<span id="btn-cookie">0</span>)<br><small>成长+2 饱食+2</small></button></td>
+          <td><button class="pet-btn" data-act="care" data-arg="toy">玩玩具 (<span id="btn-toy">0</span>)<br><small>成长+3 开心+2</small></button></td>
+        </tr>
+        <tr>
+          <td><button class="pet-btn" data-act="care" data-arg="heart">送爱心 (<span id="btn-heart">0</span>)<br><small>成长+3 开心+2</small></button></td>
+          <td><button class="pet-btn" data-act="care" data-arg="pat">摸摸头 (免费)<br><small>逗小宠物开心</small></button></td>
+        </tr>
+      </table>
+
+      <div class="save-tools">
+        <div style="margin-bottom:0.18em;">
+          自动保存｜存档码：<b id="save-code-display"></b>
+        </div>
+        <div>
+          <input id="import-code" class="code-input" type="text" placeholder="输入存档码">
+          <button class="small-btn" data-act="importSave">恢复</button>
+          <button id="adopt-btn" class="small-btn" data-act="adoptNew">随机换新蛋</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 宠物子页 B：装扮小屋 -->
+    <div id="view-petshop" class="sub-view">
+      <div class="pet-device">
+        <div class="pet-bezel-top">★ 装扮小屋 ｜ 可用星星：<span id="shop-stars">0</span> ★</div>
+        <div class="pet-screen-inner">
+          <div id="shop-pixel-art"></div>
+        </div>
+      </div>
+
+      <div id="shop-msg" class="pet-bubble">「 用答对题赚到的 ★星星 给小宠物买新装扮吧！ 」</div>
+      <div id="shop-grid"></div>
     </div>
   </div>
 
@@ -686,12 +773,14 @@
     cats: { learn: $('cat-learn'), play: $('cat-play'), pet: $('cat-pet') },
     panels: { learn: $('panel-learn'), play: $('panel-play'), pet: $('panel-pet') },
     subs: {
-      math: $('sub-math'), ten: $('sub-ten'), pat: $('sub-pat'),
-      maze: $('sub-maze'), mem: $('sub-mem')
+      math: $('sub-math'), ten: $('sub-ten'), pat: $('sub-pat'), scale: $('sub-scale'),
+      maze: $('sub-maze'), mem: $('sub-mem'),
+      petcare: $('sub-petcare'), petshop: $('sub-petshop')
     },
     views: {
-      math: $('view-math'), ten: $('view-ten'), pat: $('view-pat'),
-      maze: $('view-maze'), mem: $('view-mem')
+      math: $('view-math'), ten: $('view-ten'), pat: $('view-pat'), scale: $('view-scale'),
+      maze: $('view-maze'), mem: $('view-mem'),
+      petcare: $('view-petcare'), petshop: $('view-petshop')
     },
 
     mathEasy: $('math-easy'),
@@ -716,6 +805,15 @@
     patFeedback: $('pat-feedback'),
     patNextWrap: $('pat-next-wrap'),
 
+    scaleCmp: $('scale-cmp'),
+    scaleBal: $('scale-bal'),
+    scaleHint: $('scale-hint'),
+    scaleStageWrap: $('scale-stage-wrap'),
+    scaleStage: $('scale-stage'),
+    scaleOptions: $('scale-options'),
+    scaleFeedback: $('scale-feedback'),
+    scaleNextWrap: $('scale-next-wrap'),
+
     mazeEasy: $('maze-easy'),
     mazeHard: $('maze-hard'),
     mazeHud: $('maze-hud'),
@@ -736,7 +834,12 @@
     petExpTxt: $('pet-exp-txt'),
     petHungerBar: $('pet-hunger-bar'),
     petHappyBar: $('pet-happy-bar'),
-    petDex: $('pet-dex')
+    petDex: $('pet-dex'),
+
+    shopStars: $('shop-stars'),
+    shopPixelArt: $('shop-pixel-art'),
+    shopMsg: $('shop-msg'),
+    shopGrid: $('shop-grid')
   };
 
   function setText(el, val) {
@@ -770,9 +873,9 @@
     petPx: 18
   };
 
-  var inited = { math: false, ten: false, pat: false, maze: false, mem: false, pet: false };
+  var inited = { math: false, ten: false, pat: false, scale: false, maze: false, mem: false, pet: false };
   var activeCat = 'learn';
-  var activeSub = { learn: 'math', play: 'maze' };
+  var activeSub = { learn: 'math', play: 'maze', pet: 'petcare' };
 
   function computeLayout() {
     var rawW = window.innerWidth || document.documentElement.clientWidth || 758;
@@ -795,7 +898,7 @@
     layout.nbSize = Math.max(22, Math.floor(Math.min(innerW * 0.095, panelH * 0.056)));
     layout.optH = Math.max(52, Math.floor(panelH * 0.14));
     layout.dpadH = Math.max(46, Math.floor(panelH * 0.108));
-    layout.petPx = Math.max(10, Math.floor(Math.min(innerW * 0.56, panelH * 0.30) / 16));
+    layout.petPx = Math.max(8, Math.floor(Math.min(innerW * 0.56, panelH * 0.27) / 20));
 
     DOM.panels.learn.style.minHeight = panelH + 'px';
     DOM.panels.play.style.minHeight = panelH + 'px';
@@ -805,6 +908,7 @@
     DOM.mathStageWrap.style.height = stageH;
     DOM.tenStageWrap.style.height = stageH;
     DOM.patStageWrap.style.height = Math.max(130, Math.floor(panelH * 0.34)) + 'px';
+    DOM.scaleStageWrap.style.height = stageH;
 
     for (var d = 0; d < DOM.dpadBtns.length; d++) {
       DOM.dpadBtns[d].style.height = layout.dpadH + 'px';
@@ -825,12 +929,22 @@
     mathStreak: 0,
     tenStreak: 0,
     patStreak: 0,
+    scaleStreak: 0,
     exp: 0,
     hunger: 5,
     happy: 5,
     petType: -1,     // 0..5，首次加载随机分配
-    dexMask: 0       // 位掩码，记录已养到满级的动物种类
+    dexMask: 0,      // 位掩码，记录已养到满级的动物种类
+    ownedDeco: 0,    // 位掩码，已购买的宠物装扮
+    wornDeco: 0,     // 位掩码，当前穿戴的宠物装扮
+    lastDay: ''      // 上次游玩日期（用于温和的隔天自然变饿机制）
   };
+  var petWokeHungry = false;
+
+  function getTodayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
 
   function pickRandomPetType(excludeIdx) {
     // 优先从未收集过的动物中随机挑选
@@ -863,17 +977,38 @@
           state.mathStreak = parsed.mathStreak || 0;
           state.tenStreak = parsed.tenStreak || 0;
           state.patStreak = parsed.patStreak || 0;
+          state.scaleStreak = parsed.scaleStreak || 0;
           state.exp = parsed.exp || 0;
           state.hunger = (typeof parsed.hunger === 'number') ? parsed.hunger : 5;
           state.happy = (typeof parsed.happy === 'number') ? parsed.happy : 5;
           state.petType = (typeof parsed.petType === 'number' && parsed.petType >= 0 && parsed.petType < SPECIES_LIST.length) ? parsed.petType : -1;
           state.dexMask = parsed.dexMask || 0;
+          state.ownedDeco = parsed.ownedDeco || 0;
+          state.wornDeco = parsed.wornDeco || 0;
+          state.lastDay = parsed.lastDay || '';
         }
       }
     } catch (e) {}
 
+    var today = getTodayKey();
+    var needSave = false;
     if (state.petType < 0) {
       state.petType = pickRandomPetType(-1);
+      needSave = true;
+    }
+    // 温和的隔天自然变饿：跨天首次打开时饱食/开心各自然 -2，保底 3（绝不饿死、不扣成长）
+    if (state.lastDay && state.lastDay !== today) {
+      if (state.hunger > 3) state.hunger = Math.max(3, state.hunger - 2);
+      if (state.happy > 3) state.happy = Math.max(3, state.happy - 2);
+      petWokeHungry = true;
+      state.lastDay = today;
+      needSave = true;
+    } else if (!state.lastDay) {
+      state.lastDay = today;
+      needSave = true;
+    }
+
+    if (needSave) {
       saveState();
     } else {
       updateGlobalUI();
@@ -895,8 +1030,9 @@
     setText(DOM.btnCookie, state.cookie);
     setText(DOM.btnToy, state.toy);
     setText(DOM.btnHeart, state.heart);
-    // 存档码: stars-cookie-toy-heart-exp-petType-dexMask（兼容旧5段码恢复）
-    setText(DOM.saveCode, [state.stars, state.cookie, state.toy, state.heart, state.exp, state.petType, state.dexMask].join('-'));
+    setText(DOM.shopStars, state.stars);
+    // 存档码: stars-cookie-toy-heart-exp-petType-dexMask-ownedDeco-wornDeco（兼容旧5段/7段码）
+    setText(DOM.saveCode, [state.stars, state.cookie, state.toy, state.heart, state.exp, state.petType, state.dexMask, state.ownedDeco, state.wornDeco].join('-'));
   }
 
   function switchCat(cat) {
@@ -911,15 +1047,17 @@
     if (cat === 'pet') {
       inited.pet = true;
       renderPet(false);
+      if (activeSub.pet === 'petshop') renderShop();
     } else {
       ensureSubInit(activeSub[cat]);
     }
   }
 
   function switchSub(sub) {
-    var cat = (sub === 'maze' || sub === 'mem') ? 'play' : 'learn';
+    var cat = (sub === 'maze' || sub === 'mem') ? 'play' : ((sub === 'petcare' || sub === 'petshop') ? 'pet' : 'learn');
     activeSub[cat] = sub;
-    var list = (cat === 'learn') ? ['math', 'ten', 'pat'] : ['maze', 'mem'];
+    var list = (cat === 'learn') ? ['math', 'ten', 'pat', 'scale']
+             : ((cat === 'play') ? ['maze', 'mem'] : ['petcare', 'petshop']);
     for (var i = 0; i < list.length; i++) {
       var s = list[i];
       var on = (s === sub);
@@ -933,8 +1071,11 @@
     if (sub === 'math' && !inited.math) { inited.math = true; newMathQuestion(); }
     else if (sub === 'ten' && !inited.ten) { inited.ten = true; newTenQuestion(); }
     else if (sub === 'pat' && !inited.pat) { inited.pat = true; newPatternQuestion(); }
+    else if (sub === 'scale' && !inited.scale) { inited.scale = true; newScaleQuestion(); }
     else if (sub === 'maze' && !inited.maze) { inited.maze = true; initMaze(2); }
     else if (sub === 'mem' && !inited.mem) { inited.mem = true; initMemory(12); }
+    else if (sub === 'petcare') { inited.pet = true; renderPet(false); }
+    else if (sub === 'petshop') { inited.pet = true; renderPet(false); renderShop(); }
   }
 
   // ==========================================
@@ -1228,6 +1369,185 @@
       DOM.patNextWrap.style.display = 'block';
     } else {
       setText(DOM.patFeedback, '再从头念一遍顺序看看哦 ~');
+    }
+  }
+
+  // ==========================================
+  // 5B. 模块 1D：天平称重 / 比多少（SVG 静态高对比天平）
+  // ==========================================
+  var scaleMode = 'compare'; // 'compare' 或 'balance'
+  var scaleL = 3;
+  var scaleR = 5;
+  var scaleAnswer = 'R';     // compare: 'L'/'E'/'R'; balance: 差值数字
+  var scaleLightSide = 'L';  // balance 模式下较轻的一边
+  var scaleAnswered = false;
+
+  function setScaleMode(mode) {
+    scaleMode = mode;
+    DOM.scaleCmp.className = (mode === 'compare') ? 'small-btn active' : 'small-btn';
+    DOM.scaleBal.className = (mode === 'balance') ? 'small-btn active' : 'small-btn';
+    setText(DOM.scaleHint, (mode === 'compare')
+      ? '看一看左右两盘积木，哪边更重？每答对 2 题得 1 块饼干！'
+      : '轻的那边再放几块积木，天平就平啦？每答对 2 题得 1 块饼干！');
+    newScaleQuestion();
+  }
+
+  function buildPanBlocksSVG(cx, panY, count, showQMark, extraFilled) {
+    // 每排最多 4 块积木，最多 2 排（共 8 块），清晰大方块
+    var bw = 20, bh = 20, gap = 4;
+    var totalItems = count + (showQMark ? 1 : 0) + (extraFilled || 0);
+    var out = '';
+    for (var i = 0; i < totalItems; i++) {
+      var row = Math.floor(i / 4);
+      var col = i % 4;
+      var colsInRow = Math.min(4, totalItems - row * 4);
+      var rowW = colsInRow * bw + (colsInRow - 1) * gap;
+      var x = cx - rowW / 2 + col * (bw + gap);
+      var y = panY - 6 - (row + 1) * bh - row * gap;
+
+      if (i < count) {
+        out += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + bh + '" fill="#000000" stroke="#000000" stroke-width="2"/>';
+      } else if (showQMark && i === count) {
+        out += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + bh + '" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-dasharray="4,2"/>';
+        out += '<text x="' + (x + bw / 2) + '" y="' + (y + 15) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">?</text>';
+      } else {
+        out += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + bh + '" fill="#ffffff" stroke="#000000" stroke-width="3"/>';
+        out += '<text x="' + (x + bw / 2) + '" y="' + (y + 15) + '" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">★</text>';
+      }
+    }
+    return out;
+  }
+
+  function renderScaleStage() {
+    // tilt: -1 左重下沉, 0 水平平衡, +1 右重下沉
+    var tilt = 0;
+    if (scaleMode === 'compare') {
+      if (scaleAnswered) {
+        tilt = (scaleL > scaleR) ? -1 : ((scaleR > scaleL) ? 1 : 0);
+      } else {
+        tilt = 0; // 未答前保持水平，让孩子数积木自己判断
+      }
+    } else {
+      if (scaleAnswered) {
+        tilt = 0; // 补平衡后立刻变水平！
+      } else {
+        tilt = (scaleL > scaleR) ? -1 : 1;
+      }
+    }
+
+    var ly = 112 - tilt * 18;
+    var ry = 112 + tilt * 18;
+    var showQLeft = (scaleMode === 'balance' && scaleLightSide === 'L' && !scaleAnswered);
+    var showQRight = (scaleMode === 'balance' && scaleLightSide === 'R' && !scaleAnswered);
+    var addLeft = (scaleMode === 'balance' && scaleLightSide === 'L' && scaleAnswered) ? scaleAnswer : 0;
+    var addRight = (scaleMode === 'balance' && scaleLightSide === 'R' && scaleAnswered) ? scaleAnswer : 0;
+
+    var leftLabel = (scaleMode === 'balance' && scaleLightSide === 'L')
+      ? ('左：' + scaleL + ' + ' + (scaleAnswered ? scaleAnswer : '?'))
+      : ('左：' + scaleL + ' 块');
+    var rightLabel = (scaleMode === 'balance' && scaleLightSide === 'R')
+      ? ('右：' + scaleR + ' + ' + (scaleAnswered ? scaleAnswer : '?'))
+      : ('右：' + scaleR + ' 块');
+
+    var svgW = Math.min(layout.appW - 18, Math.floor(layout.panelH * 0.68));
+    var svgH = Math.floor(svgW * 0.52);
+
+    var svg = '<div class="scale-svg-wrap"><svg width="' + svgW + '" height="' + svgH + '" viewBox="0 0 360 186">';
+    // 底座与支点三角
+    svg += '<rect x="120" y="168" width="120" height="10" fill="#000000"/>';
+    svg += '<polygon points="180,114 152,168 208,168" fill="#ffffff" stroke="#000000" stroke-width="5"/>';
+    // 杠杆横梁
+    svg += '<line x1="78" y1="' + ly + '" x2="282" y2="' + ry + '" stroke="#000000" stroke-width="6"/>';
+    svg += '<circle cx="180" cy="112" r="7" fill="#000000"/>';
+    // 左右托盘
+    svg += '<line x1="28" y1="' + (ly - 4) + '" x2="132" y2="' + (ly - 4) + '" stroke="#000000" stroke-width="5"/>';
+    svg += '<line x1="228" y1="' + (ry - 4) + '" x2="332" y2="' + (ry - 4) + '" stroke="#000000" stroke-width="5"/>';
+    // 托盘上的积木
+    svg += buildPanBlocksSVG(80, ly - 4, scaleL, showQLeft, addLeft);
+    svg += buildPanBlocksSVG(280, ry - 4, scaleR, showQRight, addRight);
+    // 下方数字标注
+    svg += '<text x="80" y="' + (ly + 24) + '" text-anchor="middle" font-size="18" font-weight="bold" fill="#000000">' + leftLabel + '</text>';
+    svg += '<text x="280" y="' + (ry + 24) + '" text-anchor="middle" font-size="18" font-weight="bold" fill="#000000">' + rightLabel + '</text>';
+    if (scaleAnswered && tilt === 0) {
+      svg += '<text x="180" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#000000">★ 平衡啦！ ★</text>';
+    }
+    svg += '</svg></div>';
+    DOM.scaleStage.innerHTML = svg;
+  }
+
+  function newScaleQuestion() {
+    scaleAnswered = false;
+    setText(DOM.scaleFeedback, '');
+    DOM.scaleNextWrap.style.display = 'none';
+
+    var optHTML = '<table class="opt-table"><tr>';
+    if (scaleMode === 'compare') {
+      if (Math.random() < 0.22) {
+        scaleL = Math.floor(Math.random() * 6) + 2;
+        scaleR = scaleL;
+        scaleAnswer = 'E';
+      } else {
+        scaleL = Math.floor(Math.random() * 8) + 1;
+        scaleR = Math.floor(Math.random() * 8) + 1;
+        if (scaleL === scaleR) scaleR = (scaleR % 8) + 1;
+        scaleAnswer = (scaleL > scaleR) ? 'L' : 'R';
+      }
+      optHTML += '<td><button class="scale-opt-btn" style="height:' + layout.optH + 'px;" data-act="scaleAns" data-arg="L">左边重</button></td>';
+      optHTML += '<td><button class="scale-opt-btn" style="height:' + layout.optH + 'px;" data-act="scaleAns" data-arg="E">一样重</button></td>';
+      optHTML += '<td><button class="scale-opt-btn" style="height:' + layout.optH + 'px;" data-act="scaleAns" data-arg="R">右边重</button></td>';
+    } else {
+      var heavy = Math.floor(Math.random() * 6) + 3; // 3..8
+      var diff = Math.floor(Math.random() * Math.min(5, heavy - 1)) + 1; // 1..5
+      var light = heavy - diff;
+      if (Math.random() < 0.5) {
+        scaleL = heavy;
+        scaleR = light;
+        scaleLightSide = 'R';
+      } else {
+        scaleL = light;
+        scaleR = heavy;
+        scaleLightSide = 'L';
+      }
+      scaleAnswer = diff;
+
+      var opts = [diff];
+      while (opts.length < 3) {
+        var fk = diff + (Math.floor(Math.random() * 5) - 2);
+        if (fk >= 1 && fk <= 7 && opts.indexOf(fk) === -1) opts.push(fk);
+      }
+      shuffle(opts);
+      for (var i = 0; i < opts.length; i++) {
+        optHTML += '<td><button class="opt-btn" style="height:' + layout.optH + 'px;" data-act="scaleAns" data-arg="' + opts[i] + '">' + opts[i] + '</button></td>';
+      }
+    }
+    optHTML += '</tr></table>';
+    DOM.scaleOptions.innerHTML = optHTML;
+    renderScaleStage();
+  }
+
+  function checkScale(arg) {
+    if (scaleAnswered) return;
+    var ok = (scaleMode === 'compare') ? (arg === scaleAnswer) : (parseInt(arg, 10) === scaleAnswer);
+    if (ok) {
+      scaleAnswered = true;
+      renderScaleStage();
+      state.stars += 1;
+      state.scaleStreak += 1;
+      var msg = (scaleMode === 'compare')
+        ? ('★ 答对啦！' + (scaleAnswer === 'L' ? '左边' : (scaleAnswer === 'R' ? '右边' : '两边一样')) + (scaleAnswer === 'E' ? '重！' : '更重！'))
+        : ('★ 答对啦！再放 ' + scaleAnswer + ' 块就平衡啦！');
+      if (state.scaleStreak >= 2) {
+        state.scaleStreak = 0;
+        state.cookie += 1;
+        msg += ' 奖励【饼干 +1】！';
+      } else {
+        msg += '（再答对1题得饼干）';
+      }
+      saveState();
+      setText(DOM.scaleFeedback, msg);
+      DOM.scaleNextWrap.style.display = 'block';
+    } else {
+      setText(DOM.scaleFeedback, (scaleMode === 'compare') ? '数一数两边各有几块积木哦 ~' : '算一算两边相差几块哦 ~');
     }
   }
 
@@ -1796,18 +2116,19 @@
       }
     }
     memWon = true;
-    var reward = (memTotal === 16) ? 3 : 2;
-    state.stars += reward;
-    state.heart += reward;
+    var starReward = (memTotal === 16) ? 4 : 3;
+    var heartReward = (memTotal === 16) ? 2 : 1;
+    state.stars += starReward;
+    state.heart += heartReward;
     saveState();
-    setText(DOM.memStatus, '★ 全部配对成功！奖励【爱心 +' + reward + '】！');
+    setText(DOM.memStatus, '★ 全部配对成功！奖励【爱心 +' + heartReward + '、星星 +' + starReward + '】！');
     DOM.memWinWrap.style.display = 'block';
   }
 
   // ==========================================
   // 8. 模块 3：多动物精美宠物蛋（6种动物 × 16×16 像素画）
   // ==========================================
-  var PET_EXP_THRESHOLDS = [0, 5, 15, 30, 45];
+  var PET_EXP_THRESHOLDS = [0, 6, 18, 38, 65];
 
   var PET_SPECIES = [
     {
@@ -2436,6 +2757,117 @@
     }
   ];
 
+  // 宠物装扮小屋商品清单（6款纯黑白像素叠加装扮，按价格梯度排列，总计88★）
+  var PET_DECOS = [
+    { bit: 1, slot: 'head',   price: 8,  icon: '▶◀', name: '蝴蝶结' },
+    { bit: 0, slot: 'head',   price: 10, icon: '★',   name: '小皇冠' },
+    { bit: 2, slot: 'face',   price: 12, icon: '■-■', name: '酷墨镜' },
+    { bit: 4, slot: 'side',   price: 15, icon: '※',   name: '小花盆' },
+    { bit: 5, slot: 'aura',   price: 18, icon: '☆',   name: '星光环' },
+    { bit: 3, slot: 'bg',     price: 25, icon: '▲',   name: '小房子' }
+  ];
+
+  // 各物种各阶段墨镜所处 20x20 画布纵坐标（避开或贴合眼睛）
+  var GLASSES_ROW = {
+    dino:    [7, 6, 5, 6, 6],
+    cat:     [7, 7, 7, 6, 7],
+    rabbit:  [7, 8, 7, 7, 7],
+    panda:   [7, 6, 6, 6, 6],
+    penguin: [7, 6, 6, 6, 6],
+    dog:     [7, 5, 6, 6, 6]
+  };
+
+  function buildPetCanvasHTML(sp, stageIdx, sz) {
+    // 20x20 像素画布：动物 16x16 居中放在 (2..17, 2..17)，留出装扮空间
+    var grid = [];
+    var r, c;
+    for (r = 0; r < 20; r++) {
+      var row = [];
+      for (c = 0; c < 20; c++) row.push(0);
+      grid.push(row);
+    }
+
+    function setPx(y, x, val) {
+      if (y >= 0 && y < 20 && x >= 0 && x < 20) grid[y][x] = val;
+    }
+
+    // 1. 底层背景：小房子（bit 3）
+    if (state.wornDeco & (1 << 3)) {
+      // 屋顶斜檐（左右两侧上方，不遮挡中央头饰）
+      for (var k = 0; k < 5; k++) {
+        setPx(4 - k, k, 1);
+        setPx(4 - k, 19 - k, 1);
+      }
+      for (c = 5; c <= 14; c++) setPx(0, c, 1);
+      // 两侧墙壁 & 地板
+      for (r = 5; r <= 19; r++) { setPx(r, 0, 1); setPx(r, 19, 1); }
+      for (c = 0; c < 20; c++) setPx(19, c, 1);
+      // 左侧小窗格
+      setPx(9, 1, 1); setPx(10, 1, 1); setPx(9, 2, 1); setPx(10, 2, 1);
+    }
+
+    // 2. 放置 16x16 宠物主体
+    var art = sp.art[stageIdx];
+    for (r = 0; r < 16; r++) {
+      var rowStr = art[r];
+      for (c = 0; c < 16; c++) {
+        if (rowStr.charAt(c) === '1') grid[r + 2][c + 2] = 1;
+      }
+    }
+
+    // 3. 头饰：小皇冠（bit 0）或蝴蝶结（bit 1）
+    if (state.wornDeco & (1 << 0)) {
+      var crownPts = [[0,7],[0,10],[0,13],[1,7],[1,8],[1,10],[1,12],[1,13],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[2,13]];
+      for (var cp = 0; cp < crownPts.length; cp++) setPx(crownPts[cp][0], crownPts[cp][1], 1);
+    } else if (state.wornDeco & (1 << 1)) {
+      var bowPts = [[0,6],[0,7],[0,12],[0,13],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,12],[1,13],[2,6],[2,7],[2,12],[2,13]];
+      for (var bp = 0; bp < bowPts.length; bp++) setPx(bowPts[bp][0], bowPts[bp][1], 1);
+    }
+
+    // 4. 脸饰：酷墨镜（bit 2）
+    if (state.wornDeco & (1 << 2)) {
+      var gy = (GLASSES_ROW[sp.key] && GLASSES_ROW[sp.key][stageIdx]) ? GLASSES_ROW[sp.key][stageIdx] : 7;
+      for (c = 5; c <= 14; c++) setPx(gy, c, 1);
+      for (c = 6; c <= 8; c++) setPx(gy + 1, c, 1);
+      for (c = 11; c <= 13; c++) setPx(gy + 1, c, 1);
+      // 镜片高光白点，更有墨镜质感
+      setPx(gy, 6, 0);
+      setPx(gy, 11, 0);
+    }
+
+    // 5. 两侧摆件：小花盆（bit 4）
+    if (state.wornDeco & (1 << 4)) {
+      var flPts = [
+        [14,1],[15,0],[15,1],[15,2],[16,1],[17,1],[18,0],[18,1],[18,2],[19,1],
+        [14,18],[15,17],[15,18],[15,19],[16,18],[17,18],[18,17],[18,18],[18,19],[19,18]
+      ];
+      for (var fp = 0; fp < flPts.length; fp++) setPx(flPts[fp][0], flPts[fp][1], 1);
+    }
+
+    // 6. 星星光环（bit 5）
+    if (state.wornDeco & (1 << 5)) {
+      var spPts = [
+        [1,2],[2,1],[2,2],[2,3],[3,2],
+        [1,17],[2,16],[2,17],[2,18],[3,17],
+        [10,1],[11,0],[11,1],[11,2],[12,1],
+        [10,18],[11,17],[11,18],[11,19],[12,18]
+      ];
+      for (var sIdx = 0; sIdx < spPts.length; sIdx++) setPx(spPts[sIdx][0], spPts[sIdx][1], 1);
+    }
+
+    var styleAttr = 'style="width:' + sz + 'px;height:' + sz + 'px;"';
+    var html = '<table class="pixel-table">';
+    for (r = 0; r < 20; r++) {
+      html += '<tr>';
+      for (c = 0; c < 20; c++) {
+        html += '<td class="' + (grid[r][c] ? 'px-on' : 'px-off') + '" ' + styleAttr + '></td>';
+      }
+      html += '</tr>';
+    }
+    html += '</table>';
+    return html;
+  }
+
   var renderedPetKey = '';
   var adoptConfirmStep = 0;
 
@@ -2482,24 +2914,12 @@
 
     setText(DOM.petStageName, '阶段 ' + (stageIdx + 1) + '：' + sp.stages[stageIdx]);
 
-    var artKey = state.petType + '-' + stageIdx + '-' + layout.petPx;
+    var artKey = state.petType + '-' + stageIdx + '-' + state.wornDeco + '-' + layout.petPx;
     if (forceArt || renderedPetKey !== artKey) {
       renderedPetKey = artKey;
-      var art = sp.art[stageIdx];
-      var sz = layout.petPx;
-      var styleAttr = 'style="width:' + sz + 'px;height:' + sz + 'px;"';
-      var html = '<table class="pixel-table">';
-      for (var r = 0; r < art.length; r++) {
-        html += '<tr>';
-        var rowStr = art[r];
-        for (var c = 0; c < rowStr.length; c++) {
-          var cls = (rowStr.charAt(c) === '1') ? 'px-on' : 'px-off';
-          html += '<td class="' + cls + '" ' + styleAttr + '></td>';
-        }
-        html += '</tr>';
-      }
-      html += '</table>';
+      var html = buildPetCanvasHTML(sp, stageIdx, layout.petPx);
       DOM.petPixelArt.innerHTML = html;
+      DOM.shopPixelArt.innerHTML = html;
     }
 
     if (stageIdx < maxStage) {
@@ -2516,8 +2936,78 @@
 
     setText(DOM.petHungerBar, makeBar(state.hunger, 10));
     setText(DOM.petHappyBar, makeBar(state.happy, 10));
+    if (petWokeHungry) {
+      petWokeHungry = false;
+      setText(DOM.petMsg, '「 新的一天啦！小宠物有点想吃饼干和玩玩具了哦~ 」');
+    }
     renderPetDex();
     updateGlobalUI();
+  }
+
+  function renderShop() {
+    setText(DOM.shopStars, state.stars);
+    var html = '<table class="shop-table">';
+    for (var i = 0; i < PET_DECOS.length; i += 2) {
+      html += '<tr>';
+      for (var j = 0; j < 2; j++) {
+        var d = PET_DECOS[i + j];
+        var owned = (state.ownedDeco & (1 << d.bit)) !== 0;
+        var worn = (state.wornDeco & (1 << d.bit)) !== 0;
+        var cls = worn ? 'shop-btn worn' : 'shop-btn';
+        var sub = !owned ? ('★ ' + d.price + ' 星星购买')
+                : (worn ? '✓ 已穿戴（点此卸下）' : '已拥有（点此戴上）');
+        html += '<td><button class="' + cls + '" data-act="shopItem" data-arg="' + d.bit + '">' +
+                d.icon + ' ' + d.name + '<br><small>' + sub + '</small></button></td>';
+      }
+      html += '</tr>';
+    }
+    html += '</table>';
+    DOM.shopGrid.innerHTML = html;
+  }
+
+  function handleShopItem(bit) {
+    var item = null;
+    for (var i = 0; i < PET_DECOS.length; i++) {
+      if (PET_DECOS[i].bit === bit) { item = PET_DECOS[i]; break; }
+    }
+    if (!item) return;
+
+    var mask = 1 << bit;
+    var owned = (state.ownedDeco & mask) !== 0;
+    var worn = (state.wornDeco & mask) !== 0;
+
+    if (!owned) {
+      if (state.stars < item.price) {
+        setText(DOM.shopMsg, '「 星星不够哦！买【' + item.name + '】需要 ' + item.price + ' 颗星星，快去答题赚星星吧！ 」');
+        return;
+      }
+      state.stars -= item.price;
+      state.ownedDeco |= mask;
+      // 同槽位头饰互斥切换
+      if (item.slot === 'head') {
+        state.wornDeco &= ~((1 << 0) | (1 << 1));
+      }
+      state.wornDeco |= mask;
+      saveState();
+      renderPet(true);
+      renderShop();
+      setText(DOM.shopMsg, '「 ★ 买下【' + item.name + '】并帮小宠物戴上啦！真好看！ 」');
+    } else if (worn) {
+      state.wornDeco &= ~mask;
+      saveState();
+      renderPet(true);
+      renderShop();
+      setText(DOM.shopMsg, '「 已帮小宠物摘下【' + item.name + '】！ 」');
+    } else {
+      if (item.slot === 'head') {
+        state.wornDeco &= ~((1 << 0) | (1 << 1));
+      }
+      state.wornDeco |= mask;
+      saveState();
+      renderPet(true);
+      renderShop();
+      setText(DOM.shopMsg, '「 帮小宠物换上了【' + item.name + '】！萌萌哒！ 」');
+    }
   }
 
   function carePet(action) {
@@ -2541,9 +3031,9 @@
         return;
       }
       state.toy -= 1;
-      state.exp += 2;
+      state.exp += 3;
       state.happy = Math.min(10, state.happy + 2);
-      msg = '玩玩具玩得好开心呀！(成长+2)';
+      msg = '玩玩具玩得好开心呀！(成长+3)';
     } else if (action === 'heart') {
       if (state.heart <= 0) {
         setText(DOM.petMsg, '「 没有爱心啦！去玩【规律推理】或【记忆翻牌】赢爱心吧！ 」');
@@ -2592,7 +3082,7 @@
     var val = DOM.importCode.value;
     if (!val) return;
     var parts = val.replace(/\s+/g, '').split('-');
-    if (parts.length !== 5 && parts.length !== 7) {
+    if (parts.length !== 5 && parts.length !== 7 && parts.length !== 9) {
       setText(DOM.petMsg, '「 存档码格式不对哦（例如 5-2-1-1-10） 」');
       return;
     }
@@ -2610,12 +3100,17 @@
     state.toy = nums[2];
     state.heart = nums[3];
     state.exp = nums[4];
-    if (nums.length === 7) {
+    if (nums.length >= 7) {
       state.petType = nums[5] % SPECIES_LIST.length;
       state.dexMask = nums[6];
     }
+    if (nums.length === 9) {
+      state.ownedDeco = nums[7];
+      state.wornDeco = nums[8];
+    }
     saveState();
     renderPet(true);
+    if (activeSub.pet === 'petshop') renderShop();
     DOM.importCode.value = '';
     setText(DOM.petMsg, '「 ★ 进度恢复成功！ 」');
   }
@@ -2642,6 +3137,9 @@
     else if (act === 'patDiff') setPatDiff(arg);
     else if (act === 'patAns') checkPattern(parseInt(arg, 10));
     else if (act === 'patNext') newPatternQuestion();
+    else if (act === 'scaleMode') setScaleMode(arg);
+    else if (act === 'scaleAns') checkScale(arg);
+    else if (act === 'scaleNext') newScaleQuestion();
     else if (act === 'mazeInit') initMaze(parseInt(arg, 10));
     else if (act === 'mazeReset') initMaze(worldDim);
     else if (act === 'move') {
@@ -2652,6 +3150,7 @@
     else if (act === 'memReset') initMemory(memTotal);
     else if (act === 'memCard') clickCard(parseInt(arg, 10));
     else if (act === 'care') carePet(arg);
+    else if (act === 'shopItem') handleShopItem(parseInt(arg, 10));
     else if (act === 'adoptNew') adoptNewEgg();
     else if (act === 'importSave') importSaveCode();
   }
@@ -2687,6 +3186,7 @@
       if (inited.math) renderMathStage();
       if (inited.ten) renderTenStage();
       if (inited.pat) renderPatternStage();
+      if (inited.scale) renderScaleStage();
       if (inited.maze) buildRoomDOM();
       if (inited.mem) buildMemoryDOM();
       if (inited.pet) renderPet(true);

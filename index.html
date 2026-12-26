@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>宝宝墨水屏乐园 2.1</title>
+<title>宝宝墨水屏乐园 3.0</title>
 <style>
   /* 墨水屏专属样式：纯黑白、粗边框、零动画、自适应老Kindle竖屏高DPI */
   * {
@@ -25,41 +25,41 @@
   .app-wrap {
     width: 100%;
     margin: 0 auto;
-    padding: 0.22em;
+    padding: 0.2em;
   }
 
   /* 顶部资源状态栏 */
   .status-bar {
     width: 100%;
     border: 3px solid #000000;
-    padding: 0.22em 0.12em;
-    margin-bottom: 0.22em;
-    font-size: 0.62em;
+    padding: 0.2em 0.1em;
+    margin-bottom: 0.2em;
+    font-size: 0.6em;
     font-weight: bold;
     background: #ffffff;
     line-height: 1.25;
   }
   .status-item {
     display: inline-block;
-    margin: 0 0.35em;
+    margin: 0 0.34em;
   }
 
-  /* 顶部4栏导航 */
-  .nav-bar {
+  /* 一级分组导航（3大类，宽大好点） */
+  .cat-bar {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0.1em 0;
-    margin: 0 0 0.22em 0;
+    margin: 0 0 0.2em 0;
     table-layout: fixed;
   }
-  .nav-bar td {
-    width: 25%;
+  .cat-bar td {
+    width: 33.33%;
     padding: 0;
   }
-  .nav-btn {
+  .cat-btn {
     width: 100%;
-    padding: 0.38em 0.05em;
-    font-size: 0.68em;
+    padding: 0.34em 0.05em;
+    font-size: 0.7em;
     font-weight: bold;
     background: #ffffff;
     color: #000000;
@@ -67,7 +67,33 @@
     cursor: pointer;
     line-height: 1.2;
   }
-  .nav-btn.active {
+  .cat-btn.active {
+    background: #000000;
+    color: #ffffff;
+  }
+
+  /* 二级子模块切换条（仅在分组内显示） */
+  .sub-nav {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0.1em 0;
+    margin: 0 0 0.24em 0;
+    table-layout: fixed;
+    padding-bottom: 0.2em;
+    border-bottom: 3px solid #000000;
+  }
+  .sub-nav-btn {
+    width: 100%;
+    padding: 0.26em 0.05em;
+    font-size: 0.6em;
+    font-weight: bold;
+    background: #ffffff;
+    color: #000000;
+    border: 3px solid #000000;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .sub-nav-btn.active {
     background: #000000;
     color: #ffffff;
   }
@@ -76,25 +102,31 @@
   .panel {
     display: none;
     border: 4px solid #000000;
-    padding: 0.28em 0.22em;
+    padding: 0.24em 0.2em;
     background: #ffffff;
   }
   .panel.active {
     display: block;
   }
+  .sub-view {
+    display: none;
+  }
+  .sub-view.active {
+    display: block;
+  }
 
-  /* 子功能栏与通用按钮 */
+  /* 通用控件 */
   .sub-header {
-    margin-bottom: 0.26em;
+    margin-bottom: 0.2em;
   }
   .small-btn {
-    padding: 0.28em 0.52em;
-    font-size: 0.62em;
+    padding: 0.24em 0.46em;
+    font-size: 0.56em;
     font-weight: bold;
     background: #ffffff;
     color: #000000;
     border: 3px solid #000000;
-    margin: 0.08em 0.14em;
+    margin: 0.06em 0.1em;
     cursor: pointer;
     line-height: 1.2;
   }
@@ -103,33 +135,50 @@
     color: #ffffff;
   }
   .primary-btn {
-    padding: 0.38em 1.2em;
-    font-size: 0.82em;
+    padding: 0.34em 1.15em;
+    font-size: 0.78em;
     font-weight: bold;
     background: #000000;
     color: #ffffff;
     border: 4px solid #000000;
-    margin-top: 0.2em;
+    margin-top: 0.16em;
     cursor: pointer;
     line-height: 1.2;
   }
   .hint-line {
-    font-size: 0.56em;
-    margin-bottom: 0.24em;
+    font-size: 0.54em;
+    margin-bottom: 0.2em;
     line-height: 1.3;
   }
   .feedback-bar {
-    min-height: 1.45em;
-    font-size: 0.68em;
+    min-height: 1.4em;
+    font-size: 0.64em;
     font-weight: bold;
-    margin: 0.24em 0 0.16em 0;
+    margin: 0.2em 0 0.12em 0;
     line-height: 1.3;
   }
+  .opt-table {
+    width: 96%;
+    margin: 0.16em auto;
+    border-collapse: separate;
+    border-spacing: 0.26em 0;
+    table-layout: fixed;
+  }
+  .opt-btn {
+    width: 100%;
+    font-size: 1.5em;
+    font-weight: bold;
+    background: #ffffff;
+    color: #000000;
+    border: 5px solid #000000;
+    cursor: pointer;
+    line-height: 1;
+  }
 
-  /* ====== 模块 1：数字积木 ====== */
+  /* ====== 数学模块通用舞台（积木加法 / 凑十 / 规律推理） ====== */
   .stage-box {
     width: 100%;
-    margin-bottom: 0.32em;
+    margin-bottom: 0.24em;
     border-top: 3px dashed #000000;
     border-bottom: 3px dashed #000000;
   }
@@ -141,17 +190,17 @@
   .stage-center td {
     vertical-align: middle;
     text-align: center;
-    padding: 0.2em 0;
+    padding: 0.16em 0;
   }
   .block-group {
     display: inline-block;
     vertical-align: bottom;
-    margin: 0 0.22em;
+    margin: 0 0.16em;
   }
   .block-col {
     display: inline-block;
     vertical-align: bottom;
-    margin: 0 0.08em;
+    margin: 0 0.06em;
   }
   .nb-unit {
     border: 4px solid #000000;
@@ -164,34 +213,85 @@
     background: #000000;
     color: #ffffff;
   }
+  .nb-unit.filled {
+    background: #000000;
+    color: #ffffff;
+  }
+  .nb-unit.empty-slot {
+    border: 4px dashed #000000;
+    background: #ffffff;
+    color: #000000;
+  }
   .math-sign {
     display: inline-block;
     vertical-align: middle;
-    font-size: 1.6em;
+    font-size: 1.35em;
     font-weight: bold;
-    margin: 0 0.18em 0.6em 0.18em;
+    margin: 0 0.14em 0.45em 0.14em;
   }
-  .opt-table {
-    width: 96%;
-    margin: 0.18em auto;
-    border-collapse: separate;
-    border-spacing: 0.28em 0;
-    table-layout: fixed;
-  }
-  .opt-btn {
-    width: 100%;
-    font-size: 1.55em;
+  .eq-banner {
+    font-size: 0.95em;
     font-weight: bold;
-    background: #ffffff;
-    color: #000000;
-    border: 5px solid #000000;
-    cursor: pointer;
-    line-height: 1;
+    margin-top: 0.24em;
+    letter-spacing: 0.06em;
   }
 
-  /* ====== 模块 2：走迷宫 ====== */
+  /* 凑十好朋友十格阵 */
+  .ten-frame {
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 0.14em;
+  }
+  .ten-cell {
+    border: 4px solid #000000;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: bold;
+  }
+  .ten-cell.have {
+    background: #000000;
+    color: #ffffff;
+  }
+  .ten-cell.need {
+    background: #ffffff;
+    color: #000000;
+    border: 4px dashed #000000;
+  }
+
+  /* 规律推理序列卡片 */
+  .pat-table {
+    margin: 0 auto;
+    border-collapse: separate;
+    border-spacing: 0.12em;
+  }
+  .pat-cell {
+    border: 4px solid #000000;
+    background: #ffffff;
+    color: #000000;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: bold;
+  }
+  .pat-cell.qmark {
+    border: 5px dashed #000000;
+    background: #ffffff;
+  }
+
+  /* ====== 迷宫大冒险（分区域房间 + 宝物 + 怪物） ====== */
+  .maze-hud {
+    font-size: 0.56em;
+    font-weight: bold;
+    margin-bottom: 0.16em;
+    padding: 0.14em 0.2em;
+    border: 2px solid #000000;
+    line-height: 1.3;
+  }
+  .maze-legend {
+    font-size: 0.48em;
+    margin-bottom: 0.12em;
+  }
   .maze-table {
-    margin: 0.18em auto 0.3em auto;
+    margin: 0.12em auto 0.22em auto;
     border-collapse: collapse;
     border: 4px solid #000000;
   }
@@ -206,17 +306,27 @@
   }
   .maze-path {
     background-color: #ffffff;
+    color: #000000;
+  }
+  .maze-door {
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px dashed #000000;
+  }
+  .maze-monster {
+    background-color: #000000;
+    color: #ffffff;
   }
   .dpad-table {
-    width: 86%;
-    margin: 0.22em auto 0 auto;
+    width: 84%;
+    margin: 0.16em auto 0 auto;
     border-collapse: separate;
-    border-spacing: 0.22em;
+    border-spacing: 0.18em;
     table-layout: fixed;
   }
   .dpad-btn {
     width: 100%;
-    font-size: 1.25em;
+    font-size: 1.2em;
     font-weight: bold;
     background: #ffffff;
     color: #000000;
@@ -225,12 +335,12 @@
     line-height: 1;
   }
 
-  /* ====== 模块 3：记忆翻牌 ====== */
+  /* ====== 记忆翻牌（12张起步 + 自动翻回） ====== */
   .mem-table {
     width: 96%;
-    margin: 0.16em auto;
+    margin: 0.12em auto;
     border-collapse: separate;
-    border-spacing: 0.22em;
+    border-spacing: 0.18em;
     table-layout: fixed;
   }
   .mem-card {
@@ -241,44 +351,51 @@
     text-align: center;
     vertical-align: middle;
     cursor: pointer;
-    padding: 0.08em;
+    padding: 0.06em;
   }
   .mem-card.hidden {
     background: #ffffff;
     border: 4px solid #000000;
-    font-size: 1.45em;
+    font-size: 1.35em;
   }
   .mem-card.open {
     background: #ffffff;
     border: 6px solid #000000;
   }
-  /* 减少大面积纯黑块，降低老款墨水屏残影 */
   .mem-card.matched {
     background: #ffffff;
     color: #000000;
     border: 6px double #000000;
   }
   .card-sym {
-    font-size: 1.35em;
-    line-height: 1.1;
+    font-size: 1.25em;
+    line-height: 1.05;
   }
   .card-lbl {
-    font-size: 0.58em;
-    margin-top: 0.12em;
+    font-size: 0.52em;
+    margin-top: 0.1em;
     line-height: 1.1;
   }
 
-  /* ====== 模块 4：宠物蛋养成 ====== */
-  .pet-title {
-    font-size: 0.82em;
-    font-weight: bold;
-    margin-bottom: 0.18em;
-  }
-  .pet-screen {
+  /* ====== 宠物蛋养成（16×16 多种动物 + 精美电子宠物机框） ====== */
+  .pet-device {
     display: inline-block;
     border: 5px solid #000000;
-    padding: 0.24em;
-    margin: 0.12em auto 0.2em auto;
+    padding: 0.18em 0.28em 0.22em 0.28em;
+    margin: 0.08em auto 0.14em auto;
+    background: #ffffff;
+  }
+  .pet-bezel-top {
+    font-size: 0.52em;
+    font-weight: bold;
+    border-bottom: 3px solid #000000;
+    padding-bottom: 0.12em;
+    margin-bottom: 0.18em;
+    letter-spacing: 0.05em;
+  }
+  .pet-screen-inner {
+    border: 3px solid #000000;
+    padding: 0.14em;
     background: #ffffff;
   }
   .pixel-table {
@@ -294,49 +411,66 @@
   .px-off {
     background-color: #ffffff;
   }
+  .pet-bubble {
+    width: 94%;
+    margin: 0.1em auto 0.16em auto;
+    padding: 0.2em 0.28em;
+    border: 3px solid #000000;
+    font-size: 0.56em;
+    font-weight: bold;
+    line-height: 1.3;
+    min-height: 1.75em;
+  }
   .pet-stats {
     width: 94%;
-    margin: 0.18em auto;
+    margin: 0.12em auto;
     text-align: left;
-    font-size: 0.62em;
+    font-size: 0.56em;
     font-weight: bold;
-    line-height: 1.65;
-    border-top: 3px dashed #000000;
-    border-bottom: 3px dashed #000000;
-    padding: 0.24em 0.16em;
+    line-height: 1.55;
+    border-top: 2px dashed #000000;
+    border-bottom: 2px dashed #000000;
+    padding: 0.16em 0.14em;
+  }
+  .pet-dex {
+    width: 94%;
+    margin: 0.12em auto;
+    font-size: 0.48em;
+    font-weight: bold;
+    line-height: 1.45;
   }
   .pet-actions-table {
     width: 96%;
-    margin: 0.22em auto 0.16em auto;
+    margin: 0.14em auto 0.1em auto;
     border-collapse: separate;
-    border-spacing: 0.22em;
+    border-spacing: 0.18em;
     table-layout: fixed;
   }
   .pet-btn {
     width: 100%;
-    padding: 0.34em 0.14em;
-    font-size: 0.62em;
+    padding: 0.28em 0.12em;
+    font-size: 0.56em;
     font-weight: bold;
     background: #ffffff;
     color: #000000;
     border: 4px solid #000000;
     cursor: pointer;
-    line-height: 1.3;
+    line-height: 1.25;
   }
   .pet-btn small {
     font-size: 0.78em;
     font-weight: normal;
   }
   .save-tools {
-    margin-top: 0.28em;
-    padding-top: 0.24em;
+    margin-top: 0.18em;
+    padding-top: 0.18em;
     border-top: 3px solid #000000;
-    font-size: 0.52em;
+    font-size: 0.48em;
     line-height: 1.5;
   }
   .code-input {
-    width: 9em;
-    padding: 0.24em 0.3em;
+    width: 8.5em;
+    padding: 0.2em 0.26em;
     font-size: 1em;
     border: 3px solid #000000;
     text-align: center;
@@ -347,7 +481,7 @@
   }
   .save-tools .small-btn {
     font-size: 1em;
-    padding: 0.24em 0.45em;
+    padding: 0.2em 0.38em;
   }
 </style>
 </head>
@@ -362,96 +496,145 @@
     <span class="status-item">爱心:<span id="g-heart">0</span></span>
   </div>
 
-  <!-- 顶部4栏导航 -->
-  <table id="nav-bar" class="nav-bar">
+  <!-- 一级分组导航（3大类） -->
+  <table id="cat-bar" class="cat-bar">
     <tr>
-      <td><button id="tab-math" class="nav-btn active" data-act="tab" data-arg="math">数字积木</button></td>
-      <td><button id="tab-maze" class="nav-btn" data-act="tab" data-arg="maze">走迷宫</button></td>
-      <td><button id="tab-mem" class="nav-btn" data-act="tab" data-arg="mem">记忆翻牌</button></td>
-      <td><button id="tab-pet" class="nav-btn" data-act="tab" data-arg="pet">宠物蛋</button></td>
+      <td><button id="cat-learn" class="cat-btn active" data-act="cat" data-arg="learn">数学思维</button></td>
+      <td><button id="cat-play" class="cat-btn" data-act="cat" data-arg="play">益智闯关</button></td>
+      <td><button id="cat-pet" class="cat-btn" data-act="cat" data-arg="pet">宠物蛋</button></td>
     </tr>
   </table>
 
-  <!-- 模块 1：数字积木 -->
-  <div id="panel-math" class="panel active">
-    <div class="sub-header">
-      <button id="mode-count" class="small-btn active" data-act="mathMode" data-arg="count">数一数 (1-10)</button>
-      <button id="mode-add" class="small-btn" data-act="mathMode" data-arg="add">加一加 (合体)</button>
-    </div>
-    <div class="hint-line">每答对 2 题，奖励 <b>1 块小饼干</b> 喂宠物！</div>
+  <!-- ==================== 分组 1：数学思维 ==================== -->
+  <div id="panel-learn" class="panel active">
+    <table class="sub-nav">
+      <tr>
+        <td><button id="sub-math" class="sub-nav-btn active" data-act="sub" data-arg="math">积木加法</button></td>
+        <td><button id="sub-ten" class="sub-nav-btn" data-act="sub" data-arg="ten">凑十朋友</button></td>
+        <td><button id="sub-pat" class="sub-nav-btn" data-act="sub" data-arg="pat">规律推理</button></td>
+      </tr>
+    </table>
 
-    <div id="math-stage-wrap" class="stage-box">
-      <table class="stage-center">
-        <tr><td id="math-stage"></td></tr>
+    <!-- 子模块 1A：数字积木加法 -->
+    <div id="view-math" class="sub-view active">
+      <div class="sub-header">
+        <button id="math-easy" class="small-btn active" data-act="mathDiff" data-arg="easy">10以内加法</button>
+        <button id="math-hard" class="small-btn" data-act="mathDiff" data-arg="hard">15以内挑战</button>
+      </div>
+      <div class="hint-line">数一数两组积木合起来有几块？每答对 2 题得 <b>1 块饼干</b>！</div>
+      <div id="math-stage-wrap" class="stage-box">
+        <table class="stage-center">
+          <tr><td id="math-stage"></td></tr>
+        </table>
+      </div>
+      <div id="math-options"></div>
+      <div id="math-feedback" class="feedback-bar"></div>
+      <div id="math-next-wrap" style="display:none;">
+        <button class="primary-btn" data-act="mathNext">下一题 ▶</button>
+      </div>
+    </div>
+
+    <!-- 子模块 1B：凑十好朋友 -->
+    <div id="view-ten" class="sub-view">
+      <div class="hint-line">找一找，再放几块积木就能凑成 <b>10</b>？每答对 2 题得 <b>1 块饼干</b>！</div>
+      <div id="ten-stage-wrap" class="stage-box">
+        <table class="stage-center">
+          <tr><td id="ten-stage"></td></tr>
+        </table>
+      </div>
+      <div id="ten-options"></div>
+      <div id="ten-feedback" class="feedback-bar"></div>
+      <div id="ten-next-wrap" style="display:none;">
+        <button class="primary-btn" data-act="tenNext">下一题 ▶</button>
+      </div>
+    </div>
+
+    <!-- 子模块 1C：规律推理 -->
+    <div id="view-pat" class="sub-view">
+      <div class="sub-header">
+        <button id="pat-easy" class="small-btn active" data-act="patDiff" data-arg="easy">简单规律</button>
+        <button id="pat-hard" class="small-btn" data-act="patDiff" data-arg="hard">挑战规律</button>
+      </div>
+      <div class="hint-line">观察图形排队规律，选出下一个！每答对 2 题得 <b>1 颗爱心</b>！</div>
+      <div id="pat-stage-wrap" class="stage-box">
+        <table class="stage-center">
+          <tr><td id="pat-stage"></td></tr>
+        </table>
+      </div>
+      <div id="pat-options"></div>
+      <div id="pat-feedback" class="feedback-bar"></div>
+      <div id="pat-next-wrap" style="display:none;">
+        <button class="primary-btn" data-act="patNext">下一题 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 分组 2：益智闯关 ==================== -->
+  <div id="panel-play" class="panel">
+    <table class="sub-nav">
+      <tr>
+        <td><button id="sub-maze" class="sub-nav-btn active" data-act="sub" data-arg="maze">迷宫探险</button></td>
+        <td><button id="sub-mem" class="sub-nav-btn" data-act="sub" data-arg="mem">记忆翻牌</button></td>
+      </tr>
+    </table>
+
+    <!-- 子模块 2A：迷宫大冒险（多房间局部视野 + 宝物 + 怪物） -->
+    <div id="view-maze" class="sub-view active">
+      <div class="sub-header">
+        <button id="maze-easy" class="small-btn active" data-act="mazeInit" data-arg="2">4房间 (2×2)</button>
+        <button id="maze-hard" class="small-btn" data-act="mazeInit" data-arg="3">9房间 (3×3)</button>
+        <button class="small-btn" data-act="mazeReset">新迷宫</button>
+      </div>
+      <div id="maze-hud" class="maze-hud">区域 (1,1) ｜ 宝物: 0/3 ｜ 生命: ♥♥♥</div>
+      <div id="maze-status" class="maze-legend">●你  ◆捡宝物  怪躲开  ↑↓←→换房间  ★终点</div>
+      <div id="maze-container"></div>
+
+      <table class="dpad-table">
+        <tr>
+          <td></td>
+          <td><button id="dpad-u" class="dpad-btn" data-act="move" data-arg="0,-1">▲</button></td>
+          <td></td>
+        </tr>
+        <tr>
+          <td><button id="dpad-l" class="dpad-btn" data-act="move" data-arg="-1,0">◀</button></td>
+          <td><button id="dpad-d" class="dpad-btn" data-act="move" data-arg="0,1">▼</button></td>
+          <td><button id="dpad-r" class="dpad-btn" data-act="move" data-arg="1,0">▶</button></td>
+        </tr>
       </table>
     </div>
 
-    <div id="math-options"></div>
-    <div id="math-feedback" class="feedback-bar"></div>
-    <div id="math-next-wrap" style="display:none;">
-      <button class="primary-btn" data-act="mathNext">下一题 ▶</button>
+    <!-- 子模块 2B：记忆翻牌（12张起步 + 自动翻回） -->
+    <div id="view-mem" class="sub-view">
+      <div class="sub-header">
+        <button id="mem-12" class="small-btn active" data-act="memInit" data-arg="12">标准 (12张)</button>
+        <button id="mem-16" class="small-btn" data-act="memInit" data-arg="16">挑战 (16张)</button>
+        <button class="small-btn" data-act="memReset">重新开始</button>
+      </div>
+      <div id="mem-status" class="feedback-bar" style="margin-top:0.08em;">翻开两张一样的卡片，不一样会自动翻回！</div>
+      <div id="mem-board"></div>
+      <div id="mem-win-wrap" style="display:none; margin-top:0.18em;">
+        <button class="primary-btn" data-act="memReset">再玩一局 ▶</button>
+      </div>
     </div>
   </div>
 
-  <!-- 模块 2：走迷宫 -->
-  <div id="panel-maze" class="panel">
-    <div class="sub-header">
-      <button id="maze-easy" class="small-btn active" data-act="mazeInit" data-arg="7">简单 7×7</button>
-      <button id="maze-hard" class="small-btn" data-act="mazeInit" data-arg="9">挑战 9×9</button>
-      <button class="small-btn" data-act="mazeReset">换一题</button>
-    </div>
-
-    <div id="maze-status" class="hint-line" style="font-weight:bold;">
-      把 ● 送到 ★，赢取宠物玩具！
-    </div>
-    <div id="maze-container"></div>
-
-    <table class="dpad-table">
-      <tr>
-        <td></td>
-        <td><button id="dpad-u" class="dpad-btn" data-act="move" data-arg="0,-1">▲</button></td>
-        <td></td>
-      </tr>
-      <tr>
-        <td><button id="dpad-l" class="dpad-btn" data-act="move" data-arg="-1,0">◀</button></td>
-        <td><button id="dpad-d" class="dpad-btn" data-act="move" data-arg="0,1">▼</button></td>
-        <td><button id="dpad-r" class="dpad-btn" data-act="move" data-arg="1,0">▶</button></td>
-      </tr>
-    </table>
-  </div>
-
-  <!-- 模块 3：记忆翻牌 -->
-  <div id="panel-mem" class="panel">
-    <div class="sub-header">
-      <button id="mem-easy" class="small-btn active" data-act="memInit" data-arg="6">简单 (6张)</button>
-      <button id="mem-hard" class="small-btn" data-act="memInit" data-arg="12">挑战 (12张)</button>
-      <button class="small-btn" data-act="memReset">重新开始</button>
-    </div>
-
-    <div id="mem-status" class="feedback-bar" style="margin-top:0.1em;">翻开两张一样的卡片，赢取爱心！</div>
-    <div id="mem-board"></div>
-    <div id="mem-action-wrap" style="display:none; margin-top:0.2em;">
-      <button id="mem-action-btn" class="primary-btn" data-act="memAction">翻回去</button>
-    </div>
-  </div>
-
-  <!-- 模块 4：宠物蛋养成 -->
+  <!-- ==================== 分组 3：宠物蛋养成 ==================== -->
   <div id="panel-pet" class="panel">
-    <div class="pet-title" id="pet-stage-name">阶段 1：神秘宠物蛋</div>
-
-    <div class="pet-screen">
-      <div id="pet-pixel-art"></div>
+    <div class="pet-device">
+      <div class="pet-bezel-top">★ <span id="pet-stage-name">神秘宠物蛋</span> ★</div>
+      <div class="pet-screen-inner">
+        <div id="pet-pixel-art"></div>
+      </div>
     </div>
 
-    <div id="pet-msg" class="feedback-bar" style="margin:0.14em 0;">
-      蛋壳动了一下，快去玩游戏赚道具喂它吧！
-    </div>
+    <div id="pet-msg" class="pet-bubble">「 蛋壳轻轻晃了晃，快去玩游戏赚道具喂它吧！ 」</div>
 
     <div class="pet-stats">
-      <div>成长值：<span id="pet-exp-bar"></span> (<span id="pet-exp-txt">0/5</span>)</div>
-      <div>饱食度：<span id="pet-hunger-bar"></span></div>
-      <div>开心度：<span id="pet-happy-bar"></span></div>
+      <div>成长：<span id="pet-exp-bar"></span> (<span id="pet-exp-txt">0/5</span>)</div>
+      <div>饱食：<span id="pet-hunger-bar"></span>　开心：<span id="pet-happy-bar"></span></div>
     </div>
+
+    <div id="pet-dex" class="pet-dex">图鉴收集 (0/6)</div>
 
     <table class="pet-actions-table">
       <tr>
@@ -465,13 +648,13 @@
     </table>
 
     <div class="save-tools">
-      <div style="margin-bottom:0.25em;">
-        进度已自动保存｜存档码：<b id="save-code-display"></b>
+      <div style="margin-bottom:0.18em;">
+        自动保存｜存档码：<b id="save-code-display"></b>
       </div>
       <div>
         <input id="import-code" class="code-input" type="text" placeholder="输入存档码">
-        <button class="small-btn" data-act="importSave">恢复进度</button>
-        <button id="reset-btn" class="small-btn" data-act="resetSave">重新领养</button>
+        <button class="small-btn" data-act="importSave">恢复</button>
+        <button id="adopt-btn" class="small-btn" data-act="adoptNew">随机换新蛋</button>
       </div>
     </div>
   </div>
@@ -481,14 +664,14 @@
 <script>
 (function() {
   // ==========================================
-  // 0. DOM 缓存 & 脏检查工具（减少老Kindle重绘）
+  // 0. DOM 缓存 & 工具函数（纯 ES5，防多余重绘）
   // ==========================================
   function $(id) { return document.getElementById(id); }
 
   var DOM = {
     wrap: $('app-wrap'),
     statusBar: $('status-bar'),
-    navBar: $('nav-bar'),
+    catBar: $('cat-bar'),
     gStars: $('g-stars'),
     gCookie: $('g-cookie'),
     gToy: $('g-toy'),
@@ -498,41 +681,53 @@
     btnHeart: $('btn-heart'),
     saveCode: $('save-code-display'),
     importCode: $('import-code'),
-    resetBtn: $('reset-btn'),
+    adoptBtn: $('adopt-btn'),
 
-    tabs: {
-      math: $('tab-math'),
-      maze: $('tab-maze'),
-      mem: $('tab-mem'),
-      pet: $('tab-pet')
+    cats: { learn: $('cat-learn'), play: $('cat-play'), pet: $('cat-pet') },
+    panels: { learn: $('panel-learn'), play: $('panel-play'), pet: $('panel-pet') },
+    subs: {
+      math: $('sub-math'), ten: $('sub-ten'), pat: $('sub-pat'),
+      maze: $('sub-maze'), mem: $('sub-mem')
     },
-    panels: {
-      math: $('panel-math'),
-      maze: $('panel-maze'),
-      mem: $('panel-mem'),
-      pet: $('panel-pet')
+    views: {
+      math: $('view-math'), ten: $('view-ten'), pat: $('view-pat'),
+      maze: $('view-maze'), mem: $('view-mem')
     },
 
-    modeCount: $('mode-count'),
-    modeAdd: $('mode-add'),
+    mathEasy: $('math-easy'),
+    mathHard: $('math-hard'),
     mathStageWrap: $('math-stage-wrap'),
     mathStage: $('math-stage'),
     mathOptions: $('math-options'),
     mathFeedback: $('math-feedback'),
     mathNextWrap: $('math-next-wrap'),
 
+    tenStageWrap: $('ten-stage-wrap'),
+    tenStage: $('ten-stage'),
+    tenOptions: $('ten-options'),
+    tenFeedback: $('ten-feedback'),
+    tenNextWrap: $('ten-next-wrap'),
+
+    patEasy: $('pat-easy'),
+    patHard: $('pat-hard'),
+    patStageWrap: $('pat-stage-wrap'),
+    patStage: $('pat-stage'),
+    patOptions: $('pat-options'),
+    patFeedback: $('pat-feedback'),
+    patNextWrap: $('pat-next-wrap'),
+
     mazeEasy: $('maze-easy'),
     mazeHard: $('maze-hard'),
+    mazeHud: $('maze-hud'),
     mazeStatus: $('maze-status'),
     mazeContainer: $('maze-container'),
     dpadBtns: [$('dpad-u'), $('dpad-l'), $('dpad-d'), $('dpad-r')],
 
-    memEasy: $('mem-easy'),
-    memHard: $('mem-hard'),
+    mem12: $('mem-12'),
+    mem16: $('mem-16'),
     memStatus: $('mem-status'),
     memBoard: $('mem-board'),
-    memActionWrap: $('mem-action-wrap'),
-    memActionBtn: $('mem-action-btn'),
+    memWinWrap: $('mem-win-wrap'),
 
     petStageName: $('pet-stage-name'),
     petPixelArt: $('pet-pixel-art'),
@@ -540,7 +735,8 @@
     petExpBar: $('pet-exp-bar'),
     petExpTxt: $('pet-exp-txt'),
     petHungerBar: $('pet-hunger-bar'),
-    petHappyBar: $('pet-happy-bar')
+    petHappyBar: $('pet-happy-bar'),
+    petDex: $('pet-dex')
   };
 
   function setText(el, val) {
@@ -562,52 +758,53 @@
   }
 
   // ==========================================
-  // 1. 竖屏自适应布局引擎（适配所有分辨率 Kindle）
+  // 1. 竖屏自适应布局引擎（适配老款 Kindle 竖屏）
   // ==========================================
   var layout = {
     appW: 758,
-    appH: 980,
     panelH: 800,
     unit: 32,
-    nbSize: 56,
-    optH: 110,
-    dpadH: 88,
-    petPx: 22
+    nbSize: 50,
+    optH: 100,
+    dpadH: 84,
+    petPx: 18
   };
 
-  var inited = { math: false, maze: false, mem: false, pet: false };
-  var activeTab = 'math';
+  var inited = { math: false, ten: false, pat: false, maze: false, mem: false, pet: false };
+  var activeCat = 'learn';
+  var activeSub = { learn: 'math', play: 'maze' };
 
   function computeLayout() {
     var rawW = window.innerWidth || document.documentElement.clientWidth || 758;
     var rawH = window.innerHeight || document.documentElement.clientHeight || 980;
-    // 电脑横屏时居中成竖屏比例；Kindle 竖屏时100%铺满
     var appW = (rawW > rawH * 1.05) ? Math.min(rawW, Math.round(rawH * 0.78)) : rawW;
-    var unit = Math.max(15, Math.floor(Math.min(appW / 21, rawH / 27)));
+    var unit = Math.max(15, Math.floor(Math.min(appW / 21, rawH / 28)));
 
     DOM.wrap.style.width = appW + 'px';
     document.body.style.fontSize = unit + 'px';
 
-    var headerH = (DOM.statusBar.offsetHeight || Math.round(unit * 1.4)) +
-                  (DOM.navBar.offsetHeight || Math.round(unit * 1.8)) +
-                  Math.round(unit * 1.1);
-    var panelH = Math.max(320, rawH - headerH);
-    var innerW = Math.max(240, appW - Math.round(unit * 1.1));
+    var headerH = (DOM.statusBar.offsetHeight || Math.round(unit * 1.3)) +
+                  (DOM.catBar.offsetHeight || Math.round(unit * 1.8)) +
+                  Math.round(unit * 0.9);
+    var panelH = Math.max(340, rawH - headerH);
+    var innerW = Math.max(240, appW - Math.round(unit * 1.0));
 
     layout.appW = innerW;
-    layout.appH = rawH;
     layout.panelH = panelH;
     layout.unit = unit;
-    layout.nbSize = Math.max(24, Math.floor(Math.min(innerW * 0.11, panelH * 0.072)));
-    layout.optH = Math.max(54, Math.floor(panelH * 0.155));
-    layout.dpadH = Math.max(48, Math.floor(panelH * 0.12));
-    layout.petPx = Math.max(12, Math.floor(Math.min(innerW * 0.56, panelH * 0.30) / 12));
+    layout.nbSize = Math.max(22, Math.floor(Math.min(innerW * 0.095, panelH * 0.056)));
+    layout.optH = Math.max(52, Math.floor(panelH * 0.14));
+    layout.dpadH = Math.max(46, Math.floor(panelH * 0.108));
+    layout.petPx = Math.max(10, Math.floor(Math.min(innerW * 0.56, panelH * 0.30) / 16));
 
-    var names = ['math', 'maze', 'mem', 'pet'];
-    for (var i = 0; i < names.length; i++) {
-      DOM.panels[names[i]].style.minHeight = panelH + 'px';
-    }
-    DOM.mathStageWrap.style.height = Math.max(150, Math.floor(panelH * 0.43)) + 'px';
+    DOM.panels.learn.style.minHeight = panelH + 'px';
+    DOM.panels.play.style.minHeight = panelH + 'px';
+    DOM.panels.pet.style.minHeight = panelH + 'px';
+
+    var stageH = Math.max(145, Math.floor(panelH * 0.38)) + 'px';
+    DOM.mathStageWrap.style.height = stageH;
+    DOM.tenStageWrap.style.height = stageH;
+    DOM.patStageWrap.style.height = Math.max(130, Math.floor(panelH * 0.34)) + 'px';
 
     for (var d = 0; d < DOM.dpadBtns.length; d++) {
       DOM.dpadBtns[d].style.height = layout.dpadH + 'px';
@@ -615,19 +812,43 @@
   }
 
   // ==========================================
-  // 2. 全局状态与 localStorage 持久化（兼容旧存档）
+  // 2. 全局状态 & 兼容旧版 localStorage 存档
   // ==========================================
   var SAVE_KEY = 'kindle_kids_v2_save';
+  var SPECIES_LIST = ['dino', 'cat', 'rabbit', 'panda', 'penguin', 'dog'];
+
   var state = {
     stars: 0,
     cookie: 1,
     toy: 0,
     heart: 0,
     mathStreak: 0,
+    tenStreak: 0,
+    patStreak: 0,
     exp: 0,
     hunger: 5,
-    happy: 5
+    happy: 5,
+    petType: -1,     // 0..5，首次加载随机分配
+    dexMask: 0       // 位掩码，记录已养到满级的动物种类
   };
+
+  function pickRandomPetType(excludeIdx) {
+    // 优先从未收集过的动物中随机挑选
+    var uncollected = [];
+    for (var i = 0; i < SPECIES_LIST.length; i++) {
+      if (i !== excludeIdx && !(state.dexMask & (1 << i))) {
+        uncollected.push(i);
+      }
+    }
+    if (uncollected.length > 0) {
+      return uncollected[Math.floor(Math.random() * uncollected.length)];
+    }
+    var pool = [];
+    for (var j = 0; j < SPECIES_LIST.length; j++) {
+      if (j !== excludeIdx) pool.push(j);
+    }
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
 
   function loadState() {
     try {
@@ -640,13 +861,23 @@
           state.toy = parsed.toy || 0;
           state.heart = parsed.heart || 0;
           state.mathStreak = parsed.mathStreak || 0;
+          state.tenStreak = parsed.tenStreak || 0;
+          state.patStreak = parsed.patStreak || 0;
           state.exp = parsed.exp || 0;
           state.hunger = (typeof parsed.hunger === 'number') ? parsed.hunger : 5;
           state.happy = (typeof parsed.happy === 'number') ? parsed.happy : 5;
+          state.petType = (typeof parsed.petType === 'number' && parsed.petType >= 0 && parsed.petType < SPECIES_LIST.length) ? parsed.petType : -1;
+          state.dexMask = parsed.dexMask || 0;
         }
       }
     } catch (e) {}
-    updateGlobalUI();
+
+    if (state.petType < 0) {
+      state.petType = pickRandomPetType(-1);
+      saveState();
+    } else {
+      updateGlobalUI();
+    }
   }
 
   function saveState() {
@@ -664,54 +895,67 @@
     setText(DOM.btnCookie, state.cookie);
     setText(DOM.btnToy, state.toy);
     setText(DOM.btnHeart, state.heart);
-    setText(DOM.saveCode, [state.stars, state.cookie, state.toy, state.heart, state.exp].join('-'));
+    // 存档码: stars-cookie-toy-heart-exp-petType-dexMask（兼容旧5段码恢复）
+    setText(DOM.saveCode, [state.stars, state.cookie, state.toy, state.heart, state.exp, state.petType, state.dexMask].join('-'));
   }
 
-  function switchTab(name) {
-    if (activeTab === name && inited[name]) return;
-    activeTab = name;
-    var tabs = ['math', 'maze', 'mem', 'pet'];
-    for (var i = 0; i < tabs.length; i++) {
-      var t = tabs[i];
-      var isAct = (t === name);
-      DOM.tabs[t].className = isAct ? 'nav-btn active' : 'nav-btn';
-      DOM.panels[t].className = isAct ? 'panel active' : 'panel';
+  function switchCat(cat) {
+    activeCat = cat;
+    var cats = ['learn', 'play', 'pet'];
+    for (var i = 0; i < cats.length; i++) {
+      var c = cats[i];
+      var on = (c === cat);
+      DOM.cats[c].className = on ? 'cat-btn active' : 'cat-btn';
+      DOM.panels[c].className = on ? 'panel active' : 'panel';
     }
-    // 懒加载：仅在首次切到对应模块时构建 DOM，极大加快老 Kindle 首屏速度
-    if (name === 'math' && !inited.math) {
-      inited.math = true;
-      newMathQuestion();
-    } else if (name === 'maze' && !inited.maze) {
-      inited.maze = true;
-      initMaze(7);
-    } else if (name === 'mem' && !inited.mem) {
-      inited.mem = true;
-      initMemory(6);
-    } else if (name === 'pet') {
+    if (cat === 'pet') {
       inited.pet = true;
       renderPet(false);
+    } else {
+      ensureSubInit(activeSub[cat]);
     }
   }
 
-  // ==========================================
-  // 3. 模块一：数字积木（每答对2题奖励1块饼干）
-  // ==========================================
-  var mathMode = 'count';
-  var mathAnswer = 0;
-  var mathAnswered = false;
-  var mathLastA = 0;
-  var mathLastB = 0;
+  function switchSub(sub) {
+    var cat = (sub === 'maze' || sub === 'mem') ? 'play' : 'learn';
+    activeSub[cat] = sub;
+    var list = (cat === 'learn') ? ['math', 'ten', 'pat'] : ['maze', 'mem'];
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      var on = (s === sub);
+      DOM.subs[s].className = on ? 'sub-nav-btn active' : 'sub-nav-btn';
+      DOM.views[s].className = on ? 'sub-view active' : 'sub-view';
+    }
+    ensureSubInit(sub);
+  }
 
-  function setMathMode(mode) {
-    mathMode = mode;
-    DOM.modeCount.className = (mode === 'count') ? 'small-btn active' : 'small-btn';
-    DOM.modeAdd.className = (mode === 'add') ? 'small-btn active' : 'small-btn';
+  function ensureSubInit(sub) {
+    if (sub === 'math' && !inited.math) { inited.math = true; newMathQuestion(); }
+    else if (sub === 'ten' && !inited.ten) { inited.ten = true; newTenQuestion(); }
+    else if (sub === 'pat' && !inited.pat) { inited.pat = true; newPatternQuestion(); }
+    else if (sub === 'maze' && !inited.maze) { inited.maze = true; initMaze(2); }
+    else if (sub === 'mem' && !inited.mem) { inited.mem = true; initMemory(12); }
+  }
+
+  // ==========================================
+  // 3. 模块 1A：数字积木加法（几块 + 几块 = 几）
+  // ==========================================
+  var mathDiff = 'easy';
+  var mathA = 2;
+  var mathB = 3;
+  var mathAnswer = 5;
+  var mathAnswered = false;
+
+  function setMathDiff(diff) {
+    mathDiff = diff;
+    DOM.mathEasy.className = (diff === 'easy') ? 'small-btn active' : 'small-btn';
+    DOM.mathHard.className = (diff === 'hard') ? 'small-btn active' : 'small-btn';
     newMathQuestion();
   }
 
   function buildBlockHTML(num) {
     var sz = layout.nbSize;
-    var faceFont = Math.max(12, Math.floor(sz * 0.36));
+    var faceFont = Math.max(11, Math.floor(sz * 0.34));
     var unitStyle = 'width:' + sz + 'px;height:' + sz + 'px;line-height:' + (sz - 8) + 'px;font-size:' + faceFont + 'px;';
     var html = '<div class="block-group">';
     var cols = (num > 5) ? [5, num - 5] : [num];
@@ -733,11 +977,16 @@
   }
 
   function renderMathStage() {
-    if (mathMode === 'count') {
-      DOM.mathStage.innerHTML = buildBlockHTML(mathLastA);
-    } else {
-      DOM.mathStage.innerHTML = buildBlockHTML(mathLastA) + '<span class="math-sign">+</span>' + buildBlockHTML(mathLastB);
-    }
+    var ansStr = mathAnswered ? ('' + mathAnswer) : '?';
+    DOM.mathStage.innerHTML =
+      '<div>' +
+        buildBlockHTML(mathA) +
+        '<span class="math-sign">+</span>' +
+        buildBlockHTML(mathB) +
+        '<span class="math-sign">=</span>' +
+        '<span class="math-sign">' + ansStr + '</span>' +
+      '</div>' +
+      '<div class="eq-banner">' + mathA + ' + ' + mathB + ' = ' + ansStr + '</div>';
   }
 
   function newMathQuestion() {
@@ -745,22 +994,23 @@
     setText(DOM.mathFeedback, '');
     DOM.mathNextWrap.style.display = 'none';
 
-    if (mathMode === 'count') {
-      mathLastA = Math.floor(Math.random() * 10) + 1;
-      mathLastB = 0;
-      mathAnswer = mathLastA;
+    var maxSum = (mathDiff === 'easy') ? 10 : 15;
+    if (mathDiff === 'easy') {
+      mathA = Math.floor(Math.random() * 5) + 1;
+      mathB = Math.floor(Math.random() * 5) + 1;
     } else {
-      mathLastA = Math.floor(Math.random() * 5) + 1;
-      mathLastB = Math.floor(Math.random() * 5) + 1;
-      mathAnswer = mathLastA + mathLastB;
+      mathA = Math.floor(Math.random() * 8) + 2; // 2..9
+      var maxB = Math.min(8, maxSum - mathA);
+      mathB = Math.floor(Math.random() * maxB) + 1;
     }
+    mathAnswer = mathA + mathB;
     renderMathStage();
 
     var opts = [mathAnswer];
     while (opts.length < 3) {
       var offset = Math.floor(Math.random() * 5) - 2;
       var fake = mathAnswer + offset;
-      if (fake >= 1 && fake <= 10 && opts.indexOf(fake) === -1) {
+      if (fake >= 2 && fake <= maxSum + 1 && opts.indexOf(fake) === -1) {
         opts.push(fake);
       }
     }
@@ -778,13 +1028,14 @@
     if (mathAnswered) return;
     if (choice === mathAnswer) {
       mathAnswered = true;
+      renderMathStage();
       state.stars += 1;
       state.mathStreak += 1;
-      var msg = '★ 答对啦！就是 ' + mathAnswer + '！';
+      var msg = '★ 答对啦！' + mathA + ' + ' + mathB + ' = ' + mathAnswer + '！';
       if (state.mathStreak >= 2) {
         state.mathStreak = 0;
         state.cookie += 1;
-        msg += ' 奖励【小饼干 +1】！';
+        msg += ' 奖励【饼干 +1】！';
       } else {
         msg += '（再答对1题得饼干）';
       }
@@ -792,115 +1043,612 @@
       setText(DOM.mathFeedback, msg);
       DOM.mathNextWrap.style.display = 'block';
     } else {
-      setText(DOM.mathFeedback, '再数一数积木哦 ~');
+      setText(DOM.mathFeedback, '再把两边积木合起来数一数哦 ~');
     }
   }
 
   // ==========================================
-  // 4. 模块二：走迷宫（增量局部更新，移动零卡顿）
+  // 4. 模块 1B：凑十好朋友（十格阵积木）
   // ==========================================
-  var mazeSize = 7;
-  var mazeGrid = [];
-  var mazeCells = [];
-  var playerX = 1;
-  var playerY = 1;
-  var goalX = 5;
-  var goalY = 5;
-  var mazeWon = false;
+  var tenHave = 7;
+  var tenNeed = 3;
+  var tenAnswered = false;
 
-  function initMaze(size) {
-    mazeSize = size;
-    DOM.mazeEasy.className = (size === 7) ? 'small-btn active' : 'small-btn';
-    DOM.mazeHard.className = (size === 9) ? 'small-btn active' : 'small-btn';
-
-    mazeGrid = [];
-    for (var y = 0; y < size; y++) {
-      var row = [];
-      for (var x = 0; x < size; x++) row.push(1);
-      mazeGrid.push(row);
+  function renderTenStage() {
+    var cellSz = Math.max(30, Math.floor(Math.min(layout.appW * 0.145, layout.panelH * 0.095)));
+    var cellFont = Math.max(14, Math.floor(cellSz * 0.45));
+    var html = '<table class="ten-frame">';
+    for (var r = 0; r < 2; r++) {
+      html += '<tr>';
+      for (var c = 0; c < 5; c++) {
+        var idx = r * 5 + c;
+        var st = 'width:' + cellSz + 'px;height:' + cellSz + 'px;font-size:' + cellFont + 'px;';
+        if (idx < tenHave) {
+          var face = (idx === 0) ? '^ ^' : '■';
+          html += '<td class="ten-cell have" style="' + st + '">' + face + '</td>';
+        } else if (tenAnswered) {
+          html += '<td class="ten-cell have" style="' + st + '">★</td>';
+        } else {
+          html += '<td class="ten-cell need" style="' + st + '">?</td>';
+        }
+      }
+      html += '</tr>';
     }
-    carveMaze(1, 1);
-    playerX = 1;
-    playerY = 1;
-    goalX = size - 2;
-    goalY = size - 2;
-    mazeWon = false;
-    setText(DOM.mazeStatus, '把 ● 送到 ★，赢取宠物玩具！');
-    buildMazeDOM();
+    html += '</table>';
+    var rightNum = tenAnswered ? ('' + tenNeed) : '?';
+    html += '<div class="eq-banner">' + tenHave + ' + ' + rightNum + ' = 10</div>';
+    DOM.tenStage.innerHTML = html;
   }
 
-  function carveMaze(x, y) {
-    mazeGrid[y][x] = 0;
-    var dirs = shuffle([[0, -2], [0, 2], [-2, 0], [2, 0]]);
-    for (var i = 0; i < dirs.length; i++) {
-      var nx = x + dirs[i][0];
-      var ny = y + dirs[i][1];
-      if (nx > 0 && nx < mazeSize - 1 && ny > 0 && ny < mazeSize - 1 && mazeGrid[ny][nx] === 1) {
-        mazeGrid[y + dirs[i][1] / 2][x + dirs[i][0] / 2] = 0;
-        carveMaze(nx, ny);
+  function newTenQuestion() {
+    tenAnswered = false;
+    setText(DOM.tenFeedback, '');
+    DOM.tenNextWrap.style.display = 'none';
+
+    var nextHave = Math.floor(Math.random() * 9) + 1; // 1..9
+    if (nextHave === tenHave) nextHave = (nextHave % 9) + 1;
+    tenHave = nextHave;
+    tenNeed = 10 - tenHave;
+    renderTenStage();
+
+    var opts = [tenNeed];
+    while (opts.length < 3) {
+      var fake = tenNeed + (Math.floor(Math.random() * 5) - 2);
+      if (fake >= 1 && fake <= 9 && opts.indexOf(fake) === -1) {
+        opts.push(fake);
       }
     }
+    shuffle(opts);
+
+    var optHTML = '<table class="opt-table"><tr>';
+    for (var i = 0; i < opts.length; i++) {
+      optHTML += '<td><button class="opt-btn" style="height:' + layout.optH + 'px;" data-act="tenAns" data-arg="' + opts[i] + '">' + opts[i] + '</button></td>';
+    }
+    optHTML += '</tr></table>';
+    DOM.tenOptions.innerHTML = optHTML;
   }
 
-  function buildMazeDOM() {
-    var mazeMax = Math.floor(Math.min(layout.appW * 0.90, layout.panelH * 0.50));
-    var cellPx = Math.max(24, Math.floor(mazeMax / mazeSize));
-    var symFont = Math.max(16, Math.floor(cellPx * 0.65));
+  function checkTen(choice) {
+    if (tenAnswered) return;
+    if (choice === tenNeed) {
+      tenAnswered = true;
+      renderTenStage();
+      state.stars += 1;
+      state.tenStreak += 1;
+      var msg = '★ 太棒啦！' + tenHave + ' 和 ' + tenNeed + ' 是凑十好朋友！';
+      if (state.tenStreak >= 2) {
+        state.tenStreak = 0;
+        state.cookie += 1;
+        msg += ' 奖励【饼干 +1】！';
+      } else {
+        msg += '（再答对1题得饼干）';
+      }
+      saveState();
+      setText(DOM.tenFeedback, msg);
+      DOM.tenNextWrap.style.display = 'block';
+    } else {
+      setText(DOM.tenFeedback, '数一数虚线框里还空着几格哦 ~');
+    }
+  }
+
+  // ==========================================
+  // 5. 模块 1C：规律推理（纯黑白高对比几何序列）
+  // ==========================================
+  var PAT_SHAPES = [
+    { sym: '●', name: '圆' },
+    { sym: '▲', name: '三角' },
+    { sym: '■', name: '方块' },
+    { sym: '★', name: '星星' },
+    { sym: '◆', name: '菱形' }
+  ];
+  var patDiff = 'easy';
+  var patSeq = [];
+  var patAnsIdx = 0;
+  var patAnswered = false;
+
+  function setPatDiff(diff) {
+    patDiff = diff;
+    DOM.patEasy.className = (diff === 'easy') ? 'small-btn active' : 'small-btn';
+    DOM.patHard.className = (diff === 'hard') ? 'small-btn active' : 'small-btn';
+    newPatternQuestion();
+  }
+
+  function renderPatternStage() {
+    var totalCells = patSeq.length;
+    var cellSz = Math.max(36, Math.floor(Math.min((layout.appW - 44) / totalCells, layout.panelH * 0.13)));
+    var symFont = Math.max(20, Math.floor(cellSz * 0.58));
+
+    var html = '<table class="pat-table"><tr>';
+    for (var i = 0; i < totalCells; i++) {
+      var st = 'width:' + cellSz + 'px;height:' + cellSz + 'px;font-size:' + symFont + 'px;';
+      if (i === totalCells - 1 && !patAnswered) {
+        html += '<td class="pat-cell qmark" style="' + st + '">?</td>';
+      } else {
+        html += '<td class="pat-cell" style="' + st + '">' + PAT_SHAPES[patSeq[i]].sym + '</td>';
+      }
+    }
+    html += '</tr></table>';
+    DOM.patStage.innerHTML = html;
+  }
+
+  function newPatternQuestion() {
+    patAnswered = false;
+    setText(DOM.patFeedback, '');
+    DOM.patNextWrap.style.display = 'none';
+
+    var idxs = shuffle([0, 1, 2, 3, 4]);
+    var A = idxs[0], B = idxs[1], C = idxs[2];
+    var templates = (patDiff === 'easy')
+      ? [
+          [A, B, A, B, A, B],     // ABABAB
+          [A, A, B, A, A, B]      // AABAAB
+        ]
+      : [
+          [A, B, C, A, B, C],     // ABCABC
+          [A, B, B, A, B, B],     // ABBABB
+          [A, A, B, B, A, A]      // AABBAA
+        ];
+
+    var tpl = templates[Math.floor(Math.random() * templates.length)];
+    patSeq = tpl.slice(0);
+    patAnsIdx = patSeq[patSeq.length - 1];
+    renderPatternStage();
+
+    var opts = [patAnsIdx];
+    for (var k = 0; k < idxs.length && opts.length < 3; k++) {
+      if (opts.indexOf(idxs[k]) === -1) opts.push(idxs[k]);
+    }
+    shuffle(opts);
+
+    var optHTML = '<table class="opt-table"><tr>';
+    for (var i = 0; i < opts.length; i++) {
+      optHTML += '<td><button class="opt-btn" style="height:' + layout.optH + 'px;" data-act="patAns" data-arg="' + opts[i] + '">' + PAT_SHAPES[opts[i]].sym + '</button></td>';
+    }
+    optHTML += '</tr></table>';
+    DOM.patOptions.innerHTML = optHTML;
+  }
+
+  function checkPattern(choiceIdx) {
+    if (patAnswered) return;
+    if (choiceIdx === patAnsIdx) {
+      patAnswered = true;
+      renderPatternStage();
+      state.stars += 1;
+      state.patStreak += 1;
+      var msg = '★ 推理正确！下一个就是 ' + PAT_SHAPES[patAnsIdx].sym + '！';
+      if (state.patStreak >= 2) {
+        state.patStreak = 0;
+        state.heart += 1;
+        msg += ' 奖励【爱心 +1】！';
+      } else {
+        msg += '（再答对1题得爱心）';
+      }
+      saveState();
+      setText(DOM.patFeedback, msg);
+      DOM.patNextWrap.style.display = 'block';
+    } else {
+      setText(DOM.patFeedback, '再从头念一遍顺序看看哦 ~');
+    }
+  }
+
+  // ==========================================
+  // 6. 模块 2A：迷宫大冒险（多房间切换 + 捡宝物 + 躲怪物）
+  // ==========================================
+  var ROOM_N = 7;           // 每个房间 7x7 格，清晰大格子
+  var worldDim = 2;         // 2x2=4房间 或 3x3=9房间
+  var rooms = [];           // rooms[ry][rx]
+  var curRX = 0, curRY = 0;
+  var playerX = 1, playerY = 1;
+  var enterX = 1, enterY = 1;
+  var mazeCells = [];
+  var mazeHp = 3;
+  var mazeTreasuresGot = 0;
+  var mazeTreasuresTotal = 0;
+  var mazeStepCount = 0;
+  var mazeWon = false;
+
+  function carveLocalRoom(doors) {
+    var g = [];
+    for (var y = 0; y < ROOM_N; y++) {
+      var row = [];
+      for (var x = 0; x < ROOM_N; x++) row.push(1);
+      g.push(row);
+    }
+    function carve(x, y) {
+      g[y][x] = 0;
+      var dirs = shuffle([[0, -2], [0, 2], [-2, 0], [2, 0]]);
+      for (var i = 0; i < dirs.length; i++) {
+        var nx = x + dirs[i][0], ny = y + dirs[i][1];
+        if (nx > 0 && nx < ROOM_N - 1 && ny > 0 && ny < ROOM_N - 1 && g[ny][nx] === 1) {
+          g[y + dirs[i][1] / 2][x + dirs[i][0] / 2] = 0;
+          carve(nx, ny);
+        }
+      }
+    }
+    carve(1, 1);
+
+    // 额外打通2~3面内部墙制造绕行回路，方便孩子躲避怪物
+    var extra = 0, tries = 0;
+    while (extra < 3 && tries < 40) {
+      tries++;
+      var wx = Math.floor(Math.random() * (ROOM_N - 2)) + 1;
+      var wy = Math.floor(Math.random() * (ROOM_N - 2)) + 1;
+      if (g[wy][wx] === 1) {
+        var horiz = (g[wy][wx - 1] === 0 && g[wy][wx + 1] === 0);
+        var vert = (g[wy - 1][wx] === 0 && g[wy + 1][wx] === 0);
+        if (horiz || vert) {
+          g[wy][wx] = 0;
+          extra++;
+        }
+      }
+    }
+
+    // 打开通往相邻房间的边界出口（中点位置 3）
+    var mid = 3;
+    if (doors.N) { g[0][mid] = 0; g[1][mid] = 0; }
+    if (doors.S) { g[ROOM_N - 1][mid] = 0; g[ROOM_N - 2][mid] = 0; }
+    if (doors.W) { g[mid][0] = 0; g[mid][1] = 0; }
+    if (doors.E) { g[mid][ROOM_N - 1] = 0; g[mid][ROOM_N - 2] = 0; }
+    return g;
+  }
+
+  function findOpenCells(grid, excludeList) {
+    var list = [];
+    for (var y = 1; y < ROOM_N - 1; y++) {
+      for (var x = 1; x < ROOM_N - 1; x++) {
+        if (grid[y][x] !== 0) continue;
+        var skip = false;
+        for (var i = 0; i < excludeList.length; i++) {
+          if (excludeList[i][0] === x && excludeList[i][1] === y) { skip = true; break; }
+        }
+        if (!skip) list.push([x, y]);
+      }
+    }
+    return list;
+  }
+
+  function initMaze(dim) {
+    worldDim = dim;
+    DOM.mazeEasy.className = (dim === 2) ? 'small-btn active' : 'small-btn';
+    DOM.mazeHard.className = (dim === 3) ? 'small-btn active' : 'small-btn';
+
+    // 生成连通的房间拓扑图（生成树 + 1~2条额外通道）
+    var roomDoors = [];
+    var visited = [];
+    for (var ry = 0; ry < dim; ry++) {
+      roomDoors[ry] = [];
+      visited[ry] = [];
+      for (var rx = 0; rx < dim; rx++) {
+        roomDoors[ry][rx] = { N: false, S: false, W: false, E: false };
+        visited[ry][rx] = false;
+      }
+    }
+
+    function connectRooms(x, y) {
+      visited[y][x] = true;
+      var dirs = shuffle([
+        { dx: 0, dy: -1, a: 'N', b: 'S' },
+        { dx: 0, dy: 1,  a: 'S', b: 'N' },
+        { dx: -1, dy: 0, a: 'W', b: 'E' },
+        { dx: 1, dy: 0,  a: 'E', b: 'W' }
+      ]);
+      for (var i = 0; i < dirs.length; i++) {
+        var nx = x + dirs[i].dx, ny = y + dirs[i].dy;
+        if (nx >= 0 && nx < dim && ny >= 0 && ny < dim && !visited[ny][nx]) {
+          roomDoors[y][x][dirs[i].a] = true;
+          roomDoors[ny][nx][dirs[i].b] = true;
+          connectRooms(nx, ny);
+        }
+      }
+    }
+    connectRooms(0, 0);
+
+    // 额外打通一条跨房间的门，增加探索自由度
+    for (var ry2 = 0; ry2 < dim; ry2++) {
+      for (var rx2 = 0; rx2 < dim; rx2++) {
+        if (rx2 + 1 < dim && Math.random() < 0.35) {
+          roomDoors[ry2][rx2].E = true;
+          roomDoors[ry2][rx2 + 1].W = true;
+        }
+        if (ry2 + 1 < dim && Math.random() < 0.35) {
+          roomDoors[ry2][rx2].S = true;
+          roomDoors[ry2 + 1][rx2].N = true;
+        }
+      }
+    }
+
+    // 为每个房间生成迷宫、宝物和巡逻怪物
+    rooms = [];
+    mazeTreasuresTotal = 0;
+    var nonStartRooms = [];
+
+    for (var y = 0; y < dim; y++) {
+      rooms[y] = [];
+      for (var x = 0; x < dim; x++) {
+        var isStart = (x === 0 && y === 0);
+        var isGoal = (x === dim - 1 && y === dim - 1);
+        var g = carveLocalRoom(roomDoors[y][x]);
+        var room = {
+          grid: g,
+          doors: roomDoors[y][x],
+          goal: isGoal ? [ROOM_N - 2, ROOM_N - 2] : null,
+          treasure: null,
+          monster: null
+        };
+        rooms[y][x] = room;
+        if (!isStart) nonStartRooms.push(room);
+      }
+    }
+
+    // 随机在非起点房间放置宝物（2x2放3个，3x3放5个）
+    shuffle(nonStartRooms);
+    var tCount = (dim === 2) ? 3 : 5;
+    for (var t = 0; t < nonStartRooms.length; t++) {
+      var rm = nonStartRooms[t];
+      var excl = [[1, 3], [5, 3], [3, 1], [3, 5]];
+      if (rm.goal) excl.push(rm.goal);
+      var open = findOpenCells(rm.grid, excl);
+      if (open.length === 0) open = findOpenCells(rm.grid, rm.goal ? [rm.goal] : []);
+      shuffle(open);
+
+      if (t < tCount && open.length > 0) {
+        rm.treasure = open.pop();
+        mazeTreasuresTotal++;
+      }
+      // 每个非起点房间最多1只怪物（2x2放2只，3x3放5只，确保有趣但不吓人）
+      var mLimit = (dim === 2) ? 2 : 5;
+      if (t < mLimit && open.length > 0) {
+        var mPos = open.pop();
+        rm.monster = { x: mPos[0], y: mPos[1] };
+      }
+    }
+
+    curRX = 0;
+    curRY = 0;
+    playerX = 1;
+    playerY = 1;
+    enterX = 1;
+    enterY = 1;
+    mazeHp = 3;
+    mazeTreasuresGot = 0;
+    mazeStepCount = 0;
+    mazeWon = false;
+
+    updateMazeHud();
+    setText(DOM.mazeStatus, '●你  ◆宝物  怪躲开  出口换房间  ★终点在右下区');
+    buildRoomDOM();
+  }
+
+  function updateMazeHud() {
+    var hearts = '';
+    for (var i = 0; i < 3; i++) hearts += (i < mazeHp) ? '♥' : '♡';
+    var goalHint = (curRX === worldDim - 1 && curRY === worldDim - 1) ? ' [终点区!]' : '';
+    setText(DOM.mazeHud, '区域(' + (curRX + 1) + ',' + (curRY + 1) + ')' + goalHint + ' ｜ 宝物:' + mazeTreasuresGot + '/' + mazeTreasuresTotal + ' ｜ 生命:' + hearts);
+  }
+
+  function paintRoomCell(x, y) {
+    var rm = rooms[curRY][curRX];
+    var td = mazeCells[y][x];
+    if (!td) return;
+
+    if (rm.grid[y][x] === 1) {
+      td.className = 'maze-cell maze-wall';
+      td.textContent = '';
+      return;
+    }
+
+    var isDoor = (y === 0 || y === ROOM_N - 1 || x === 0 || x === ROOM_N - 1);
+    var cls = isDoor ? 'maze-cell maze-door' : 'maze-cell maze-path';
+    var ch = '';
+
+    if (x === playerX && y === playerY) {
+      ch = '●';
+    } else if (rm.monster && rm.monster.x === x && rm.monster.y === y) {
+      cls = 'maze-cell maze-monster';
+      ch = '怪';
+    } else if (rm.goal && rm.goal[0] === x && rm.goal[1] === y) {
+      ch = '★';
+    } else if (rm.treasure && rm.treasure[0] === x && rm.treasure[1] === y) {
+      ch = '◆';
+    } else if (isDoor) {
+      if (y === 0) ch = '↑';
+      else if (y === ROOM_N - 1) ch = '↓';
+      else if (x === 0) ch = '←';
+      else if (x === ROOM_N - 1) ch = '→';
+    }
+
+    if (td.className !== cls) td.className = cls;
+    if (td.textContent !== ch) td.textContent = ch;
+  }
+
+  function buildRoomDOM() {
+    var mazeMax = Math.floor(Math.min(layout.appW * 0.88, layout.panelH * 0.44));
+    var cellPx = Math.max(28, Math.floor(mazeMax / ROOM_N));
+    var symFont = Math.max(16, Math.floor(cellPx * 0.56));
 
     var table = document.createElement('table');
     table.className = 'maze-table';
     mazeCells = [];
 
-    for (var y = 0; y < mazeSize; y++) {
+    for (var y = 0; y < ROOM_N; y++) {
       var tr = document.createElement('tr');
-      var cellRow = [];
-      for (var x = 0; x < mazeSize; x++) {
+      var rowEls = [];
+      for (var x = 0; x < ROOM_N; x++) {
         var td = document.createElement('td');
-        td.className = (mazeGrid[y][x] === 1) ? 'maze-cell maze-wall' : 'maze-cell maze-path';
         td.style.width = cellPx + 'px';
         td.style.height = cellPx + 'px';
         td.style.lineHeight = cellPx + 'px';
         td.style.fontSize = symFont + 'px';
-        if (x === playerX && y === playerY) {
-          td.textContent = '●';
-        } else if (x === goalX && y === goalY) {
-          td.textContent = '★';
-        }
         tr.appendChild(td);
-        cellRow.push(td);
+        rowEls.push(td);
       }
       table.appendChild(tr);
-      mazeCells.push(cellRow);
+      mazeCells.push(rowEls);
     }
 
     DOM.mazeContainer.innerHTML = '';
     DOM.mazeContainer.appendChild(table);
+
+    for (var py = 0; py < ROOM_N; py++) {
+      for (var px = 0; px < ROOM_N; px++) {
+        paintRoomCell(px, py);
+      }
+    }
+  }
+
+  function enterAdjacentRoom(drx, dry, newPX, newPY) {
+    curRX += drx;
+    curRY += dry;
+    playerX = newPX;
+    playerY = newPY;
+    enterX = newPX;
+    enterY = newPY;
+    updateMazeHud();
+    var rm = rooms[curRY][curRX];
+    if (rm.monster) {
+      setText(DOM.mazeStatus, '进入新区域！小心躲开【怪】哦！');
+    } else if (rm.goal) {
+      setText(DOM.mazeStatus, '★ 找到终点区域啦！快走到 ★ 处通关！');
+    } else {
+      setText(DOM.mazeStatus, '来到新区域，继续寻找 ◆ 宝物和 ★ 终点！');
+    }
+    buildRoomDOM();
+  }
+
+  function hitMonster() {
+    var oldX = playerX, oldY = playerY;
+    mazeHp -= 1;
+    if (mazeHp <= 0) {
+      mazeHp = 3;
+      curRX = 0;
+      curRY = 0;
+      playerX = 1;
+      playerY = 1;
+      enterX = 1;
+      enterY = 1;
+      updateMazeHud();
+      setText(DOM.mazeStatus, '体力用完啦，回到起点恢复满血，再试一次！');
+      buildRoomDOM();
+    } else {
+      playerX = enterX;
+      playerY = enterY;
+      paintRoomCell(oldX, oldY);
+      paintRoomCell(playerX, playerY);
+      updateMazeHud();
+      setText(DOM.mazeStatus, '哎呀碰到小怪兽了！退回入口，绕道走哦！');
+    }
+  }
+
+  function moveMonster(rm) {
+    if (!rm.monster) return;
+    var mx = rm.monster.x, my = rm.monster.y;
+    var dirs = shuffle([[0, -1], [0, 1], [-1, 0], [1, 0]]);
+    for (var i = 0; i < dirs.length; i++) {
+      var nx = mx + dirs[i][0], ny = my + dirs[i][1];
+      // 怪物只在房间内部巡逻，不堵死边缘出口，也不踩在入口起点上
+      if (nx > 0 && nx < ROOM_N - 1 && ny > 0 && ny < ROOM_N - 1 && rm.grid[ny][nx] === 0) {
+        if (nx === enterX && ny === enterY) continue;
+        rm.monster.x = nx;
+        rm.monster.y = ny;
+        paintRoomCell(mx, my);
+        paintRoomCell(nx, ny);
+        break;
+      }
+    }
   }
 
   function movePlayer(dx, dy) {
     if (mazeWon) return;
+    var rm = rooms[curRY][curRX];
     var nx = playerX + dx;
     var ny = playerY + dy;
-    if (nx >= 0 && nx < mazeSize && ny >= 0 && ny < mazeSize && mazeGrid[ny][nx] === 0) {
-      // 只更新离开和到达的2个格子，不重建整个表格！
-      mazeCells[playerY][playerX].textContent = '';
-      playerX = nx;
-      playerY = ny;
-      mazeCells[playerY][playerX].textContent = '●';
 
-      if (playerX === goalX && playerY === goalY) {
-        mazeWon = true;
-        var reward = (mazeSize === 9) ? 2 : 1;
-        state.stars += reward;
-        state.toy += reward;
-        saveState();
-        setText(DOM.mazeStatus, '★ 通关啦！奖励【玩具 +' + reward + '】！点“换一题”继续！');
+    // 走到边界出口直接切换到相邻房间
+    if (nx < 0 && rm.doors.W && curRX > 0) {
+      enterAdjacentRoom(-1, 0, ROOM_N - 2, 3);
+      return;
+    }
+    if (nx >= ROOM_N && rm.doors.E && curRX < worldDim - 1) {
+      enterAdjacentRoom(1, 0, 1, 3);
+      return;
+    }
+    if (ny < 0 && rm.doors.N && curRY > 0) {
+      enterAdjacentRoom(0, -1, 3, ROOM_N - 2);
+      return;
+    }
+    if (ny >= ROOM_N && rm.doors.S && curRY < worldDim - 1) {
+      enterAdjacentRoom(0, 1, 3, 1);
+      return;
+    }
+
+    if (nx < 0 || nx >= ROOM_N || ny < 0 || ny >= ROOM_N || rm.grid[ny][nx] !== 0) {
+      return;
+    }
+
+    // 如果正好踩上边界门格（如 x===0），一步直接切过去，省一次按键！
+    if (nx === 0 && rm.doors.W && curRX > 0) {
+      enterAdjacentRoom(-1, 0, ROOM_N - 2, 3);
+      return;
+    }
+    if (nx === ROOM_N - 1 && rm.doors.E && curRX < worldDim - 1) {
+      enterAdjacentRoom(1, 0, 1, 3);
+      return;
+    }
+    if (ny === 0 && rm.doors.N && curRY > 0) {
+      enterAdjacentRoom(0, -1, 3, ROOM_N - 2);
+      return;
+    }
+    if (ny === ROOM_N - 1 && rm.doors.S && curRY < worldDim - 1) {
+      enterAdjacentRoom(0, 1, 3, 1);
+      return;
+    }
+
+    var oldX = playerX, oldY = playerY;
+    playerX = nx;
+    playerY = ny;
+    paintRoomCell(oldX, oldY);
+    paintRoomCell(playerX, playerY);
+
+    // 检测是否撞到怪物
+    if (rm.monster && rm.monster.x === playerX && rm.monster.y === playerY) {
+      hitMonster();
+      return;
+    }
+
+    // 检测是否捡到宝物
+    if (rm.treasure && rm.treasure[0] === playerX && rm.treasure[1] === playerY) {
+      rm.treasure = null;
+      mazeTreasuresGot += 1;
+      state.stars += 1;
+      saveState();
+      updateMazeHud();
+      setText(DOM.mazeStatus, '★ 捡到宝物 ◆！星星 +1！（已收集 ' + mazeTreasuresGot + '/' + mazeTreasuresTotal + '）');
+    }
+
+    // 检测是否到达终点
+    if (rm.goal && rm.goal[0] === playerX && rm.goal[1] === playerY) {
+      mazeWon = true;
+      var toyReward = (worldDim === 3) ? 2 : 1;
+      if (mazeTreasuresGot === mazeTreasuresTotal && mazeTreasuresTotal > 0) toyReward += 1;
+      state.stars += 2;
+      state.toy += toyReward;
+      saveState();
+      setText(DOM.mazeStatus, '★ 迷宫大通关！奖励【玩具 +' + toyReward + '】！点“新迷宫”继续！');
+      return;
+    }
+
+    // 回合制：玩家每走2步，怪物巡逻1步（不闪屏，给孩子思考空间）
+    mazeStepCount += 1;
+    if (mazeStepCount % 2 === 0 && rm.monster) {
+      moveMonster(rm);
+      if (rm.monster.x === playerX && rm.monster.y === playerY) {
+        hitMonster();
       }
     }
   }
 
   // ==========================================
-  // 5. 模块三：记忆翻牌（竖屏3列大卡片 + 局部更新）
+  // 7. 模块 2B：记忆翻牌（12张起步 + 自动翻回）
   // ==========================================
   var memPairsPool = [
     { id: 1, sym: '★', lbl: '星星' },
@@ -908,19 +1656,29 @@
     { id: 3, sym: '▲', lbl: '大山' },
     { id: 4, sym: '●', lbl: '太阳' },
     { id: 5, sym: '■', lbl: '积木' },
-    { id: 6, sym: '♪', lbl: '音乐' }
+    { id: 6, sym: '◆', lbl: '宝石' },
+    { id: 7, sym: '♪', lbl: '音乐' },
+    { id: 8, sym: '◎', lbl: '车轮' }
   ];
-  var memTotal = 6;
+  var memTotal = 12;
   var memCards = [];
   var memCardEls = [];
   var memFlipped = [];
-  var memWaitFlipBack = false;
+  var memFlipTimer = null;
   var memWon = false;
 
+  function clearMemTimer() {
+    if (memFlipTimer) {
+      clearTimeout(memFlipTimer);
+      memFlipTimer = null;
+    }
+  }
+
   function initMemory(total) {
+    clearMemTimer();
     memTotal = total;
-    DOM.memEasy.className = (total === 6) ? 'small-btn active' : 'small-btn';
-    DOM.memHard.className = (total === 12) ? 'small-btn active' : 'small-btn';
+    DOM.mem12.className = (total === 12) ? 'small-btn active' : 'small-btn';
+    DOM.mem16.className = (total === 16) ? 'small-btn active' : 'small-btn';
 
     var pairCount = total / 2;
     memCards = [];
@@ -932,19 +1690,16 @@
     shuffle(memCards);
 
     memFlipped = [];
-    memWaitFlipBack = false;
     memWon = false;
-    setText(DOM.memStatus, '翻开两张一样的卡片，赢取爱心！');
-    DOM.memActionWrap.style.display = 'none';
+    setText(DOM.memStatus, '翻开两张一样的卡片，不一样会自动翻回！');
+    DOM.memWinWrap.style.display = 'none';
     buildMemoryDOM();
   }
 
   function buildMemoryDOM() {
-    // 竖屏统一 3 列：6张=3×2，12张=3×4，卡片更大更好按
-    var cols = 3;
+    var cols = (memTotal === 12) ? 3 : 4;
     var rows = memTotal / cols;
-    var cardH = (rows === 2) ? Math.max(90, Math.floor(layout.panelH * 0.27))
-                             : Math.max(66, Math.floor(layout.panelH * 0.145));
+    var cardH = Math.max(58, Math.floor((layout.panelH * 0.56) / rows));
 
     var table = document.createElement('table');
     table.className = 'mem-table';
@@ -985,9 +1740,25 @@
     }
   }
 
+  function flipBackMismatched() {
+    clearMemTimer();
+    for (var i = 0; i < memFlipped.length; i++) {
+      var idx = memFlipped[i];
+      if (memCards[idx] && memCards[idx].state === 'open') {
+        memCards[idx].state = 'hidden';
+        updateMemCardEl(idx);
+      }
+    }
+    memFlipped = [];
+    if (!memWon) {
+      setText(DOM.memStatus, '继续找一样的卡片吧！');
+    }
+  }
+
   function clickCard(idx) {
     if (memWon) return;
-    if (memWaitFlipBack) {
+    // 如果上一对不匹配正等待自动翻回，提前点新牌立即翻回旧牌，手感不卡顿
+    if (memFlipTimer) {
       flipBackMismatched();
     }
 
@@ -999,10 +1770,8 @@
     memFlipped.push(idx);
 
     if (memFlipped.length === 2) {
-      var idx1 = memFlipped[0];
-      var idx2 = memFlipped[1];
-      var c1 = memCards[idx1];
-      var c2 = memCards[idx2];
+      var idx1 = memFlipped[0], idx2 = memFlipped[1];
+      var c1 = memCards[idx1], c2 = memCards[idx2];
       if (c1.id === c2.id) {
         c1.state = 'matched';
         c2.state = 'matched';
@@ -1011,169 +1780,669 @@
         memFlipped = [];
         checkMemWin();
       } else {
-        memWaitFlipBack = true;
-        setText(DOM.memStatus, '不一样哦，点“翻回去”或直接点下一张！');
-        setText(DOM.memActionBtn, '翻回去');
-        DOM.memActionWrap.style.display = 'block';
+        setText(DOM.memStatus, '不一样哦，记住位置，马上自动翻回去...');
+        memFlipTimer = setTimeout(function() {
+          flipBackMismatched();
+        }, 1100);
       }
-    }
-  }
-
-  function flipBackMismatched() {
-    for (var i = 0; i < memFlipped.length; i++) {
-      var idx = memFlipped[i];
-      memCards[idx].state = 'hidden';
-      updateMemCardEl(idx);
-    }
-    memFlipped = [];
-    memWaitFlipBack = false;
-    DOM.memActionWrap.style.display = 'none';
-    setText(DOM.memStatus, '继续找一样的卡片吧！');
-  }
-
-  function handleMemAction() {
-    if (memWon) {
-      initMemory(memTotal);
-    } else if (memWaitFlipBack) {
-      flipBackMismatched();
     }
   }
 
   function checkMemWin() {
-    var allMatched = true;
     for (var i = 0; i < memCards.length; i++) {
       if (memCards[i].state !== 'matched') {
-        allMatched = false;
-        break;
+        setText(DOM.memStatus, '找到一对啦！真厉害！');
+        return;
       }
     }
-    if (allMatched) {
-      memWon = true;
-      var reward = (memTotal === 12) ? 2 : 1;
-      state.stars += reward;
-      state.heart += reward;
-      saveState();
-      setText(DOM.memStatus, '★ 全部配对成功！奖励【爱心 +' + reward + '】！');
-      setText(DOM.memActionBtn, '再玩一局 ▶');
-      DOM.memActionWrap.style.display = 'block';
-    } else {
-      setText(DOM.memStatus, '找到一对啦！真厉害！');
-    }
+    memWon = true;
+    var reward = (memTotal === 16) ? 3 : 2;
+    state.stars += reward;
+    state.heart += reward;
+    saveState();
+    setText(DOM.memStatus, '★ 全部配对成功！奖励【爱心 +' + reward + '】！');
+    DOM.memWinWrap.style.display = 'block';
   }
 
   // ==========================================
-  // 6. 模块四：电子宠物蛋养成（按阶段缓存像素表）
+  // 8. 模块 3：多动物精美宠物蛋（6种动物 × 16×16 像素画）
   // ==========================================
-  var PET_STAGES = [
+  var PET_EXP_THRESHOLDS = [0, 5, 15, 30, 45];
+
+  var PET_SPECIES = [
     {
-      name: '阶段 1：神秘宠物蛋',
-      minExp: 0,
-      nextExp: 5,
-      talk: ['蛋壳轻轻晃了晃...', '里面暖暖的，想吃小饼干！', '再攒一点成长值就要破壳啦！'],
+      key: 'dino',
+      label: '恐龙',
+      stages: ['神秘斑点蛋', '破壳小恐龙', '小奶龙宝宝', '活力小恐龙', '超级恐龙王'],
+      talks: [
+        '蛋壳上有可爱的小斑点，轻轻晃了晃...',
+        '咔嚓！一只小龙露出大眼睛啦！',
+        '嗷呜~ 最喜欢和你一起算积木加法！',
+        '背上的小尖刺越来越帅气啦！',
+        '★ 我是超级恐龙王！可以领养新蛋集图鉴哦！'
+      ],
       art: [
-        '....1111....',
-        '...100001...',
-        '..10000001..',
-        '..10110001..',
-        '.1001100001.',
-        '.1000001001.',
-        '.1000011001.',
-        '.1000000001.',
-        '..10000001..',
-        '..10000001..',
-        '...111111...',
-        '............'
+        [
+          '................',
+          '......1111......',
+          '....11000011....',
+          '...1000000001...',
+          '..100110000001..',
+          '..100110001101..',
+          '.10000000011001.',
+          '.10000110000001.',
+          '.10000110000001.',
+          '.10000000011001.',
+          '.10011000011001.',
+          '..101100000001..',
+          '..100000000001..',
+          '...1100000011...',
+          '.....111111.....',
+          '................'
+        ],
+        [
+          '................',
+          '.....1.1.1......',
+          '....1111111.....',
+          '...100000001....',
+          '...101000101....',
+          '...100000001....',
+          '..10001110001...',
+          '.1101000001011..',
+          '.1010101010101..',
+          '.1000000000001..',
+          '..10011000001...',
+          '..10011001101...',
+          '...100000111....',
+          '....11000011....',
+          '......1111......',
+          '................'
+        ],
+        [
+          '................',
+          '......11111.....',
+          '.....1000001....',
+          '....11010001....',
+          '.....1000011....',
+          '.....111110.....',
+          '...1110001......',
+          '..100100001.....',
+          '.10000000011....',
+          '.1100000001.....',
+          '..11000001......',
+          '....10010.......',
+          '....10.10.......',
+          '....11.11.......',
+          '................',
+          '................'
+        ],
+        [
+          '................',
+          '......1.1.1.....',
+          '.....1111111....',
+          '....100000001...',
+          '...1101000001...',
+          '....100001111...',
+          '...1111110......',
+          '..100000111.....',
+          '.110000001......',
+          '1000000001......',
+          '1100000001......',
+          '.11100001.......',
+          '...100.10.......',
+          '...10..10.......',
+          '..111..111......',
+          '................'
+        ],
+        [
+          '.....1.1.1......',
+          '.....11111......',
+          '....1111111.....',
+          '...100000001....',
+          '..1101000001....',
+          '...100001111....',
+          '..1111110.......',
+          '.100000111......',
+          '1100000001......',
+          '1000000001......',
+          '1100000001......',
+          '.11100001.......',
+          '...100.10.......',
+          '...10..10.......',
+          '..111..111......',
+          '................'
+        ]
       ]
     },
     {
-      name: '阶段 2：破壳小蛋',
-      minExp: 5,
-      nextExp: 15,
-      talk: ['咔嚓！我露出小眼睛啦！', '好想出去玩迷宫玩具！', '再喂我吃点东西就能出来啦！'],
+      key: 'cat',
+      label: '猫咪',
+      stages: ['神秘条纹蛋', '探头小猫咪', '奶猫小团子', '优雅小花猫', '皇冠招财猫'],
+      talks: [
+        '蛋壳上有细细的猫咪条纹，暖呼呼的...',
+        '喵呜~ 两只尖耳朵钻出来啦！',
+        '喵~ 翻牌游戏找到好多爱心呢！',
+        '呼噜呼噜~ 尾巴摇得好开心！',
+        '★ 喵星之王诞生啦！可以去领养新蛋哦！'
+      ],
       art: [
-        '....1111....',
-        '...100001...',
-        '..10000001..',
-        '.1010101001.',
-        '.1101010111.',
-        '.1001001001.',
-        '.1000000001.',
-        '.1000110001.',
-        '..10000001..',
-        '..10000001..',
-        '...111111...',
-        '............'
+        [
+          '................',
+          '......1111......',
+          '....11000011....',
+          '...1000000001...',
+          '..101111111101..',
+          '..100000000001..',
+          '.10011111111001.',
+          '.10000000000001.',
+          '.10110011001101.',
+          '.10000000000001.',
+          '.10011111111001.',
+          '..100000000001..',
+          '..100000000001..',
+          '...1100000011...',
+          '.....111111.....',
+          '................'
+        ],
+        [
+          '................',
+          '...11......11...',
+          '...101....101...',
+          '...1001111001...',
+          '...1000000001...',
+          '..101010010101..',
+          '...1000110001...',
+          '..110100001011..',
+          '.1010101010101..',
+          '.1000000000001..',
+          '..101111111101..',
+          '..100000000001..',
+          '...1000000001...',
+          '....11000011....',
+          '......1111......',
+          '................'
+        ],
+        [
+          '................',
+          '................',
+          '....11....11....',
+          '....10111101....',
+          '...1000000001...',
+          '..110100001011..',
+          '...1000110001...',
+          '....10000001....',
+          '...1000000001.1.',
+          '...1000000001.1.',
+          '...10000000011..',
+          '....10000001....',
+          '....110..011....',
+          '................',
+          '................',
+          '................'
+        ],
+        [
+          '................',
+          '...11......11...',
+          '...1011111101...',
+          '..100000000001..',
+          '.11001000010011.',
+          '..100001100001..',
+          '...1000000001...',
+          '....11111111....',
+          '...1000000001.11',
+          '...1000000001..1',
+          '...1000000001.1.',
+          '...10000000011..',
+          '....100..001....',
+          '....111..111....',
+          '................',
+          '................'
+        ],
+        [
+          '.....1.1.1......',
+          '.....11111......',
+          '...110000011....',
+          '...101111101....',
+          '..10000000001...',
+          '.1101000001011..',
+          '..10000100001...',
+          '...100111001....',
+          '...111101111..11',
+          '..10000100001..1',
+          '..10000000001.1.',
+          '..100000000011..',
+          '...1000..0001...',
+          '...1111..1111...',
+          '................',
+          '................'
+        ]
       ]
     },
     {
-      name: '阶段 3：小奶龙宝宝',
-      minExp: 15,
-      nextExp: 30,
-      talk: ['嗷呜~ 我出生啦！', '最喜欢和你一起数数字积木！', '今天也要开心长大哦！'],
+      key: 'rabbit',
+      label: '兔子',
+      stages: ['神秘爱心蛋', '长耳小兔兔', '软萌小奶兔', '跳跳小白兔', '月亮玉兔王'],
+      talks: [
+        '蛋壳中间有一颗小爱心，动了一下！',
+        '两只长长的兔耳朵竖起来啦！',
+        '蹦蹦跳跳~ 凑十好朋友真好玩！',
+        '跑得飞快，迷宫小怪兽追不上我！',
+        '★ 玉兔王守护你！可以领养新蛋集图鉴啦！'
+      ],
       art: [
-        '....11111...',
-        '...1000001..',
-        '...1010001..',
-        '...1000011..',
-        '....11110...',
-        '..111001....',
-        '.10010001...',
-        '.10000001...',
-        '..110001....',
-        '...10.10....',
-        '...11.11....',
-        '............'
+        [
+          '................',
+          '......1111......',
+          '....11000011....',
+          '...1000000001...',
+          '..100000000001..',
+          '..100110011001..',
+          '.10011111111001.',
+          '.10011111111001.',
+          '.10001111110001.',
+          '.10000111100001.',
+          '.10000011000001.',
+          '..100000000001..',
+          '..100000000001..',
+          '...1100000011...',
+          '.....111111.....',
+          '................'
+        ],
+        [
+          '....11....11....',
+          '....101..101....',
+          '....101..101....',
+          '....101..101....',
+          '....10111101....',
+          '...1000000001...',
+          '...1010000101...',
+          '..110001100011..',
+          '.1010101010101..',
+          '.1000000000001..',
+          '..10001111001...',
+          '..10000110001...',
+          '...100000001....',
+          '....11000011....',
+          '......1111......',
+          '................'
+        ],
+        [
+          '.....11..11.....',
+          '.....101101.....',
+          '.....101101.....',
+          '....10000001....',
+          '...1000000001...',
+          '...1010000101...',
+          '...1000110001...',
+          '....10000001....',
+          '...1000000001...',
+          '..11000000001...',
+          '..11000000001...',
+          '....10000001....',
+          '....110..011....',
+          '................',
+          '................',
+          '................'
+        ],
+        [
+          '....11....11....',
+          '....101..101....',
+          '....101..101....',
+          '....10111101....',
+          '...1000000001...',
+          '...1010000101...',
+          '...1000110001...',
+          '....10000001....',
+          '...1000000001...',
+          '..11000000001...',
+          '.101000000001...',
+          '..11000000001...',
+          '....100..001....',
+          '...1111..1111...',
+          '................',
+          '................'
+        ],
+        [
+          '...11.1.1.11....',
+          '...101111101....',
+          '...101000101....',
+          '...101111101....',
+          '..10000000001...',
+          '..10100000101...',
+          '..10000100001...',
+          '...100111001....',
+          '..10000000001...',
+          '.110000000001...',
+          '1010000000001...',
+          '.110000000001...',
+          '...1000..0001...',
+          '..11111..1111...',
+          '................',
+          '................'
+        ]
       ]
     },
     {
-      name: '阶段 4：活力小恐龙',
-      minExp: 30,
-      nextExp: 50,
-      talk: ['我长出帅气的小背刺啦！', '迷宫和翻牌都难不倒我们！', '离终极进化只差一点点啦！'],
+      key: 'panda',
+      label: '熊猫',
+      stages: ['神秘竹叶蛋', '探头小熊猫', '圆滚滚幼崽', '功夫小熊猫', '竹林大熊猫'],
+      talks: [
+        '黑白相间的蛋壳，好像藏着圆滚滚的家伙！',
+        '黑眼圈露出来啦，好萌呀！',
+        '滚来滚去~ 吃完饼干再啃竹子！',
+        '嘿哈！逻辑推理题难不倒功夫熊猫！',
+        '★ 竹林大熊猫养成啦！快去收集下一只吧！'
+      ],
       art: [
-        '.....11111..',
-        '....1000001.',
-        '...11010001.',
-        '....1000111.',
-        '...111110...',
-        '..1000011...',
-        '.11000001...',
-        '100000001...',
-        '.1110001....',
-        '...10.10....',
-        '..111.111...',
-        '............'
+        [
+          '................',
+          '......1111......',
+          '....11000011....',
+          '...1000111001...',
+          '..100011110001..',
+          '..100001100001..',
+          '.10111000000001.',
+          '.10111100000001.',
+          '.10011000011001.',
+          '.10000000111101.',
+          '.10000000011001.',
+          '..100000000001..',
+          '..100000000001..',
+          '...1100000011...',
+          '.....111111.....',
+          '................'
+        ],
+        [
+          '................',
+          '...111....111...',
+          '...1111111111...',
+          '...1100000011...',
+          '..100110011001..',
+          '..100100001001..',
+          '..100001100001..',
+          '.11010000001011.',
+          '.1010101010101..',
+          '.1000000000001..',
+          '..10011001101...',
+          '..10000000001...',
+          '...100000001....',
+          '....11000011....',
+          '......1111......',
+          '................'
+        ],
+        [
+          '................',
+          '....11....11....',
+          '...1111111111...',
+          '...1000000001...',
+          '..101100001101..',
+          '..101001100101..',
+          '...1000000001...',
+          '..111111111111..',
+          '..111000000111..',
+          '..110000000011..',
+          '...1000000001...',
+          '...1110000111...',
+          '...111....111...',
+          '................',
+          '................',
+          '................'
+        ],
+        [
+          '................',
+          '...111....111...',
+          '..111111111111..',
+          '..100000000001..',
+          '..101100001101..',
+          '..101001100101..',
+          '...1000000001...',
+          '.11111111111111.',
+          '1111000000001111',
+          '111.10000001.111',
+          '....10000001....',
+          '...1110000111...',
+          '...111....111...',
+          '...111....111...',
+          '................',
+          '................'
+        ],
+        [
+          '.....1.1.1......',
+          '...1111111111...',
+          '..111000000111..',
+          '..100000000001..',
+          '..101100001101..',
+          '..101001100101..',
+          '...1000000001...',
+          '.11111111111111.',
+          '1111000000001111',
+          '111.10000001.111',
+          '....10000001....',
+          '...1110000111...',
+          '...111....111...',
+          '...111....111...',
+          '................',
+          '................'
+        ]
       ]
     },
     {
-      name: '阶段 5：超级恐龙王',
-      minExp: 50,
-      nextExp: 50,
-      talk: ['★ 我是超级恐龙王！谢谢你把我养大！', '我们是最棒的学习好伙伴！', '继续玩游戏收集更多星星吧！'],
+      key: 'penguin',
+      label: '企鹅',
+      stages: ['神秘冰晶蛋', '探头小企鹅', '摇摆企鹅宝', '滑冰小企鹅', '冰雪帝企鹅'],
+      talks: [
+        '凉凉的冰晶蛋壳，轻轻摇摆起来啦！',
+        '小尖嘴钻出来咯，你好呀！',
+        '摇摇摆摆走过来，想和你玩迷宫！',
+        '冰上滑行嗖嗖快，翻牌记忆超强！',
+        '★ 冰雪帝企鹅登场！可以领养新蛋啦！'
+      ],
       art: [
-        '....1.1.1...',
-        '....11111...',
-        '...1000001..',
-        '..11010001..',
-        '...1000111..',
-        '..111110....',
-        '.10000011...',
-        '110000001...',
-        '100000001...',
-        '.1110001....',
-        '..110.110...',
-        '..111.111...'
+        [
+          '................',
+          '......1111......',
+          '....11000011....',
+          '...1000000001...',
+          '..100001100001..',
+          '..100010010001..',
+          '.10001011010001.',
+          '.10010111101001.',
+          '.10001011010001.',
+          '.10000100100001.',
+          '.10000011000001.',
+          '..100000000001..',
+          '..100000000001..',
+          '...1100000011...',
+          '.....111111.....',
+          '................'
+        ],
+        [
+          '................',
+          '.....111111.....',
+          '....11111111....',
+          '...1110000111...',
+          '...1101001011...',
+          '...1100110011...',
+          '...1100000011...',
+          '..110100001011..',
+          '.1010101010101..',
+          '.1000000000001..',
+          '..10001111001...',
+          '..10000110001...',
+          '...100000001....',
+          '....11000011....',
+          '......1111......',
+          '................'
+        ],
+        [
+          '................',
+          '.....111111.....',
+          '....11111111....',
+          '...1110000111...',
+          '...1101001011...',
+          '...1100110011...',
+          '...1110000111...',
+          '..111000000111..',
+          '.11110000001111.',
+          '.11.10000001.11.',
+          '....11000011....',
+          '....11111111....',
+          '....11....11....',
+          '...111....111...',
+          '................',
+          '................'
+        ],
+        [
+          '................',
+          '.....111111.....',
+          '....11111111....',
+          '...1110000111...',
+          '...1101001011...',
+          '...1100110011...',
+          '..111100001111..',
+          '.11110000001111.',
+          '111.10000001.111',
+          '11..10000001..11',
+          '....10000001....',
+          '....11000011....',
+          '....11111111....',
+          '...111....111...',
+          '................',
+          '................'
+        ],
+        [
+          '.....1.1.1......',
+          '.....11111......',
+          '....11111111....',
+          '...1110000111...',
+          '...1101001011...',
+          '...1100110011...',
+          '..111100001111..',
+          '.11110000001111.',
+          '111.10000001.111',
+          '11..10000001..11',
+          '....10000001....',
+          '....11000011....',
+          '....11111111....',
+          '...111....111...',
+          '................',
+          '................'
+        ]
+      ]
+    },
+    {
+      key: 'dog',
+      label: '柴犬',
+      stages: ['神秘骨头蛋', '探头小奶狗', '开心小柴犬', '奔跑小柴犬', '汪汪大队长'],
+      talks: [
+        '蛋壳上有根小骨头图案，里面发出汪汪声！',
+        '小耳朵露出来啦，好想跟你玩！',
+        '汪汪~ 最爱吃数字积木赢来的小饼干！',
+        '小尾巴摇成小风扇啦！',
+        '★ 汪汪大队长报到！可以领养新蛋啦！'
+      ],
+      art: [
+        [
+          '................',
+          '......1111......',
+          '....11000011....',
+          '...1000000001...',
+          '..100000000001..',
+          '..100000000001..',
+          '.10110000001101.',
+          '.10111111111101.',
+          '.10110000001101.',
+          '.10000000000001.',
+          '.10000000000001.',
+          '..100000000001..',
+          '..100000000001..',
+          '...1100000011...',
+          '.....111111.....',
+          '................'
+        ],
+        [
+          '................',
+          '....11111111....',
+          '...1000000001...',
+          '..110100001011..',
+          '..110001100011..',
+          '..110010010011..',
+          '...1000000001...',
+          '..110100001011..',
+          '.1010101010101..',
+          '.1000000000001..',
+          '..101100001101..',
+          '..101111111101..',
+          '...1000000001...',
+          '....11000011....',
+          '......1111......',
+          '................'
+        ],
+        [
+          '................',
+          '...11......11...',
+          '...1111111111...',
+          '..100000000001..',
+          '..101000000101..',
+          '..100001100001..',
+          '...1001001001...',
+          '....11111111....',
+          '...1000000001.1.',
+          '...10000000011..',
+          '...1000000001...',
+          '...1000000001...',
+          '....110..011....',
+          '....11....11....',
+          '................',
+          '................'
+        ],
+        [
+          '................',
+          '..11........11..',
+          '..111111111111..',
+          '..100000000001..',
+          '..101000000101..',
+          '..100001100001..',
+          '...1001111001...',
+          '....11111111....',
+          '..10000000001.11',
+          '..100000000011.1',
+          '..10000000001...',
+          '...100000001....',
+          '...100....01....',
+          '..111.....111...',
+          '................',
+          '................'
+        ],
+        [
+          '.....1.1.1......',
+          '..11.11111.11...',
+          '..111111111111..',
+          '..100000000001..',
+          '..101000000101..',
+          '..100001100001..',
+          '...1001111001...',
+          '...1111111111...',
+          '..10001111001.11',
+          '..100000000011.1',
+          '..10000000001...',
+          '...100000001....',
+          '...100....01....',
+          '..111.....111...',
+          '................',
+          '................'
+        ]
       ]
     }
   ];
 
-  var renderedPetStage = -1;
-  var renderedPetPx = -1;
+  var renderedPetKey = '';
+  var adoptConfirmStep = 0;
 
   function getPetStageIndex() {
     var idx = 0;
-    for (var i = 0; i < PET_STAGES.length; i++) {
-      if (state.exp >= PET_STAGES[i].minExp) idx = i;
+    for (var i = 0; i < PET_EXP_THRESHOLDS.length; i++) {
+      if (state.exp >= PET_EXP_THRESHOLDS[i]) idx = i;
     }
     return idx;
   }
@@ -1188,21 +2457,41 @@
     return s;
   }
 
-  function renderPet(forceArt) {
-    var idx = getPetStageIndex();
-    var stage = PET_STAGES[idx];
-    setText(DOM.petStageName, stage.name);
+  function renderPetDex() {
+    var gotCount = 0;
+    var parts = [];
+    for (var i = 0; i < PET_SPECIES.length; i++) {
+      var has = (state.dexMask & (1 << i)) !== 0;
+      if (has) gotCount++;
+      var mark = has ? '★' : (i === state.petType ? '●' : '○');
+      parts.push(mark + PET_SPECIES[i].label);
+    }
+    setText(DOM.petDex, '动物图鉴 (' + gotCount + '/' + PET_SPECIES.length + ')：' + parts.join(' '));
+  }
 
-    // 仅在阶段变化或尺寸变化时重绘 12x12 像素画，避免重复生成 144 个单元格
-    if (forceArt || renderedPetStage !== idx || renderedPetPx !== layout.petPx) {
-      renderedPetStage = idx;
-      renderedPetPx = layout.petPx;
+  function renderPet(forceArt) {
+    var sp = PET_SPECIES[state.petType] || PET_SPECIES[0];
+    var stageIdx = getPetStageIndex();
+    var maxStage = PET_EXP_THRESHOLDS.length - 1;
+
+    // 达到满级自动点亮该动物图鉴
+    if (stageIdx === maxStage && !(state.dexMask & (1 << state.petType))) {
+      state.dexMask |= (1 << state.petType);
+      saveState();
+    }
+
+    setText(DOM.petStageName, '阶段 ' + (stageIdx + 1) + '：' + sp.stages[stageIdx]);
+
+    var artKey = state.petType + '-' + stageIdx + '-' + layout.petPx;
+    if (forceArt || renderedPetKey !== artKey) {
+      renderedPetKey = artKey;
+      var art = sp.art[stageIdx];
       var sz = layout.petPx;
       var styleAttr = 'style="width:' + sz + 'px;height:' + sz + 'px;"';
       var html = '<table class="pixel-table">';
-      for (var r = 0; r < stage.art.length; r++) {
+      for (var r = 0; r < art.length; r++) {
         html += '<tr>';
-        var rowStr = stage.art[r];
+        var rowStr = art[r];
         for (var c = 0; c < rowStr.length; c++) {
           var cls = (rowStr.charAt(c) === '1') ? 'px-on' : 'px-off';
           html += '<td class="' + cls + '" ' + styleAttr + '></td>';
@@ -1213,80 +2502,105 @@
       DOM.petPixelArt.innerHTML = html;
     }
 
-    if (idx < PET_STAGES.length - 1) {
-      var curInStage = state.exp - stage.minExp;
-      var needInStage = stage.nextExp - stage.minExp;
-      setText(DOM.petExpBar, makeBar(curInStage, needInStage));
-      setText(DOM.petExpTxt, state.exp + '/' + stage.nextExp);
+    if (stageIdx < maxStage) {
+      var minE = PET_EXP_THRESHOLDS[stageIdx];
+      var nextE = PET_EXP_THRESHOLDS[stageIdx + 1];
+      setText(DOM.petExpBar, makeBar(state.exp - minE, nextE - minE));
+      setText(DOM.petExpTxt, state.exp + '/' + nextE);
+      if (adoptConfirmStep === 0) setText(DOM.adoptBtn, '随机换新蛋');
     } else {
       setText(DOM.petExpBar, '■■■■■■■■■■');
       setText(DOM.petExpTxt, state.exp + ' (满级★)');
+      if (adoptConfirmStep === 0) setText(DOM.adoptBtn, '★领养下一颗蛋');
     }
 
     setText(DOM.petHungerBar, makeBar(state.hunger, 10));
     setText(DOM.petHappyBar, makeBar(state.happy, 10));
+    renderPetDex();
     updateGlobalUI();
   }
 
   function carePet(action) {
+    adoptConfirmStep = 0;
+    var sp = PET_SPECIES[state.petType] || PET_SPECIES[0];
     var oldIdx = getPetStageIndex();
     var msg = '';
 
     if (action === 'cookie') {
       if (state.cookie <= 0) {
-        setText(DOM.petMsg, '没有饼干啦！去玩【数字积木】赚饼干吧！');
+        setText(DOM.petMsg, '「 没有饼干啦！去【数学思维】玩积木加法或凑十赚饼干吧！ 」');
         return;
       }
       state.cookie -= 1;
       state.exp += 2;
       state.hunger = Math.min(10, state.hunger + 2);
-      msg = '咔嚓咔嚓~ 小饼干真好吃！(成长+2)';
+      msg = '咔嚓咔嚓~ 小饼干真香！(成长+2)';
     } else if (action === 'toy') {
       if (state.toy <= 0) {
-        setText(DOM.petMsg, '没有玩具啦！去玩【走迷宫】赢玩具吧！');
+        setText(DOM.petMsg, '「 没有玩具啦！去【益智闯关】玩迷宫探险赢玩具吧！ 」');
         return;
       }
       state.toy -= 1;
       state.exp += 2;
       state.happy = Math.min(10, state.happy + 2);
-      msg = '玩得真开心呀！(成长+2)';
+      msg = '玩玩具玩得好开心呀！(成长+2)';
     } else if (action === 'heart') {
       if (state.heart <= 0) {
-        setText(DOM.petMsg, '没有爱心啦！去玩【记忆翻牌】赢爱心吧！');
+        setText(DOM.petMsg, '「 没有爱心啦！去玩【规律推理】或【记忆翻牌】赢爱心吧！ 」');
         return;
       }
       state.heart -= 1;
       state.exp += 3;
       state.happy = Math.min(10, state.happy + 2);
-      msg = '收到满满的爱心！感觉充满了力量！(成长+3)';
+      msg = '收到满满的爱心！充满力量！(成长+3)';
     } else if (action === 'pat') {
-      var stage = PET_STAGES[oldIdx];
-      msg = stage.talk[Math.floor(Math.random() * stage.talk.length)];
+      msg = sp.talks[oldIdx];
     }
 
     var newIdx = getPetStageIndex();
     if (newIdx > oldIdx) {
-      msg = '★ 哇！！宠物进化成【' + PET_STAGES[newIdx].name + '】啦！★';
+      msg = '★ 哇！！进化成【' + sp.stages[newIdx] + '】啦！★';
     }
 
     saveState();
     renderPet(false);
-    setText(DOM.petMsg, msg);
+    setText(DOM.petMsg, '「 ' + msg + ' 」');
+  }
+
+  function adoptNewEgg() {
+    var stageIdx = getPetStageIndex();
+    var isMax = (stageIdx === PET_EXP_THRESHOLDS.length - 1);
+
+    if (!isMax && adoptConfirmStep === 0) {
+      adoptConfirmStep = 1;
+      setText(DOM.adoptBtn, '再点确认换蛋');
+      setText(DOM.petMsg, '「 当前宠物还没满级，再点一次将随机换一颗新蛋（星星和道具保留）！ 」');
+      return;
+    }
+
+    adoptConfirmStep = 0;
+    state.petType = pickRandomPetType(state.petType);
+    state.exp = 0;
+    state.hunger = 5;
+    state.happy = 5;
+    saveState();
+    renderPet(true);
+    setText(DOM.petMsg, '「 领养了一颗全新的随机神秘蛋，猜猜会孵出什么小动物？ 」');
   }
 
   function importSaveCode() {
     var val = DOM.importCode.value;
     if (!val) return;
     var parts = val.replace(/\s+/g, '').split('-');
-    if (parts.length !== 5) {
-      setText(DOM.petMsg, '存档码格式不对哦（例如 5-2-1-1-10）');
+    if (parts.length !== 5 && parts.length !== 7) {
+      setText(DOM.petMsg, '「 存档码格式不对哦（例如 5-2-1-1-10） 」');
       return;
     }
     var nums = [];
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < parts.length; i++) {
       var n = parseInt(parts[i], 10);
       if (isNaN(n) || n < 0) {
-        setText(DOM.petMsg, '存档码必须都是数字哦！');
+        setText(DOM.petMsg, '「 存档码必须都是数字哦！ 」');
         return;
       }
       nums.push(n);
@@ -1296,30 +2610,18 @@
     state.toy = nums[2];
     state.heart = nums[3];
     state.exp = nums[4];
-    saveState();
-    renderPet(false);
-    DOM.importCode.value = '';
-    setText(DOM.petMsg, '★ 进度恢复成功！');
-  }
-
-  var resetConfirmStep = 0;
-  function resetProgress() {
-    if (resetConfirmStep === 0) {
-      resetConfirmStep = 1;
-      setText(DOM.resetBtn, '再点一次确认清空');
-      setText(DOM.petMsg, '确定要重新领养一颗新蛋吗？');
-    } else {
-      resetConfirmStep = 0;
-      setText(DOM.resetBtn, '重新领养');
-      state = { stars: 0, cookie: 1, toy: 0, heart: 0, mathStreak: 0, exp: 0, hunger: 5, happy: 5 };
-      saveState();
-      renderPet(false);
-      setText(DOM.petMsg, '领养了一颗新的神秘宠物蛋！');
+    if (nums.length === 7) {
+      state.petType = nums[5] % SPECIES_LIST.length;
+      state.dexMask = nums[6];
     }
+    saveState();
+    renderPet(true);
+    DOM.importCode.value = '';
+    setText(DOM.petMsg, '「 ★ 进度恢复成功！ 」');
   }
 
   // ==========================================
-  // 7. 统一极速触控委托（消除老 Kindle 300ms 点击延迟）
+  // 9. 统一极速触控委托（零 300ms 延迟）
   // ==========================================
   function findActTarget(el) {
     while (el && el !== document && el !== document.body) {
@@ -1330,36 +2632,28 @@
   }
 
   function dispatchAction(act, arg) {
-    if (act === 'tab') {
-      switchTab(arg);
-    } else if (act === 'mathMode') {
-      setMathMode(arg);
-    } else if (act === 'mathAns') {
-      checkMath(parseInt(arg, 10));
-    } else if (act === 'mathNext') {
-      newMathQuestion();
-    } else if (act === 'mazeInit') {
-      initMaze(parseInt(arg, 10));
-    } else if (act === 'mazeReset') {
-      initMaze(mazeSize);
-    } else if (act === 'move') {
+    if (act === 'cat') switchCat(arg);
+    else if (act === 'sub') switchSub(arg);
+    else if (act === 'mathDiff') setMathDiff(arg);
+    else if (act === 'mathAns') checkMath(parseInt(arg, 10));
+    else if (act === 'mathNext') newMathQuestion();
+    else if (act === 'tenAns') checkTen(parseInt(arg, 10));
+    else if (act === 'tenNext') newTenQuestion();
+    else if (act === 'patDiff') setPatDiff(arg);
+    else if (act === 'patAns') checkPattern(parseInt(arg, 10));
+    else if (act === 'patNext') newPatternQuestion();
+    else if (act === 'mazeInit') initMaze(parseInt(arg, 10));
+    else if (act === 'mazeReset') initMaze(worldDim);
+    else if (act === 'move') {
       var p = arg.split(',');
       movePlayer(parseInt(p[0], 10), parseInt(p[1], 10));
-    } else if (act === 'memInit') {
-      initMemory(parseInt(arg, 10));
-    } else if (act === 'memReset') {
-      initMemory(memTotal);
-    } else if (act === 'memCard') {
-      clickCard(parseInt(arg, 10));
-    } else if (act === 'memAction') {
-      handleMemAction();
-    } else if (act === 'care') {
-      carePet(arg);
-    } else if (act === 'importSave') {
-      importSaveCode();
-    } else if (act === 'resetSave') {
-      resetProgress();
     }
+    else if (act === 'memInit') initMemory(parseInt(arg, 10));
+    else if (act === 'memReset') initMemory(memTotal);
+    else if (act === 'memCard') clickCard(parseInt(arg, 10));
+    else if (act === 'care') carePet(arg);
+    else if (act === 'adoptNew') adoptNewEgg();
+    else if (act === 'importSave') importSaveCode();
   }
 
   var lastTouchTs = 0;
@@ -1385,21 +2679,22 @@
     document.onclick = onClick;
   }
 
-  // 屏幕旋转或窗口尺寸变化时轻量重排
   var resizeTimer = null;
   window.onresize = function() {
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function() {
       computeLayout();
       if (inited.math) renderMathStage();
-      if (inited.maze) buildMazeDOM();
+      if (inited.ten) renderTenStage();
+      if (inited.pat) renderPatternStage();
+      if (inited.maze) buildRoomDOM();
       if (inited.mem) buildMemoryDOM();
       if (inited.pet) renderPet(true);
     }, 200);
   };
 
   // ==========================================
-  // 8. 启动：仅初始化当前首屏模块
+  // 10. 启动：仅初始化当前首屏模块
   // ==========================================
   loadState();
   computeLayout();

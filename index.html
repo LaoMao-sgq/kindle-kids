@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <link rel="manifest" href="./manifest.json">
-<title>宝宝墨水屏乐园 3.2</title>
+<title>宝宝墨水屏乐园 3.3</title>
 <style>
   /* 墨水屏专属样式：纯黑白、粗边框、零动画、自适应老Kindle竖屏高DPI */
   * {
@@ -26,15 +26,15 @@
   .app-wrap {
     width: 100%;
     margin: 0 auto;
-    padding: 0.2em;
+    padding: 0.9em 0.2em 0.22em 0.2em;
   }
 
-  /* 顶部资源状态栏 */
+  /* 顶部资源状态栏（纯展示，作为地址栏下方的防误触缓冲带） */
   .status-bar {
     width: 100%;
     border: 3px solid #000000;
-    padding: 0.2em 0.1em;
-    margin-bottom: 0.2em;
+    padding: 0.22em 0.1em;
+    margin-bottom: 0.26em;
     font-size: 0.6em;
     font-weight: bold;
     background: #ffffff;
@@ -45,12 +45,12 @@
     margin: 0 0.34em;
   }
 
-  /* 一级分组导航（3大类，宽大好点） */
+  /* 底部一级分组导航（3大类，远离顶部地址栏和关闭键） */
   .cat-bar {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0.1em 0;
-    margin: 0 0 0.2em 0;
+    margin: 0.24em 0 0 0;
     table-layout: fixed;
   }
   .cat-bar td {
@@ -59,7 +59,7 @@
   }
   .cat-btn {
     width: 100%;
-    padding: 0.34em 0.05em;
+    padding: 0.4em 0.05em;
     font-size: 0.7em;
     font-weight: bold;
     background: #ffffff;
@@ -545,22 +545,13 @@
 <body>
 <div id="app-wrap" class="app-wrap">
 
-  <!-- 顶部全局奖励状态栏 -->
+  <!-- 顶部全局奖励状态栏（纯展示，隔开浏览器地址栏防误触） -->
   <div id="status-bar" class="status-bar">
     <span class="status-item">★星星:<span id="g-stars">0</span></span>
     <span class="status-item">饼干:<span id="g-cookie">0</span></span>
     <span class="status-item">玩具:<span id="g-toy">0</span></span>
     <span class="status-item">爱心:<span id="g-heart">0</span></span>
   </div>
-
-  <!-- 一级分组导航（3大类） -->
-  <table id="cat-bar" class="cat-bar">
-    <tr>
-      <td><button id="cat-learn" class="cat-btn active" data-act="cat" data-arg="learn">数学思维</button></td>
-      <td><button id="cat-play" class="cat-btn" data-act="cat" data-arg="play">益智闯关</button></td>
-      <td><button id="cat-pet" class="cat-btn" data-act="cat" data-arg="pet">宠物蛋</button></td>
-    </tr>
-  </table>
 
   <!-- ==================== 分组 1：数学思维 ==================== -->
   <div id="panel-learn" class="panel active">
@@ -758,6 +749,15 @@
       <div id="shop-grid"></div>
     </div>
   </div>
+
+  <!-- 底部一级分组导航（3大类，置于最底部远离顶部地址栏与关闭键） -->
+  <table id="cat-bar" class="cat-bar">
+    <tr>
+      <td><button id="cat-learn" class="cat-btn active" data-act="cat" data-arg="learn">数学思维</button></td>
+      <td><button id="cat-play" class="cat-btn" data-act="cat" data-arg="play">益智闯关</button></td>
+      <td><button id="cat-pet" class="cat-btn" data-act="cat" data-arg="pet">宠物蛋</button></td>
+    </tr>
+  </table>
 
 </div>
 
@@ -1042,10 +1042,10 @@
     DOM.wrap.style.width = appW + 'px';
     document.body.style.fontSize = unit + 'px';
 
-    var headerH = (DOM.statusBar.offsetHeight || Math.round(unit * 1.3)) +
-                  (DOM.catBar.offsetHeight || Math.round(unit * 1.8)) +
-                  Math.round(unit * 0.9);
-    var panelH = Math.max(340, rawH - headerH);
+    var headerH = (DOM.statusBar.offsetHeight || Math.round(unit * 1.35)) +
+                  (DOM.catBar.offsetHeight || Math.round(unit * 1.95)) +
+                  Math.round(unit * 1.75);
+    var panelH = Math.max(320, rawH - headerH);
     var innerW = Math.max(240, appW - Math.round(unit * 1.0));
 
     layout.appW = innerW;

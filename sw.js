@@ -1,4 +1,4 @@
-var CACHE_NAME = 'kindle-kids-v3.2';
+var CACHE_NAME = 'kindle-kids-v3.3';
 var ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', function(e) {

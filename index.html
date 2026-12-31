@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <link rel="manifest" href="./manifest.json">
-<title>宝宝墨水屏乐园 3.3</title>
+<title>宝宝墨水屏乐园 3.4</title>
 <style>
   /* 墨水屏专属样式：纯黑白、粗边框、零动画、自适应老Kindle竖屏高DPI */
   * {
@@ -167,11 +167,11 @@
   }
   .opt-btn {
     width: 100%;
-    font-size: 1.5em;
+    font-size: 1.22em;
     font-weight: bold;
     background: #ffffff;
     color: #000000;
-    border: 5px solid #000000;
+    border: 4px solid #000000;
     cursor: pointer;
     line-height: 1;
   }
@@ -231,9 +231,9 @@
     margin: 0 0.14em 0.45em 0.14em;
   }
   .eq-banner {
-    font-size: 0.95em;
+    font-size: 1.05em;
     font-weight: bold;
-    margin-top: 0.24em;
+    margin-top: 0.28em;
     letter-spacing: 0.06em;
   }
 
@@ -263,7 +263,7 @@
   .pat-table {
     margin: 0 auto;
     border-collapse: separate;
-    border-spacing: 0.12em;
+    border-spacing: 0.08em;
   }
   .pat-cell {
     border: 4px solid #000000;
@@ -1026,7 +1026,7 @@
     nbSize: 50,
     optH: 100,
     dpadH: 84,
-    petPx: 18
+    petSize: 190
   };
 
   var inited = { math: false, ten: false, pat: false, scale: false, maze: false, mem: false, pet: false };
@@ -1051,19 +1051,20 @@
     layout.appW = innerW;
     layout.panelH = panelH;
     layout.unit = unit;
-    layout.nbSize = Math.max(22, Math.floor(Math.min(innerW * 0.095, panelH * 0.056)));
-    layout.optH = Math.max(52, Math.floor(panelH * 0.14));
-    layout.dpadH = Math.max(46, Math.floor(panelH * 0.108));
-    layout.petPx = Math.max(8, Math.floor(Math.min(innerW * 0.56, panelH * 0.27) / 20));
+    // 主画面放大护眼，下方选项/方向键尺寸均衡适中
+    layout.nbSize = Math.max(28, Math.floor(Math.min(innerW * 0.145, panelH * 0.076)));
+    layout.optH = Math.max(46, Math.floor(panelH * 0.105));
+    layout.dpadH = Math.max(42, Math.floor(panelH * 0.095));
+    layout.petSize = Math.max(150, Math.floor(Math.min(innerW * 0.56, panelH * 0.32)));
 
     DOM.panels.learn.style.minHeight = panelH + 'px';
     DOM.panels.play.style.minHeight = panelH + 'px';
     DOM.panels.pet.style.minHeight = panelH + 'px';
 
-    var stageH = Math.max(145, Math.floor(panelH * 0.38)) + 'px';
+    var stageH = Math.max(185, Math.floor(panelH * 0.48)) + 'px';
     DOM.mathStageWrap.style.height = stageH;
     DOM.tenStageWrap.style.height = stageH;
-    DOM.patStageWrap.style.height = Math.max(130, Math.floor(panelH * 0.34)) + 'px';
+    DOM.patStageWrap.style.height = Math.max(165, Math.floor(panelH * 0.44)) + 'px';
     DOM.scaleStageWrap.style.height = stageH;
 
     for (var d = 0; d < DOM.dpadBtns.length; d++) {
@@ -1280,8 +1281,6 @@
         buildBlockHTML(mathA) +
         '<span class="math-sign">+</span>' +
         buildBlockHTML(mathB) +
-        '<span class="math-sign">=</span>' +
-        '<span class="math-sign">' + ansStr + '</span>' +
       '</div>' +
       '<div class="eq-banner">' + mathA + ' + ' + mathB + ' = ' + ansStr + '</div>';
   }
@@ -1352,8 +1351,8 @@
   var tenAnswered = false;
 
   function renderTenStage() {
-    var cellSz = Math.max(30, Math.floor(Math.min(layout.appW * 0.145, layout.panelH * 0.095)));
-    var cellFont = Math.max(14, Math.floor(cellSz * 0.45));
+    var cellSz = Math.max(38, Math.floor(Math.min(layout.appW * 0.168, layout.panelH * 0.125)));
+    var cellFont = Math.max(16, Math.floor(cellSz * 0.45));
     var html = '<table class="ten-frame">';
     for (var r = 0; r < 2; r++) {
       html += '<tr>';
@@ -1452,9 +1451,9 @@
 
   function renderPatternStage() {
     var totalCells = patSeq.length;
-    var cellSz = Math.max(40, Math.floor(Math.min((layout.appW - 44) / totalCells, layout.panelH * 0.145)));
-    var iconPx = Math.max(28, Math.floor(cellSz * 0.78));
-    var qFont = Math.max(22, Math.floor(cellSz * 0.56));
+    var cellSz = Math.max(44, Math.floor(Math.min((layout.appW - 28) / totalCells, layout.panelH * 0.18)));
+    var iconPx = Math.max(32, Math.floor(cellSz * 0.82));
+    var qFont = Math.max(24, Math.floor(cellSz * 0.56));
 
     var html = '<table class="pat-table"><tr>';
     for (var i = 0; i < totalCells; i++) {
@@ -1607,7 +1606,7 @@
       ? ('右：' + scaleR + ' + ' + (scaleAnswered ? scaleAnswer : '?'))
       : ('右：' + scaleR + ' 块');
 
-    var svgW = Math.min(layout.appW - 18, Math.floor(layout.panelH * 0.68));
+    var svgW = Math.min(layout.appW - 12, Math.floor(layout.panelH * 0.86));
     var svgH = Math.floor(svgW * 0.52);
 
     var svg = '<div class="scale-svg-wrap"><svg width="' + svgW + '" height="' + svgH + '" viewBox="0 0 360 186">';
@@ -1949,8 +1948,8 @@
 
   var mazeIconPx = 28;
   function buildRoomDOM() {
-    var mazeMax = Math.floor(Math.min(layout.appW * 0.88, layout.panelH * 0.44));
-    var cellPx = Math.max(28, Math.floor(mazeMax / ROOM_N));
+    var mazeMax = Math.floor(Math.min(layout.appW * 0.92, layout.panelH * 0.50));
+    var cellPx = Math.max(30, Math.floor(mazeMax / ROOM_N));
     var symFont = Math.max(16, Math.floor(cellPx * 0.56));
     mazeIconPx = Math.max(20, Math.floor(cellPx * 0.82));
 
@@ -2189,10 +2188,10 @@
   function buildMemoryDOM() {
     var cols = (memTotal === 12) ? 3 : 4;
     var rows = memTotal / cols;
-    var cardH = Math.max(64, Math.floor((layout.panelH * 0.58) / rows));
-    var cardW = Math.floor((layout.appW * 0.90) / cols);
-    memIconPx = Math.max(28, Math.floor(Math.min(cardW * 0.62, cardH * 0.60)));
-    memBackPx = Math.max(30, Math.floor(Math.min(cardW * 0.68, cardH * 0.72)));
+    var cardH = Math.max(68, Math.floor((layout.panelH * 0.64) / rows));
+    var cardW = Math.floor((layout.appW * 0.92) / cols);
+    memIconPx = Math.max(32, Math.floor(Math.min(cardW * 0.68, cardH * 0.64)));
+    memBackPx = Math.max(34, Math.floor(Math.min(cardW * 0.72, cardH * 0.74)));
 
     var table = document.createElement('table');
     table.className = 'mem-table';
@@ -2299,9 +2298,63 @@
   }
 
   // ==========================================
-  // 8. 模块 3：多动物精美宠物蛋（6种动物 × 16×16 像素画）
+  // 8. 模块 3：多动物绘本级精美矢量宠物（6种动物 × 5阶段 × 160×160 SVG）
   // ==========================================
   var PET_EXP_THRESHOLDS = [0, 6, 18, 38, 65];
+
+  // 共享绘图积木：光滑底座蛋壳、破壳底座、亮晶晶大眼、皇家披风
+  var EGG_SHELL_BASE =
+    '<ellipse cx="80" cy="143" rx="34" ry="5" fill="#e6e6e6"/>' +
+    '<path d="M80,46 C54,46 40,78 40,104 C40,128 57,142 80,142 C103,142 120,128 120,104 C120,78 106,46 80,46 Z" fill="#ffffff" stroke="#000000" stroke-width="4"/>' +
+    '<path d="M54,74 Q56,62 66,57" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<path d="M31,72 Q27,78 31,84" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M129,72 Q133,78 129,84" fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round"/>';
+
+  var CRACKED_EGG_BOTTOM =
+    '<ellipse cx="80" cy="143" rx="36" ry="5" fill="#e6e6e6"/>' +
+    '<path d="M40,98 L53,108 L64,95 L79,108 L94,95 L107,108 L120,98 C122,126 105,142 80,142 C55,142 38,126 40,98 Z" fill="#ffffff" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>';
+
+  var ROYAL_CAPE =
+    '<path d="M50,94 L28,138 Q56,146 80,140 Q104,146 132,138 L110,94 Z" fill="#000000"/>' +
+    '<path d="M54,96 L38,133 Q60,139 80,135 Q100,139 122,133 L106,96 Z" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>';
+
+  function sparkEye(cx, cy, r) {
+    var rad = r || 5.5;
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + rad + '" fill="#000000"/>' +
+           '<circle cx="' + (cx - rad * 0.34) + '" cy="' + (cy - rad * 0.34) + '" r="' + (rad * 0.34) + '" fill="#ffffff"/>';
+  }
+
+  function cheekMarks(lx, rx, y) {
+    return '<line x1="' + (lx - 4) + '" y1="' + y + '" x2="' + (lx + 2) + '" y2="' + (y - 3) + '" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>' +
+           '<line x1="' + (lx + 1) + '" y1="' + (y + 2) + '" x2="' + (lx + 6) + '" y2="' + (y - 1) + '" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>' +
+           '<line x1="' + (rx - 6) + '" y1="' + (y - 1) + '" x2="' + (rx - 1) + '" y2="' + (y + 2) + '" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>' +
+           '<line x1="' + (rx - 2) + '" y1="' + (y - 3) + '" x2="' + (rx + 4) + '" y2="' + y + '" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>';
+  }
+
+  function catFaceSVG(cy, withStripes) {
+    var s =
+      '<polygon points="48,66 44,34 70,50" fill="#ffffff" stroke="#000000" stroke-width="3.8" stroke-linejoin="round"/>' +
+      '<polygon points="52,61 50,43 65,52" fill="#000000"/>' +
+      '<polygon points="112,66 116,34 90,50" fill="#ffffff" stroke="#000000" stroke-width="3.8" stroke-linejoin="round"/>' +
+      '<polygon points="108,61 110,43 95,52" fill="#000000"/>' +
+      '<ellipse cx="80" cy="' + cy + '" rx="34" ry="27" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>';
+    if (withStripes) {
+      s += '<line x1="80" y1="' + (cy - 26) + '" x2="80" y2="' + (cy - 16) + '" stroke="#000000" stroke-width="3" stroke-linecap="round"/>' +
+           '<line x1="72" y1="' + (cy - 25) + '" x2="74" y2="' + (cy - 17) + '" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>' +
+           '<line x1="88" y1="' + (cy - 25) + '" x2="86" y2="' + (cy - 17) + '" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>';
+    }
+    s += sparkEye(66, cy - 2, 5.5) + sparkEye(94, cy - 2, 5.5) +
+      '<polygon points="76,' + (cy + 5) + ' 84,' + (cy + 5) + ' 80,' + (cy + 10) + '" fill="#000000"/>' +
+      '<path d="M71,' + (cy + 12) + ' Q75,' + (cy + 17) + ' 80,' + (cy + 11) + ' Q85,' + (cy + 17) + ' 89,' + (cy + 12) + '" fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>' +
+      cheekMarks(55, 105, cy + 8) +
+      '<path d="M32,' + (cy - 1) + ' Q44,' + (cy + 1) + ' 51,' + (cy + 2) + '" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M30,' + (cy + 7) + ' Q43,' + (cy + 7) + ' 51,' + (cy + 6) + '" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M34,' + (cy + 15) + ' Q44,' + (cy + 12) + ' 52,' + (cy + 10) + '" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M128,' + (cy - 1) + ' Q116,' + (cy + 1) + ' 109,' + (cy + 2) + '" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M130,' + (cy + 7) + ' Q117,' + (cy + 7) + ' 109,' + (cy + 6) + '" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M126,' + (cy + 15) + ' Q116,' + (cy + 12) + ' 108,' + (cy + 10) + '" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>';
+    return s;
+  }
 
   var PET_SPECIES = [
     {
@@ -2310,206 +2363,142 @@
       stages: ['神秘斑点蛋', '破壳小恐龙', '小奶龙宝宝', '活力小恐龙', '超级恐龙王'],
       talks: [
         '蛋壳上有可爱的小斑点，轻轻晃了晃...',
-        '咔嚓！一只小龙露出大眼睛啦！',
+        '咔嚓！一只圆滚滚小恐龙探出脑袋啦！',
         '嗷呜~ 最喜欢和你一起算积木加法！',
         '背上的小尖刺越来越帅气啦！',
         '★ 我是超级恐龙王！可以领养新蛋集图鉴哦！'
       ],
-      art: [
-        [
-          '................',
-          '......1111......',
-          '....11000011....',
-          '...1000000001...',
-          '..100110000001..',
-          '..100110001101..',
-          '.10000000011001.',
-          '.10000110000001.',
-          '.10000110000001.',
-          '.10000000011001.',
-          '.10011000011001.',
-          '..101100000001..',
-          '..100000000001..',
-          '...1100000011...',
-          '.....111111.....',
-          '................'
-        ],
-        [
-          '................',
-          '.....1.1.1......',
-          '....1111111.....',
-          '...100000001....',
-          '...101000101....',
-          '...100000001....',
-          '..10001110001...',
-          '.1101000001011..',
-          '.1010101010101..',
-          '.1000000000001..',
-          '..10011000001...',
-          '..10011001101...',
-          '...100000111....',
-          '....11000011....',
-          '......1111......',
-          '................'
-        ],
-        [
-          '................',
-          '......11111.....',
-          '.....1000001....',
-          '....11010001....',
-          '.....1000011....',
-          '.....111110.....',
-          '...1110001......',
-          '..100100001.....',
-          '.10000000011....',
-          '.1100000001.....',
-          '..11000001......',
-          '....10010.......',
-          '....10.10.......',
-          '....11.11.......',
-          '................',
-          '................'
-        ],
-        [
-          '................',
-          '......1.1.1.....',
-          '.....1111111....',
-          '....100000001...',
-          '...1101000001...',
-          '....100001111...',
-          '...1111110......',
-          '..100000111.....',
-          '.110000001......',
-          '1000000001......',
-          '1100000001......',
-          '.11100001.......',
-          '...100.10.......',
-          '...10..10.......',
-          '..111..111......',
-          '................'
-        ],
-        [
-          '.....1.1.1......',
-          '.....11111......',
-          '....1111111.....',
-          '...100000001....',
-          '..1101000001....',
-          '...100001111....',
-          '..1111110.......',
-          '.100000111......',
-          '1100000001......',
-          '1000000001......',
-          '1100000001......',
-          '.11100001.......',
-          '...100.10.......',
-          '...10..10.......',
-          '..111..111......',
-          '................'
-        ]
+      headY: [46, 46, 44, 42, 42],
+      eyeY:  [92, 74, 70, 66, 66],
+      svg: [
+        EGG_SHELL_BASE +
+          '<circle cx="64" cy="90" r="9" fill="#000000"/>' +
+          '<circle cx="96" cy="84" r="7" fill="#000000"/>' +
+          '<circle cx="84" cy="112" r="10" fill="#000000"/>' +
+          '<circle cx="58" cy="118" r="6" fill="#000000"/>' +
+          '<circle cx="104" cy="114" r="5" fill="#000000"/>',
+        '<polygon points="62,48 68,38 74,47" fill="#000000"/>' +
+          '<polygon points="75,45 81,35 87,45" fill="#000000"/>' +
+          '<polygon points="88,48 94,39 98,49" fill="#000000"/>' +
+          '<ellipse cx="80" cy="78" rx="33" ry="28" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          sparkEye(66, 74, 5.5) + sparkEye(94, 74, 5.5) +
+          '<circle cx="75" cy="83" r="1.8" fill="#000000"/><circle cx="85" cy="83" r="1.8" fill="#000000"/>' +
+          '<path d="M68,90 Q80,98 92,90" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"/>' +
+          cheekMarks(55, 105, 84) + CRACKED_EGG_BOTTOM +
+          '<ellipse cx="56" cy="102" rx="8" ry="5" fill="#ffffff" stroke="#000000" stroke-width="3"/>' +
+          '<ellipse cx="104" cy="102" rx="8" ry="5" fill="#ffffff" stroke="#000000" stroke-width="3"/>' +
+          '<circle cx="74" cy="123" r="7" fill="#000000"/><circle cx="96" cy="120" r="5" fill="#000000"/>',
+        '<ellipse cx="80" cy="143" rx="36" ry="5" fill="#e6e6e6"/>' +
+          '<polygon points="56,56 49,47 63,50" fill="#000000"/>' +
+          '<polygon points="50,74 41,68 53,66" fill="#000000"/>' +
+          '<polygon points="48,92 38,89 51,84" fill="#000000"/>' +
+          '<path d="M52,118 Q32,120 26,108 Q36,108 46,102" fill="#ffffff" stroke="#000000" stroke-width="3.8" stroke-linejoin="round"/>' +
+          '<ellipse cx="78" cy="110" rx="28" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<path d="M66,95 Q80,99 94,95" fill="none" stroke="#000000" stroke-width="2.4"/>' +
+          '<path d="M63,108 Q80,113 97,108" fill="none" stroke="#000000" stroke-width="2.4"/>' +
+          '<path d="M65,121 Q80,126 95,121" fill="none" stroke="#000000" stroke-width="2.4"/>' +
+          '<ellipse cx="64" cy="136" rx="11" ry="7" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>' +
+          '<ellipse cx="94" cy="136" rx="11" ry="7" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>' +
+          '<ellipse cx="82" cy="72" rx="32" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          sparkEye(70, 70, 5.5) + sparkEye(96, 70, 5.5) +
+          '<path d="M72,83 Q84,91 96,83" fill="none" stroke="#000000" stroke-width="3" stroke-linecap="round"/>' +
+          cheekMarks(59, 106, 79) +
+          '<path d="M58,105 Q49,112 56,118" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<path d="M100,105 Q109,112 102,118" fill="none" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>',
+        '<ellipse cx="80" cy="143" rx="40" ry="5" fill="#e6e6e6"/>' +
+          '<polygon points="62,46 68,34 75,44" fill="#000000"/>' +
+          '<polygon points="78,43 85,32 91,44" fill="#000000"/>' +
+          '<polygon points="48,76 37,70 51,66" fill="#000000"/>' +
+          '<polygon points="45,96 34,93 48,87" fill="#000000"/>' +
+          '<path d="M52,122 Q28,125 22,106 Q36,110 47,102" fill="#ffffff" stroke="#000000" stroke-width="3.8" stroke-linejoin="round"/>' +
+          '<ellipse cx="78" cy="108" rx="30" ry="29" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="82" cy="112" rx="18" ry="20" fill="#f0f0f0" stroke="#000000" stroke-width="2.2"/>' +
+          '<line x1="66" y1="106" x2="98" y2="106" stroke="#000000" stroke-width="2.2"/>' +
+          '<line x1="66" y1="118" x2="98" y2="118" stroke="#000000" stroke-width="2.2"/>' +
+          '<ellipse cx="62" cy="136" rx="13" ry="8" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>' +
+          '<ellipse cx="96" cy="136" rx="13" ry="8" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>' +
+          '<ellipse cx="82" cy="68" rx="34" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          sparkEye(69, 66, 5.8) + sparkEye(96, 66, 5.8) +
+          '<path d="M69,80 Q82,89 96,80" fill="none" stroke="#000000" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<polygon points="75,83 78,88 81,84" fill="#ffffff" stroke="#000000" stroke-width="2"/>' +
+          cheekMarks(57, 108, 75) +
+          '<path d="M56,102 Q44,108 52,116" fill="none" stroke="#000000" stroke-width="3.8" stroke-linecap="round"/>' +
+          '<path d="M104,102 Q116,108 108,116" fill="none" stroke="#000000" stroke-width="3.8" stroke-linecap="round"/>',
+        ROYAL_CAPE +
+          '<polygon points="60,46 66,33 74,44" fill="#000000"/>' +
+          '<polygon points="76,43 83,31 90,44" fill="#000000"/>' +
+          '<polygon points="91,47 98,36 102,48" fill="#000000"/>' +
+          '<ellipse cx="80" cy="108" rx="30" ry="28" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<polygon points="80,96 84,106 94,106 86,112 89,122 80,116 71,122 74,112 66,106 76,106" fill="#000000"/>' +
+          '<ellipse cx="64" cy="136" rx="13" ry="8" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>' +
+          '<ellipse cx="96" cy="136" rx="13" ry="8" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>' +
+          '<ellipse cx="80" cy="68" rx="34" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          sparkEye(68, 66, 5.8) + sparkEye(94, 66, 5.8) +
+          '<path d="M68,80 Q80,89 94,80" fill="none" stroke="#000000" stroke-width="3.2" stroke-linecap="round"/>' +
+          cheekMarks(56, 106, 75) +
+          '<path d="M55,102 Q43,109 52,117" fill="none" stroke="#000000" stroke-width="3.8" stroke-linecap="round"/>' +
+          '<path d="M105,102 Q117,109 108,117" fill="none" stroke="#000000" stroke-width="3.8" stroke-linecap="round"/>'
       ]
     },
     {
       key: 'cat',
       label: '猫咪',
-      stages: ['神秘条纹蛋', '探头小猫咪', '奶猫小团子', '优雅小花猫', '皇冠招财猫'],
+      stages: ['神秘猫爪蛋', '破壳小猫咪', '奶猫小团子', '优雅小花猫', '皇冠招财猫'],
       talks: [
-        '蛋壳上有细细的猫咪条纹，暖呼呼的...',
-        '喵呜~ 两只尖耳朵钻出来啦！',
-        '喵~ 翻牌游戏找到好多爱心呢！',
-        '呼噜呼噜~ 尾巴摇得好开心！',
-        '★ 喵星之王诞生啦！可以去领养新蛋哦！'
+        '蛋壳上有可爱的猫咪小肉垫，暖呼呼的...',
+        '喵呜~ 尖耳朵和小胡须探出来啦！',
+        '喵~ 最喜欢你翻出好多绘本卡片啦！',
+        '呼噜呼噜~ 翘起大尾巴撒娇中！',
+        '★ 招财猫王诞生啦！快去收集下一只蛋吧！'
       ],
-      art: [
-        [
-          '................',
-          '......1111......',
-          '....11000011....',
-          '...1000000001...',
-          '..101111111101..',
-          '..100000000001..',
-          '.10011111111001.',
-          '.10000000000001.',
-          '.10110011001101.',
-          '.10000000000001.',
-          '.10011111111001.',
-          '..100000000001..',
-          '..100000000001..',
-          '...1100000011...',
-          '.....111111.....',
-          '................'
-        ],
-        [
-          '................',
-          '...11......11...',
-          '...101....101...',
-          '...1001111001...',
-          '...1000000001...',
-          '..101010010101..',
-          '...1000110001...',
-          '..110100001011..',
-          '.1010101010101..',
-          '.1000000000001..',
-          '..101111111101..',
-          '..100000000001..',
-          '...1000000001...',
-          '....11000011....',
-          '......1111......',
-          '................'
-        ],
-        [
-          '................',
-          '................',
-          '....11....11....',
-          '....10111101....',
-          '...1000000001...',
-          '..110100001011..',
-          '...1000110001...',
-          '....10000001....',
-          '...1000000001.1.',
-          '...1000000001.1.',
-          '...10000000011..',
-          '....10000001....',
-          '....110..011....',
-          '................',
-          '................',
-          '................'
-        ],
-        [
-          '................',
-          '...11......11...',
-          '...1011111101...',
-          '..100000000001..',
-          '.11001000010011.',
-          '..100001100001..',
-          '...1000000001...',
-          '....11111111....',
-          '...1000000001.11',
-          '...1000000001..1',
-          '...1000000001.1.',
-          '...10000000011..',
-          '....100..001....',
-          '....111..111....',
-          '................',
-          '................'
-        ],
-        [
-          '.....1.1.1......',
-          '.....11111......',
-          '...110000011....',
-          '...101111101....',
-          '..10000000001...',
-          '.1101000001011..',
-          '..10000100001...',
-          '...100111001....',
-          '...111101111..11',
-          '..10000100001..1',
-          '..10000000001.1.',
-          '..100000000011..',
-          '...1000..0001...',
-          '...1111..1111...',
-          '................',
-          '................'
-        ]
+      headY: [46, 48, 44, 42, 42],
+      eyeY:  [92, 74, 68, 64, 64],
+      svg: [
+        EGG_SHELL_BASE +
+          '<path d="M50,74 Q80,82 110,74" fill="none" stroke="#000000" stroke-width="3.5"/>' +
+          '<ellipse cx="80" cy="112" rx="12" ry="9" fill="#000000"/>' +
+          '<circle cx="66" cy="98" r="5" fill="#000000"/>' +
+          '<circle cx="80" cy="94" r="5.5" fill="#000000"/>' +
+          '<circle cx="94" cy="98" r="5" fill="#000000"/>',
+        catFaceSVG(76, true) + CRACKED_EGG_BOTTOM +
+          '<ellipse cx="56" cy="102" rx="9" ry="6" fill="#ffffff" stroke="#000000" stroke-width="3"/>' +
+          '<line x1="53" y1="100" x2="53" y2="105" stroke="#000000" stroke-width="2"/>' +
+          '<line x1="59" y1="100" x2="59" y2="105" stroke="#000000" stroke-width="2"/>' +
+          '<ellipse cx="104" cy="102" rx="9" ry="6" fill="#ffffff" stroke="#000000" stroke-width="3"/>' +
+          '<line x1="101" y1="100" x2="101" y2="105" stroke="#000000" stroke-width="2"/>' +
+          '<line x1="107" y1="100" x2="107" y2="105" stroke="#000000" stroke-width="2"/>' +
+          '<path d="M56,120 Q80,128 104,120" fill="none" stroke="#000000" stroke-width="3"/>',
+        '<ellipse cx="80" cy="143" rx="36" ry="5" fill="#e6e6e6"/>' +
+          '<path d="M104,126 C126,126 134,104 124,94 C118,88 112,96 118,103" fill="none" stroke="#000000" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<ellipse cx="80" cy="112" rx="28" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<path d="M58,96 Q80,104 102,96" fill="none" stroke="#000000" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<circle cx="80" cy="104" r="5.5" fill="#ffffff" stroke="#000000" stroke-width="3"/>' +
+          '<circle cx="80" cy="105" r="1.8" fill="#000000"/>' +
+          '<ellipse cx="68" cy="134" rx="10" ry="7" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<ellipse cx="92" cy="134" rx="10" ry="7" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          catFaceSVG(70, true),
+        '<ellipse cx="80" cy="143" rx="38" ry="5" fill="#e6e6e6"/>' +
+          '<path d="M104,130 C134,126 138,88 122,78 C114,74 112,84 119,88" fill="none" stroke="#000000" stroke-width="6.5" stroke-linecap="round"/>' +
+          '<path d="M54,94 C48,118 52,138 66,138 L94,138 C108,138 112,118 106,94 Z" fill="#ffffff" stroke="#000000" stroke-width="3.8" stroke-linejoin="round"/>' +
+          '<path d="M52,108 L63,110 M52,119 L62,120 M108,108 L97,110 M108,119 L98,120" stroke="#000000" stroke-width="3" stroke-linecap="round"/>' +
+          '<path d="M68,96 L80,108 L92,96" fill="none" stroke="#000000" stroke-width="2.5"/>' +
+          '<line x1="72" y1="112" x2="72" y2="138" stroke="#000000" stroke-width="3"/>' +
+          '<line x1="88" y1="112" x2="88" y2="138" stroke="#000000" stroke-width="3"/>' +
+          '<ellipse cx="67" cy="138" rx="9" ry="5.5" fill="#ffffff" stroke="#000000" stroke-width="3.2"/>' +
+          '<ellipse cx="93" cy="138" rx="9" ry="5.5" fill="#ffffff" stroke="#000000" stroke-width="3.2"/>' +
+          catFaceSVG(66, true),
+        ROYAL_CAPE +
+          '<path d="M106,128 C134,124 138,88 124,78" fill="none" stroke="#000000" stroke-width="6.5" stroke-linecap="round"/>' +
+          '<ellipse cx="80" cy="112" rx="29" ry="27" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<path d="M54,95 Q80,105 106,95" fill="none" stroke="#000000" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<circle cx="80" cy="105" r="7" fill="#000000"/>' +
+          '<circle cx="80" cy="105" r="2.6" fill="#ffffff"/>' +
+          '<path d="M105,104 Q122,92 117,79 Q110,74 106,84 Q102,92 98,99" fill="#ffffff" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/>' +
+          '<rect x="70" y="116" width="20" height="16" rx="4" fill="#ffffff" stroke="#000000" stroke-width="3"/>' +
+          '<text x="80" y="129" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">福</text>' +
+          '<ellipse cx="67" cy="138" rx="10" ry="6" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<ellipse cx="93" cy="138" rx="10" ry="6" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          catFaceSVG(66, true)
       ]
     },
     {
@@ -2517,103 +2506,76 @@
       label: '兔子',
       stages: ['神秘爱心蛋', '长耳小兔兔', '软萌小奶兔', '跳跳小白兔', '月亮玉兔王'],
       talks: [
-        '蛋壳中间有一颗小爱心，动了一下！',
-        '两只长长的兔耳朵竖起来啦！',
+        '蛋壳中间画着一颗大爱心，轻轻抖了抖！',
+        '两只软绵绵的长耳朵竖起来啦！',
         '蹦蹦跳跳~ 凑十好朋友真好玩！',
         '跑得飞快，迷宫小怪兽追不上我！',
-        '★ 玉兔王守护你！可以领养新蛋集图鉴啦！'
+        '★ 月亮玉兔王守护你！可以领养新蛋啦！'
       ],
-      art: [
-        [
-          '................',
-          '......1111......',
-          '....11000011....',
-          '...1000000001...',
-          '..100000000001..',
-          '..100110011001..',
-          '.10011111111001.',
-          '.10011111111001.',
-          '.10001111110001.',
-          '.10000111100001.',
-          '.10000011000001.',
-          '..100000000001..',
-          '..100000000001..',
-          '...1100000011...',
-          '.....111111.....',
-          '................'
-        ],
-        [
-          '....11....11....',
-          '....101..101....',
-          '....101..101....',
-          '....101..101....',
-          '....10111101....',
-          '...1000000001...',
-          '...1010000101...',
-          '..110001100011..',
-          '.1010101010101..',
-          '.1000000000001..',
-          '..10001111001...',
-          '..10000110001...',
-          '...100000001....',
-          '....11000011....',
-          '......1111......',
-          '................'
-        ],
-        [
-          '.....11..11.....',
-          '.....101101.....',
-          '.....101101.....',
-          '....10000001....',
-          '...1000000001...',
-          '...1010000101...',
-          '...1000110001...',
-          '....10000001....',
-          '...1000000001...',
-          '..11000000001...',
-          '..11000000001...',
-          '....10000001....',
-          '....110..011....',
-          '................',
-          '................',
-          '................'
-        ],
-        [
-          '....11....11....',
-          '....101..101....',
-          '....101..101....',
-          '....10111101....',
-          '...1000000001...',
-          '...1010000101...',
-          '...1000110001...',
-          '....10000001....',
-          '...1000000001...',
-          '..11000000001...',
-          '.101000000001...',
-          '..11000000001...',
-          '....100..001....',
-          '...1111..1111...',
-          '................',
-          '................'
-        ],
-        [
-          '...11.1.1.11....',
-          '...101111101....',
-          '...101000101....',
-          '...101111101....',
-          '..10000000001...',
-          '..10100000101...',
-          '..10000100001...',
-          '...100111001....',
-          '..10000000001...',
-          '.110000000001...',
-          '1010000000001...',
-          '.110000000001...',
-          '...1000..0001...',
-          '..11111..1111...',
-          '................',
-          '................'
-        ]
+      headY: [46, 52, 48, 46, 46],
+      eyeY:  [92, 78, 74, 70, 70],
+      svg: [
+        EGG_SHELL_BASE +
+          '<path d="M80,118 C80,118 58,104 58,90 C58,82 65,77 72,80 C76,82 78,86 80,88 C82,86 84,82 88,80 C95,77 102,82 102,90 C102,104 80,118 80,118 Z" fill="#000000"/>' +
+          '<circle cx="56" cy="116" r="3.5" fill="#000000"/><circle cx="104" cy="116" r="3.5" fill="#000000"/>',
+        '<ellipse cx="64" cy="40" rx="10" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="64" cy="42" rx="4.5" ry="16" fill="#000000"/>' +
+          '<ellipse cx="96" cy="40" rx="10" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="96" cy="42" rx="4.5" ry="16" fill="#000000"/>' +
+          '<ellipse cx="80" cy="80" rx="33" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          sparkEye(67, 78, 5.5) + sparkEye(93, 78, 5.5) +
+          '<ellipse cx="80" cy="85" rx="4" ry="3" fill="#000000"/>' +
+          '<path d="M72,91 Q76,96 80,90 Q84,96 88,91" fill="none" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>' +
+          cheekMarks(55, 105, 86) + CRACKED_EGG_BOTTOM +
+          '<ellipse cx="56" cy="102" rx="8" ry="5.5" fill="#ffffff" stroke="#000000" stroke-width="3"/>' +
+          '<ellipse cx="104" cy="102" rx="8" ry="5.5" fill="#ffffff" stroke="#000000" stroke-width="3"/>',
+        '<ellipse cx="80" cy="143" rx="36" ry="5" fill="#e6e6e6"/>' +
+          '<circle cx="112" cy="122" r="10" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>' +
+          '<ellipse cx="64" cy="36" rx="10" ry="24" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="64" cy="38" rx="4.2" ry="15" fill="#000000"/>' +
+          '<ellipse cx="96" cy="36" rx="10" ry="24" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="96" cy="38" rx="4.2" ry="15" fill="#000000"/>' +
+          '<ellipse cx="80" cy="114" rx="28" ry="24" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="67" cy="136" rx="10" ry="6.5" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<ellipse cx="93" cy="136" rx="10" ry="6.5" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<ellipse cx="80" cy="75" rx="32" ry="25" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          sparkEye(67, 74, 5.5) + sparkEye(93, 74, 5.5) +
+          '<ellipse cx="80" cy="80" rx="3.8" ry="2.8" fill="#000000"/>' +
+          '<path d="M72,86 Q76,91 80,85 Q84,91 88,86" fill="none" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>' +
+          cheekMarks(55, 105, 81) +
+          '<polygon points="74,108 86,108 80,126" fill="#000000"/>' +
+          '<path d="M76,106 Q80,99 84,106" fill="none" stroke="#000000" stroke-width="2.5"/>',
+        '<ellipse cx="80" cy="143" rx="38" ry="5" fill="#e6e6e6"/>' +
+          '<circle cx="114" cy="118" r="11" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>' +
+          '<ellipse cx="62" cy="34" rx="10" ry="25" transform="rotate(-8 62 34)" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="62" cy="36" rx="4.2" ry="15" transform="rotate(-8 62 36)" fill="#000000"/>' +
+          '<ellipse cx="98" cy="34" rx="10" ry="25" transform="rotate(8 98 34)" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="98" cy="36" rx="4.2" ry="15" transform="rotate(8 98 36)" fill="#000000"/>' +
+          '<ellipse cx="80" cy="112" rx="28" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<path d="M58,95 Q80,104 102,95 L100,105 Q80,113 60,105 Z" fill="#000000"/>' +
+          '<rect x="92" y="102" width="8" height="17" rx="3" fill="#000000"/>' +
+          '<ellipse cx="66" cy="136" rx="11" ry="7" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<ellipse cx="94" cy="136" rx="11" ry="7" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<ellipse cx="80" cy="72" rx="33" ry="25" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          sparkEye(67, 70, 5.6) + sparkEye(93, 70, 5.6) +
+          '<ellipse cx="80" cy="77" rx="3.8" ry="2.8" fill="#000000"/>' +
+          '<path d="M72,83 Q76,88 80,82 Q84,88 88,83" fill="none" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>' +
+          cheekMarks(55, 105, 78),
+        '<path d="M36,42 A22,22 0 1,0 52,66 A17,17 0 1,1 36,42 Z" fill="#000000"/>' +
+          ROYAL_CAPE +
+          '<ellipse cx="63" cy="34" rx="10" ry="24" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="63" cy="36" rx="4.2" ry="15" fill="#000000"/>' +
+          '<ellipse cx="97" cy="34" rx="10" ry="24" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="97" cy="36" rx="4.2" ry="15" fill="#000000"/>' +
+          '<ellipse cx="80" cy="112" rx="28" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<polygon points="80,100 83,108 91,108 85,113 87,121 80,116 73,121 75,113 69,108 77,108" fill="#000000"/>' +
+          '<ellipse cx="67" cy="137" rx="10" ry="6.5" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<ellipse cx="93" cy="137" rx="10" ry="6.5" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<ellipse cx="80" cy="72" rx="33" ry="25" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          sparkEye(67, 70, 5.6) + sparkEye(93, 70, 5.6) +
+          '<ellipse cx="80" cy="77" rx="3.8" ry="2.8" fill="#000000"/>' +
+          '<path d="M72,83 Q76,88 80,82 Q84,88 88,83" fill="none" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>' +
+          cheekMarks(55, 105, 78)
       ]
     },
     {
@@ -2621,103 +2583,78 @@
       label: '熊猫',
       stages: ['神秘竹叶蛋', '探头小熊猫', '圆滚滚幼崽', '功夫小熊猫', '竹林大熊猫'],
       talks: [
-        '黑白相间的蛋壳，好像藏着圆滚滚的家伙！',
-        '黑眼圈露出来啦，好萌呀！',
-        '滚来滚去~ 吃完饼干再啃竹子！',
+        '黑白相间的竹叶蛋，里面藏着圆滚滚的家伙！',
+        '大黑眼圈露出来啦，好萌呀！',
+        '滚来滚去~ 吃完饼干再啃嫩竹子！',
         '嘿哈！逻辑推理题难不倒功夫熊猫！',
         '★ 竹林大熊猫养成啦！快去收集下一只吧！'
       ],
-      art: [
-        [
-          '................',
-          '......1111......',
-          '....11000011....',
-          '...1000111001...',
-          '..100011110001..',
-          '..100001100001..',
-          '.10111000000001.',
-          '.10111100000001.',
-          '.10011000011001.',
-          '.10000000111101.',
-          '.10000000011001.',
-          '..100000000001..',
-          '..100000000001..',
-          '...1100000011...',
-          '.....111111.....',
-          '................'
-        ],
-        [
-          '................',
-          '...111....111...',
-          '...1111111111...',
-          '...1100000011...',
-          '..100110011001..',
-          '..100100001001..',
-          '..100001100001..',
-          '.11010000001011.',
-          '.1010101010101..',
-          '.1000000000001..',
-          '..10011001101...',
-          '..10000000001...',
-          '...100000001....',
-          '....11000011....',
-          '......1111......',
-          '................'
-        ],
-        [
-          '................',
-          '....11....11....',
-          '...1111111111...',
-          '...1000000001...',
-          '..101100001101..',
-          '..101001100101..',
-          '...1000000001...',
-          '..111111111111..',
-          '..111000000111..',
-          '..110000000011..',
-          '...1000000001...',
-          '...1110000111...',
-          '...111....111...',
-          '................',
-          '................',
-          '................'
-        ],
-        [
-          '................',
-          '...111....111...',
-          '..111111111111..',
-          '..100000000001..',
-          '..101100001101..',
-          '..101001100101..',
-          '...1000000001...',
-          '.11111111111111.',
-          '1111000000001111',
-          '111.10000001.111',
-          '....10000001....',
-          '...1110000111...',
-          '...111....111...',
-          '...111....111...',
-          '................',
-          '................'
-        ],
-        [
-          '.....1.1.1......',
-          '...1111111111...',
-          '..111000000111..',
-          '..100000000001..',
-          '..101100001101..',
-          '..101001100101..',
-          '...1000000001...',
-          '.11111111111111.',
-          '1111000000001111',
-          '111.10000001.111',
-          '....10000001....',
-          '...1110000111...',
-          '...111....111...',
-          '...111....111...',
-          '................',
-          '................'
-        ]
+      headY: [46, 48, 44, 42, 42],
+      eyeY:  [92, 75, 70, 66, 66],
+      svg: [
+        EGG_SHELL_BASE +
+          '<line x1="80" y1="68" x2="80" y2="128" stroke="#000000" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="74" y1="92" x2="86" y2="92" stroke="#ffffff" stroke-width="2.5"/>' +
+          '<line x1="74" y1="112" x2="86" y2="112" stroke="#ffffff" stroke-width="2.5"/>' +
+          '<path d="M80,86 Q60,74 54,84 Q66,92 80,86 Z" fill="#000000"/>' +
+          '<path d="M80,104 Q100,92 106,102 Q94,110 80,104 Z" fill="#000000"/>',
+        '<circle cx="52" cy="54" r="13" fill="#000000"/>' +
+          '<circle cx="108" cy="54" r="13" fill="#000000"/>' +
+          '<ellipse cx="80" cy="78" rx="34" ry="27" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="65" cy="75" rx="10" ry="8" transform="rotate(-18 65 75)" fill="#000000"/>' +
+          '<ellipse cx="95" cy="75" rx="10" ry="8" transform="rotate(18 95 75)" fill="#000000"/>' +
+          '<circle cx="66" cy="74" r="3" fill="#ffffff"/><circle cx="94" cy="74" r="3" fill="#ffffff"/>' +
+          '<ellipse cx="80" cy="83" rx="4.5" ry="3.2" fill="#000000"/>' +
+          '<path d="M72,89 Q76,94 80,88 Q84,94 88,89" fill="none" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>' +
+          CRACKED_EGG_BOTTOM +
+          '<ellipse cx="55" cy="102" rx="9" ry="6" fill="#000000"/>' +
+          '<ellipse cx="105" cy="102" rx="9" ry="6" fill="#000000"/>',
+        '<ellipse cx="80" cy="143" rx="38" ry="5" fill="#e6e6e6"/>' +
+          '<circle cx="52" cy="50" r="12" fill="#000000"/><circle cx="108" cy="50" r="12" fill="#000000"/>' +
+          '<ellipse cx="80" cy="112" rx="30" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<path d="M51,100 Q80,92 109,100 L114,114 Q80,104 46,114 Z" fill="#000000"/>' +
+          '<ellipse cx="62" cy="134" rx="13" ry="9" fill="#000000"/>' +
+          '<circle cx="62" cy="134" r="4" fill="#ffffff"/>' +
+          '<ellipse cx="98" cy="134" rx="13" ry="9" fill="#000000"/>' +
+          '<circle cx="98" cy="134" r="4" fill="#ffffff"/>' +
+          '<ellipse cx="80" cy="72" rx="34" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="65" cy="70" rx="10" ry="8" transform="rotate(-18 65 70)" fill="#000000"/>' +
+          '<ellipse cx="95" cy="70" rx="10" ry="8" transform="rotate(18 95 70)" fill="#000000"/>' +
+          '<circle cx="66" cy="69" r="3" fill="#ffffff"/><circle cx="94" cy="69" r="3" fill="#ffffff"/>' +
+          '<ellipse cx="80" cy="78" rx="4.5" ry="3.2" fill="#000000"/>' +
+          '<path d="M72,84 Q76,89 80,83 Q84,89 88,84" fill="none" stroke="#000000" stroke-width="2.6" stroke-linecap="round"/>',
+        '<ellipse cx="80" cy="143" rx="40" ry="5" fill="#e6e6e6"/>' +
+          '<line x1="126" y1="54" x2="118" y2="136" stroke="#000000" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<path d="M124,70 Q138,60 140,70 Q130,76 124,70 Z" fill="#000000"/>' +
+          '<circle cx="52" cy="46" r="13" fill="#000000"/><circle cx="108" cy="46" r="13" fill="#000000"/>' +
+          '<ellipse cx="80" cy="110" rx="31" ry="28" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<path d="M50,97 Q80,89 110,97 L116,113 Q80,102 44,113 Z" fill="#000000"/>' +
+          '<rect x="52" y="116" width="56" height="7" fill="#000000"/>' +
+          '<ellipse cx="62" cy="135" rx="13" ry="9" fill="#000000"/>' +
+          '<ellipse cx="98" cy="135" rx="13" ry="9" fill="#000000"/>' +
+          '<ellipse cx="80" cy="68" rx="34" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="65" cy="66" rx="10" ry="8" transform="rotate(-18 65 66)" fill="#000000"/>' +
+          '<ellipse cx="95" cy="66" rx="10" ry="8" transform="rotate(18 95 66)" fill="#000000"/>' +
+          '<circle cx="66" cy="65" r="3" fill="#ffffff"/><circle cx="94" cy="65" r="3" fill="#ffffff"/>' +
+          '<ellipse cx="80" cy="74" rx="4.5" ry="3.2" fill="#000000"/>' +
+          '<path d="M72,80 Q80,86 88,80" fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>',
+        '<line x1="30" y1="54" x2="30" y2="140" stroke="#000000" stroke-width="5"/>' +
+          '<line x1="130" y1="54" x2="130" y2="140" stroke="#000000" stroke-width="5"/>' +
+          '<path d="M30,74 Q14,66 14,76 Q22,82 30,74 Z" fill="#000000"/>' +
+          '<path d="M130,74 Q146,66 146,76 Q138,82 130,74 Z" fill="#000000"/>' +
+          ROYAL_CAPE +
+          '<circle cx="52" cy="46" r="13" fill="#000000"/><circle cx="108" cy="46" r="13" fill="#000000"/>' +
+          '<ellipse cx="80" cy="110" rx="31" ry="27" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<path d="M50,97 Q80,89 110,97 L114,111 Q80,101 46,111 Z" fill="#000000"/>' +
+          '<polygon points="80,108 83,115 90,115 84,119 86,126 80,122 74,126 76,119 70,115 77,115" fill="#000000"/>' +
+          '<ellipse cx="62" cy="135" rx="13" ry="9" fill="#000000"/>' +
+          '<ellipse cx="98" cy="135" rx="13" ry="9" fill="#000000"/>' +
+          '<ellipse cx="80" cy="68" rx="34" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="65" cy="66" rx="10" ry="8" transform="rotate(-18 65 66)" fill="#000000"/>' +
+          '<ellipse cx="95" cy="66" rx="10" ry="8" transform="rotate(18 95 66)" fill="#000000"/>' +
+          '<circle cx="66" cy="65" r="3" fill="#ffffff"/><circle cx="94" cy="65" r="3" fill="#ffffff"/>' +
+          '<ellipse cx="80" cy="74" rx="4.5" ry="3.2" fill="#000000"/>' +
+          '<path d="M72,80 Q80,86 88,80" fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>'
       ]
     },
     {
@@ -2725,103 +2662,61 @@
       label: '企鹅',
       stages: ['神秘冰晶蛋', '探头小企鹅', '摇摆企鹅宝', '滑冰小企鹅', '冰雪帝企鹅'],
       talks: [
-        '凉凉的冰晶蛋壳，轻轻摇摆起来啦！',
-        '小尖嘴钻出来咯，你好呀！',
+        '凉凉的雪花冰晶蛋壳，轻轻摇摆起来啦！',
+        '小菱形嘴巴探出来咯，你好呀！',
         '摇摇摆摆走过来，想和你玩迷宫！',
-        '冰上滑行嗖嗖快，翻牌记忆超强！',
+        '围上温暖的小围巾，翻牌记忆超强！',
         '★ 冰雪帝企鹅登场！可以领养新蛋啦！'
       ],
-      art: [
-        [
-          '................',
-          '......1111......',
-          '....11000011....',
-          '...1000000001...',
-          '..100001100001..',
-          '..100010010001..',
-          '.10001011010001.',
-          '.10010111101001.',
-          '.10001011010001.',
-          '.10000100100001.',
-          '.10000011000001.',
-          '..100000000001..',
-          '..100000000001..',
-          '...1100000011...',
-          '.....111111.....',
-          '................'
-        ],
-        [
-          '................',
-          '.....111111.....',
-          '....11111111....',
-          '...1110000111...',
-          '...1101001011...',
-          '...1100110011...',
-          '...1100000011...',
-          '..110100001011..',
-          '.1010101010101..',
-          '.1000000000001..',
-          '..10001111001...',
-          '..10000110001...',
-          '...100000001....',
-          '....11000011....',
-          '......1111......',
-          '................'
-        ],
-        [
-          '................',
-          '.....111111.....',
-          '....11111111....',
-          '...1110000111...',
-          '...1101001011...',
-          '...1100110011...',
-          '...1110000111...',
-          '..111000000111..',
-          '.11110000001111.',
-          '.11.10000001.11.',
-          '....11000011....',
-          '....11111111....',
-          '....11....11....',
-          '...111....111...',
-          '................',
-          '................'
-        ],
-        [
-          '................',
-          '.....111111.....',
-          '....11111111....',
-          '...1110000111...',
-          '...1101001011...',
-          '...1100110011...',
-          '..111100001111..',
-          '.11110000001111.',
-          '111.10000001.111',
-          '11..10000001..11',
-          '....10000001....',
-          '....11000011....',
-          '....11111111....',
-          '...111....111...',
-          '................',
-          '................'
-        ],
-        [
-          '.....1.1.1......',
-          '.....11111......',
-          '....11111111....',
-          '...1110000111...',
-          '...1101001011...',
-          '...1100110011...',
-          '..111100001111..',
-          '.11110000001111.',
-          '111.10000001.111',
-          '11..10000001..11',
-          '....10000001....',
-          '....11000011....',
-          '....11111111....',
-          '...111....111...',
-          '................',
-          '................'
-        ]
+      headY: [46, 46, 44, 42, 42],
+      eyeY:  [92, 74, 70, 66, 66],
+      svg: [
+        EGG_SHELL_BASE +
+          '<line x1="80" y1="74" x2="80" y2="122" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<line x1="59" y1="86" x2="101" y2="110" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<line x1="101" y1="86" x2="59" y2="110" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<circle cx="80" cy="98" r="8" fill="#ffffff" stroke="#000000" stroke-width="3"/>',
+        '<ellipse cx="80" cy="78" rx="33" ry="30" fill="#000000"/>' +
+          '<path d="M55,78 C55,60 72,58 80,68 C88,58 105,60 105,78 C105,94 94,104 80,104 C66,104 55,94 55,78 Z" fill="#ffffff"/>' +
+          sparkEye(68, 74, 5) + sparkEye(92, 74, 5) +
+          '<polygon points="73,82 87,82 80,91" fill="#000000"/>' +
+          cheekMarks(58, 102, 83) + CRACKED_EGG_BOTTOM +
+          '<ellipse cx="52" cy="102" rx="9" ry="5.5" fill="#000000"/>' +
+          '<ellipse cx="108" cy="102" rx="9" ry="5.5" fill="#000000"/>',
+        '<ellipse cx="80" cy="143" rx="36" ry="5" fill="#e6e6e6"/>' +
+          '<ellipse cx="66" cy="138" rx="12" ry="6" fill="#000000"/>' +
+          '<ellipse cx="94" cy="138" rx="12" ry="6" fill="#000000"/>' +
+          '<path d="M46,96 Q32,112 44,122 L56,112 Z" fill="#000000"/>' +
+          '<path d="M114,96 Q128,112 116,122 L104,112 Z" fill="#000000"/>' +
+          '<ellipse cx="80" cy="94" rx="36" ry="44" fill="#000000"/>' +
+          '<path d="M56,74 C56,57 72,55 80,64 C88,55 104,57 104,74 C108,92 108,132 80,132 C52,132 52,92 56,74 Z" fill="#ffffff"/>' +
+          sparkEye(68, 70, 5) + sparkEye(92, 70, 5) +
+          '<polygon points="73,78 87,78 80,87" fill="#000000"/>' +
+          cheekMarks(58, 102, 79),
+        '<ellipse cx="80" cy="143" rx="38" ry="5" fill="#e6e6e6"/>' +
+          '<ellipse cx="66" cy="138" rx="13" ry="6.5" fill="#000000"/>' +
+          '<ellipse cx="94" cy="138" rx="13" ry="6.5" fill="#000000"/>' +
+          '<path d="M45,94 Q28,108 42,120 L55,108 Z" fill="#000000"/>' +
+          '<path d="M115,94 Q132,108 118,120 L105,108 Z" fill="#000000"/>' +
+          '<ellipse cx="80" cy="92" rx="37" ry="46" fill="#000000"/>' +
+          '<path d="M56,70 C56,53 72,51 80,60 C88,51 104,53 104,70 C108,90 108,132 80,132 C52,132 52,90 56,70 Z" fill="#ffffff"/>' +
+          '<path d="M52,92 Q80,100 108,92 L106,102 Q80,110 54,102 Z" fill="#000000"/>' +
+          '<line x1="65" y1="95" x2="65" y2="104" stroke="#ffffff" stroke-width="3"/>' +
+          '<line x1="80" y1="97" x2="80" y2="106" stroke="#ffffff" stroke-width="3"/>' +
+          '<line x1="95" y1="95" x2="95" y2="104" stroke="#ffffff" stroke-width="3"/>' +
+          '<rect x="92" y="100" width="10" height="20" rx="3" fill="#000000"/>' +
+          sparkEye(68, 66, 5.2) + sparkEye(92, 66, 5.2) +
+          '<polygon points="73,74 87,74 80,83" fill="#000000"/>' +
+          cheekMarks(58, 102, 75),
+        ROYAL_CAPE +
+          '<ellipse cx="66" cy="138" rx="13" ry="6.5" fill="#000000"/>' +
+          '<ellipse cx="94" cy="138" rx="13" ry="6.5" fill="#000000"/>' +
+          '<ellipse cx="80" cy="92" rx="37" ry="46" fill="#000000"/>' +
+          '<path d="M56,70 C56,53 72,51 80,60 C88,51 104,53 104,70 C108,90 108,132 80,132 C52,132 52,90 56,70 Z" fill="#ffffff"/>' +
+          '<polygon points="80,98 83,106 91,106 85,111 87,119 80,114 73,119 75,111 69,106 77,106" fill="#000000"/>' +
+          sparkEye(68, 66, 5.2) + sparkEye(92, 66, 5.2) +
+          '<polygon points="73,74 87,74 80,83" fill="#000000"/>' +
+          cheekMarks(58, 102, 75)
       ]
     },
     {
@@ -2830,107 +2725,77 @@
       stages: ['神秘骨头蛋', '探头小奶狗', '开心小柴犬', '奔跑小柴犬', '汪汪大队长'],
       talks: [
         '蛋壳上有根小骨头图案，里面发出汪汪声！',
-        '小耳朵露出来啦，好想跟你玩！',
+        '两只三角小耳朵和豆豆眉探出来啦！',
         '汪汪~ 最爱吃数字积木赢来的小饼干！',
-        '小尾巴摇成小风扇啦！',
+        '系上帅气小领巾，卷尾巴摇成小风扇！',
         '★ 汪汪大队长报到！可以领养新蛋啦！'
       ],
-      art: [
-        [
-          '................',
-          '......1111......',
-          '....11000011....',
-          '...1000000001...',
-          '..100000000001..',
-          '..100000000001..',
-          '.10110000001101.',
-          '.10111111111101.',
-          '.10110000001101.',
-          '.10000000000001.',
-          '.10000000000001.',
-          '..100000000001..',
-          '..100000000001..',
-          '...1100000011...',
-          '.....111111.....',
-          '................'
-        ],
-        [
-          '................',
-          '....11111111....',
-          '...1000000001...',
-          '..110100001011..',
-          '..110001100011..',
-          '..110010010011..',
-          '...1000000001...',
-          '..110100001011..',
-          '.1010101010101..',
-          '.1000000000001..',
-          '..101100001101..',
-          '..101111111101..',
-          '...1000000001...',
-          '....11000011....',
-          '......1111......',
-          '................'
-        ],
-        [
-          '................',
-          '...11......11...',
-          '...1111111111...',
-          '..100000000001..',
-          '..101000000101..',
-          '..100001100001..',
-          '...1001001001...',
-          '....11111111....',
-          '...1000000001.1.',
-          '...10000000011..',
-          '...1000000001...',
-          '...1000000001...',
-          '....110..011....',
-          '....11....11....',
-          '................',
-          '................'
-        ],
-        [
-          '................',
-          '..11........11..',
-          '..111111111111..',
-          '..100000000001..',
-          '..101000000101..',
-          '..100001100001..',
-          '...1001111001...',
-          '....11111111....',
-          '..10000000001.11',
-          '..100000000011.1',
-          '..10000000001...',
-          '...100000001....',
-          '...100....01....',
-          '..111.....111...',
-          '................',
-          '................'
-        ],
-        [
-          '.....1.1.1......',
-          '..11.11111.11...',
-          '..111111111111..',
-          '..100000000001..',
-          '..101000000101..',
-          '..100001100001..',
-          '...1001111001...',
-          '...1111111111...',
-          '..10001111001.11',
-          '..100000000011.1',
-          '..10000000001...',
-          '...100000001....',
-          '...100....01....',
-          '..111.....111...',
-          '................',
-          '................'
-        ]
+      headY: [46, 48, 44, 42, 42],
+      eyeY:  [92, 75, 70, 66, 66],
+      svg: [
+        EGG_SHELL_BASE +
+          '<rect x="64" y="92" width="32" height="12" fill="#000000"/>' +
+          '<circle cx="62" cy="92" r="7" fill="#000000"/><circle cx="62" cy="104" r="7" fill="#000000"/>' +
+          '<circle cx="98" cy="92" r="7" fill="#000000"/><circle cx="98" cy="104" r="7" fill="#000000"/>',
+        '<polygon points="48,66 44,38 70,52" fill="#000000"/>' +
+          '<polygon points="112,66 116,38 90,52" fill="#000000"/>' +
+          '<ellipse cx="80" cy="78" rx="34" ry="27" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="67" cy="65" rx="3.8" ry="2.6" fill="#000000"/><ellipse cx="93" cy="65" rx="3.8" ry="2.6" fill="#000000"/>' +
+          sparkEye(66, 75, 5.2) + sparkEye(94, 75, 5.2) +
+          '<ellipse cx="80" cy="82" rx="5.5" ry="3.8" fill="#000000"/>' +
+          '<path d="M71,89 Q76,95 80,88 Q84,95 89,89" fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>' +
+          cheekMarks(55, 105, 84) + CRACKED_EGG_BOTTOM +
+          '<ellipse cx="56" cy="102" rx="8.5" ry="5.5" fill="#ffffff" stroke="#000000" stroke-width="3"/>' +
+          '<ellipse cx="104" cy="102" rx="8.5" ry="5.5" fill="#ffffff" stroke="#000000" stroke-width="3"/>',
+        '<ellipse cx="80" cy="143" rx="36" ry="5" fill="#e6e6e6"/>' +
+          '<path d="M106,120 C128,118 132,96 118,94 C110,93 110,104 118,105" fill="none" stroke="#000000" stroke-width="6.5" stroke-linecap="round"/>' +
+          '<ellipse cx="80" cy="112" rx="28" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<path d="M58,96 Q80,104 102,96" fill="none" stroke="#000000" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<ellipse cx="67" cy="135" rx="10" ry="6.5" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<ellipse cx="93" cy="135" rx="10" ry="6.5" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<polygon points="48,60 44,32 70,46" fill="#000000"/>' +
+          '<polygon points="112,60 116,32 90,46" fill="#000000"/>' +
+          '<ellipse cx="80" cy="72" rx="34" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="67" cy="60" rx="3.8" ry="2.6" fill="#000000"/><ellipse cx="93" cy="60" rx="3.8" ry="2.6" fill="#000000"/>' +
+          sparkEye(66, 70, 5.2) + sparkEye(94, 70, 5.2) +
+          '<ellipse cx="80" cy="77" rx="5.5" ry="3.8" fill="#000000"/>' +
+          '<path d="M71,84 Q76,90 80,83 Q84,90 89,84" fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>' +
+          cheekMarks(55, 105, 79),
+        '<ellipse cx="80" cy="143" rx="38" ry="5" fill="#e6e6e6"/>' +
+          '<path d="M106,120 C130,118 134,94 119,92 C110,91 110,103 119,104" fill="none" stroke="#000000" stroke-width="7" stroke-linecap="round"/>' +
+          '<ellipse cx="80" cy="112" rx="29" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<polygon points="56,94 104,94 80,116" fill="#000000"/>' +
+          '<circle cx="80" cy="103" r="4" fill="#ffffff"/>' +
+          '<ellipse cx="66" cy="136" rx="11" ry="7" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<ellipse cx="94" cy="136" rx="11" ry="7" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<polygon points="48,56 44,28 70,42" fill="#000000"/>' +
+          '<polygon points="112,56 116,28 90,42" fill="#000000"/>' +
+          '<ellipse cx="80" cy="68" rx="34" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="67" cy="56" rx="3.8" ry="2.6" fill="#000000"/><ellipse cx="93" cy="56" rx="3.8" ry="2.6" fill="#000000"/>' +
+          sparkEye(66, 66, 5.4) + sparkEye(94, 66, 5.4) +
+          '<ellipse cx="80" cy="73" rx="5.5" ry="3.8" fill="#000000"/>' +
+          '<path d="M70,80 Q80,90 90,80" fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>' +
+          cheekMarks(55, 105, 76),
+        ROYAL_CAPE +
+          '<path d="M106,120 C130,118 134,94 119,92" fill="none" stroke="#000000" stroke-width="7" stroke-linecap="round"/>' +
+          '<ellipse cx="80" cy="112" rx="29" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<polygon points="56,94 104,94 80,118" fill="#000000"/>' +
+          '<polygon points="80,98 82,103 87,103 83,106 85,111 80,108 75,111 77,106 73,103 78,103" fill="#ffffff"/>' +
+          '<ellipse cx="66" cy="136" rx="11" ry="7" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<ellipse cx="94" cy="136" rx="11" ry="7" fill="#ffffff" stroke="#000000" stroke-width="3.4"/>' +
+          '<polygon points="48,56 44,28 70,42" fill="#000000"/>' +
+          '<polygon points="112,56 116,28 90,42" fill="#000000"/>' +
+          '<ellipse cx="80" cy="68" rx="34" ry="26" fill="#ffffff" stroke="#000000" stroke-width="3.8"/>' +
+          '<ellipse cx="67" cy="56" rx="3.8" ry="2.6" fill="#000000"/><ellipse cx="93" cy="56" rx="3.8" ry="2.6" fill="#000000"/>' +
+          sparkEye(66, 66, 5.4) + sparkEye(94, 66, 5.4) +
+          '<ellipse cx="80" cy="73" rx="5.5" ry="3.8" fill="#000000"/>' +
+          '<path d="M70,80 Q80,90 90,80" fill="none" stroke="#000000" stroke-width="2.8" stroke-linecap="round"/>' +
+          cheekMarks(55, 105, 76)
       ]
     }
   ];
 
-  // 宠物装扮小屋商品清单（6款纯黑白像素叠加装扮，按价格梯度排列，总计88★）
+  // 宠物装扮小屋商品清单（6款精美矢量叠加装扮，按价格梯度排列，总计88★）
   var PET_DECOS = [
     { bit: 1, slot: 'head',   price: 8,  icon: '▶◀', name: '蝴蝶结' },
     { bit: 0, slot: 'head',   price: 10, icon: '★',   name: '小皇冠' },
@@ -2940,105 +2805,81 @@
     { bit: 3, slot: 'bg',     price: 25, icon: '▲',   name: '小房子' }
   ];
 
-  // 各物种各阶段墨镜所处 20x20 画布纵坐标（避开或贴合眼睛）
-  var GLASSES_ROW = {
-    dino:    [7, 6, 5, 6, 6],
-    cat:     [7, 7, 7, 6, 7],
-    rabbit:  [7, 8, 7, 7, 7],
-    panda:   [7, 6, 6, 6, 6],
-    penguin: [7, 6, 6, 6, 6],
-    dog:     [7, 5, 6, 6, 6]
-  };
-
-  function buildPetCanvasHTML(sp, stageIdx, sz) {
-    // 20x20 像素画布：动物 16x16 居中放在 (2..17, 2..17)，留出装扮空间
-    var grid = [];
-    var r, c;
-    for (r = 0; r < 20; r++) {
-      var row = [];
-      for (c = 0; c < 20; c++) row.push(0);
-      grid.push(row);
-    }
-
-    function setPx(y, x, val) {
-      if (y >= 0 && y < 20 && x >= 0 && x < 20) grid[y][x] = val;
-    }
+  function buildPetCanvasHTML(sp, stageIdx, sizePx) {
+    var sz = sizePx || 180;
+    var hy = (sp.headY && sp.headY[stageIdx]) ? sp.headY[stageIdx] : 46;
+    var ey = (sp.eyeY && sp.eyeY[stageIdx]) ? sp.eyeY[stageIdx] : 72;
+    var s = '<svg class="svg-icon" width="' + sz + '" height="' + sz + '" viewBox="0 0 160 160">';
 
     // 1. 底层背景：小房子（bit 3）
     if (state.wornDeco & (1 << 3)) {
-      // 屋顶斜檐（左右两侧上方，不遮挡中央头饰）
-      for (var k = 0; k < 5; k++) {
-        setPx(4 - k, k, 1);
-        setPx(4 - k, 19 - k, 1);
-      }
-      for (c = 5; c <= 14; c++) setPx(0, c, 1);
-      // 两侧墙壁 & 地板
-      for (r = 5; r <= 19; r++) { setPx(r, 0, 1); setPx(r, 19, 1); }
-      for (c = 0; c < 20; c++) setPx(19, c, 1);
-      // 左侧小窗格
-      setPx(9, 1, 1); setPx(10, 1, 1); setPx(9, 2, 1); setPx(10, 2, 1);
+      s += '<rect x="116" y="14" width="14" height="24" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>' +
+           '<circle cx="124" cy="8" r="4" fill="#ffffff" stroke="#000000" stroke-width="2.2"/>' +
+           '<polygon points="80,8 8,48 152,48" fill="#ffffff" stroke="#000000" stroke-width="4" stroke-linejoin="round"/>' +
+           '<rect x="18" y="48" width="124" height="102" fill="#ffffff" stroke="#000000" stroke-width="4"/>' +
+           '<rect x="24" y="64" width="18" height="18" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>' +
+           '<line x1="33" y1="64" x2="33" y2="82" stroke="#000000" stroke-width="2"/>' +
+           '<line x1="24" y1="73" x2="42" y2="73" stroke="#000000" stroke-width="2"/>';
     }
 
-    // 2. 放置 16x16 宠物主体
-    var art = sp.art[stageIdx];
-    for (r = 0; r < 16; r++) {
-      var rowStr = art[r];
-      for (c = 0; c < 16; c++) {
-        if (rowStr.charAt(c) === '1') grid[r + 2][c + 2] = 1;
-      }
-    }
-
-    // 3. 头饰：小皇冠（bit 0）或蝴蝶结（bit 1）
-    if (state.wornDeco & (1 << 0)) {
-      var crownPts = [[0,7],[0,10],[0,13],[1,7],[1,8],[1,10],[1,12],[1,13],[2,7],[2,8],[2,9],[2,10],[2,11],[2,12],[2,13]];
-      for (var cp = 0; cp < crownPts.length; cp++) setPx(crownPts[cp][0], crownPts[cp][1], 1);
-    } else if (state.wornDeco & (1 << 1)) {
-      var bowPts = [[0,6],[0,7],[0,12],[0,13],[1,6],[1,7],[1,8],[1,9],[1,10],[1,11],[1,12],[1,13],[2,6],[2,7],[2,12],[2,13]];
-      for (var bp = 0; bp < bowPts.length; bp++) setPx(bowPts[bp][0], bowPts[bp][1], 1);
-    }
-
-    // 4. 脸饰：酷墨镜（bit 2）
-    if (state.wornDeco & (1 << 2)) {
-      var gy = (GLASSES_ROW[sp.key] && GLASSES_ROW[sp.key][stageIdx]) ? GLASSES_ROW[sp.key][stageIdx] : 7;
-      for (c = 5; c <= 14; c++) setPx(gy, c, 1);
-      for (c = 6; c <= 8; c++) setPx(gy + 1, c, 1);
-      for (c = 11; c <= 13; c++) setPx(gy + 1, c, 1);
-      // 镜片高光白点，更有墨镜质感
-      setPx(gy, 6, 0);
-      setPx(gy, 11, 0);
-    }
-
-    // 5. 两侧摆件：小花盆（bit 4）
-    if (state.wornDeco & (1 << 4)) {
-      var flPts = [
-        [14,1],[15,0],[15,1],[15,2],[16,1],[17,1],[18,0],[18,1],[18,2],[19,1],
-        [14,18],[15,17],[15,18],[15,19],[16,18],[17,18],[18,17],[18,18],[18,19],[19,18]
-      ];
-      for (var fp = 0; fp < flPts.length; fp++) setPx(flPts[fp][0], flPts[fp][1], 1);
-    }
-
-    // 6. 星星光环（bit 5）
+    // 2. 背景光环：星光环（bit 5）
     if (state.wornDeco & (1 << 5)) {
-      var spPts = [
-        [1,2],[2,1],[2,2],[2,3],[3,2],
-        [1,17],[2,16],[2,17],[2,18],[3,17],
-        [10,1],[11,0],[11,1],[11,2],[12,1],
-        [10,18],[11,17],[11,18],[11,19],[12,18]
-      ];
-      for (var sIdx = 0; sIdx < spPts.length; sIdx++) setPx(spPts[sIdx][0], spPts[sIdx][1], 1);
+      s += '<polygon points="24,18 27,26 35,29 27,32 24,40 21,32 13,29 21,26" fill="#000000"/>' +
+           '<polygon points="136,18 139,26 147,29 139,32 136,40 133,32 125,29 133,26" fill="#000000"/>' +
+           '<polygon points="18,86 20,91 25,93 20,95 18,100 16,95 11,93 16,91" fill="#000000"/>' +
+           '<polygon points="142,86 144,91 149,93 144,95 142,100 140,95 135,93 140,91" fill="#000000"/>' +
+           '<circle cx="44" cy="20" r="2.5" fill="#000000"/><circle cx="116" cy="20" r="2.5" fill="#000000"/>';
     }
 
-    var styleAttr = 'style="width:' + sz + 'px;height:' + sz + 'px;"';
-    var html = '<table class="pixel-table">';
-    for (r = 0; r < 20; r++) {
-      html += '<tr>';
-      for (c = 0; c < 20; c++) {
-        html += '<td class="' + (grid[r][c] ? 'px-on' : 'px-off') + '" ' + styleAttr + '></td>';
-      }
-      html += '</tr>';
+    // 3. 宠物主体（160×160 精细绘本插画）
+    s += sp.svg[stageIdx];
+
+    // 4. 头饰：小皇冠（bit 0）或蝴蝶结（bit 1）
+    if (state.wornDeco & (1 << 0)) {
+      var cy0 = hy - 2;
+      s += '<polygon points="58,' + cy0 + ' 62,' + (cy0 - 20) + ' 72,' + (cy0 - 9) + ' 80,' + (cy0 - 24) + ' 88,' + (cy0 - 9) + ' 98,' + (cy0 - 20) + ' 102,' + cy0 + '" fill="#ffffff" stroke="#000000" stroke-width="3.5" stroke-linejoin="round"/>' +
+           '<rect x="58" y="' + (cy0 - 5) + '" width="44" height="7" fill="#000000"/>' +
+           '<circle cx="80" cy="' + (cy0 - 11) + '" r="2.8" fill="#000000"/>' +
+           '<circle cx="62" cy="' + (cy0 - 21) + '" r="3" fill="#000000"/>' +
+           '<circle cx="80" cy="' + (cy0 - 25) + '" r="3.4" fill="#000000"/>' +
+           '<circle cx="98" cy="' + (cy0 - 21) + '" r="3" fill="#000000"/>';
+    } else if (state.wornDeco & (1 << 1)) {
+      var by0 = hy - 6;
+      s += '<path d="M80,' + by0 + ' C68,' + (by0 - 14) + ' 54,' + (by0 - 10) + ' 56,' + by0 + ' C54,' + (by0 + 10) + ' 68,' + (by0 + 14) + ' 80,' + by0 + ' Z" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>' +
+           '<path d="M80,' + by0 + ' C92,' + (by0 - 14) + ' 106,' + (by0 - 10) + ' 104,' + by0 + ' C106,' + (by0 + 10) + ' 92,' + (by0 + 14) + ' 80,' + by0 + ' Z" fill="#ffffff" stroke="#000000" stroke-width="3.5"/>' +
+           '<circle cx="80" cy="' + by0 + '" r="6" fill="#000000"/>' +
+           '<circle cx="80" cy="' + by0 + '" r="2" fill="#ffffff"/>';
     }
-    html += '</table>';
-    return html;
+
+    // 5. 脸饰：酷墨镜（bit 2，精准贴合眼睛）
+    if (state.wornDeco & (1 << 2)) {
+      s += '<rect x="52" y="' + (ey - 7) + '" width="24" height="15" rx="4" fill="#000000"/>' +
+           '<rect x="84" y="' + (ey - 7) + '" width="24" height="15" rx="4" fill="#000000"/>' +
+           '<line x1="75" y1="' + (ey - 2) + '" x2="85" y2="' + (ey - 2) + '" stroke="#000000" stroke-width="4"/>' +
+           '<line x1="45" y1="' + (ey - 3) + '" x2="53" y2="' + (ey - 3) + '" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>' +
+           '<line x1="107" y1="' + (ey - 3) + '" x2="115" y2="' + (ey - 3) + '" stroke="#000000" stroke-width="3.5" stroke-linecap="round"/>' +
+           '<line x1="57" y1="' + (ey + 3) + '" x2="64" y2="' + (ey - 3) + '" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>' +
+           '<line x1="89" y1="' + (ey + 3) + '" x2="96" y2="' + (ey - 3) + '" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>';
+    }
+
+    // 6. 两侧摆件：小花盆（bit 4）
+    if (state.wornDeco & (1 << 4)) {
+      s += '<polygon points="10,130 28,130 25,146 13,146" fill="#000000"/>' +
+           '<line x1="19" y1="117" x2="19" y2="130" stroke="#000000" stroke-width="3"/>' +
+           '<circle cx="19" cy="109" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>' +
+           '<circle cx="13" cy="114" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>' +
+           '<circle cx="25" cy="114" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>' +
+           '<circle cx="19" cy="114" r="3" fill="#000000"/>' +
+           '<polygon points="132,130 150,130 147,146 135,146" fill="#000000"/>' +
+           '<line x1="141" y1="117" x2="141" y2="130" stroke="#000000" stroke-width="3"/>' +
+           '<circle cx="141" cy="109" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>' +
+           '<circle cx="135" cy="114" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>' +
+           '<circle cx="147" cy="114" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="2.5"/>' +
+           '<circle cx="141" cy="114" r="3" fill="#000000"/>';
+    }
+
+    s += '</svg>';
+    return s;
   }
 
   var renderedPetKey = '';
@@ -3087,10 +2928,10 @@
 
     setText(DOM.petStageName, '阶段 ' + (stageIdx + 1) + '：' + sp.stages[stageIdx]);
 
-    var artKey = state.petType + '-' + stageIdx + '-' + state.wornDeco + '-' + layout.petPx;
+    var artKey = state.petType + '-' + stageIdx + '-' + state.wornDeco + '-' + layout.petSize;
     if (forceArt || renderedPetKey !== artKey) {
       renderedPetKey = artKey;
-      var html = buildPetCanvasHTML(sp, stageIdx, layout.petPx);
+      var html = buildPetCanvasHTML(sp, stageIdx, layout.petSize);
       DOM.petPixelArt.innerHTML = html;
       DOM.shopPixelArt.innerHTML = html;
     }
